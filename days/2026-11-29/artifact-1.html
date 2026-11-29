@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denial Code First: rework ledger and benchmark checker</title>
+<style>
+:root{
+  --paper:#f4efe5;--card:#fbf8f2;--ink:#2a2018;--walnut:#5a3e2b;--oak:#b08a5a;--rule:#cdbb9d;
+  --behind:#9a2e1b;--behind-bg:#f4ddd5;--ahead:#1e4a72;--ahead-bg:#dbe6f0;--level:#4f493f;--level-bg:#ece5d8;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+main{max-width:40rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+header{border-bottom:3px double var(--walnut);padding-bottom:1rem}
+.kicker{font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--walnut);margin:0}
+h1{font:700 2rem/1.1 var(--serif);margin:.4rem 0 .5rem}
+h2{font:700 1.25rem/1.2 var(--serif);margin:0 0 .5rem}
+h3{font:700 1rem/1.2 var(--serif);margin:1rem 0 .4rem}
+p{margin:.4rem 0}
+.sub{font-size:1.02rem;margin:0}
+section{padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+.help{font-size:.9rem;color:var(--walnut)}
+.note{font-size:.85rem;color:var(--level)}
+.formula{font:12.5px/1.5 var(--mono);background:var(--card);border-left:3px solid var(--oak);padding:.5rem .65rem;margin:.6rem 0}
+.rowhead,.line{display:grid;grid-template-columns:2.7rem 1fr auto 4.4rem 3rem;gap:.35rem;align-items:center}
+.rowhead{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--walnut);padding:.4rem 0;border-bottom:2px solid var(--walnut)}
+.rowhead span:last-child,.hrs{text-align:right}
+.row{border-bottom:1px solid var(--rule);padding:.45rem 0}
+.line{font:13px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.code{font-weight:700;font-size:14px}
+.range{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.range input{width:2.9em;min-height:32px;border:0;border-bottom:1.5px dashed var(--walnut);background:transparent;font:inherit;text-align:center;color:var(--ink);padding:2px 0}
+.range input:focus{outline:2px solid var(--oak);background:var(--card)}
+.range svg{width:12px;height:12px;margin-left:2px;flex:none}
+.mark{display:block;text-align:center;font:700 12px/1 var(--sans);padding:5px 2px;border:1.5px solid currentColor}
+.mk-behind{color:var(--behind);background:var(--behind-bg)}
+.mk-ahead{color:var(--ahead);background:var(--ahead-bg)}
+.mk-level{color:var(--level);background:var(--level-bg)}
+.flip{animation:flip .35s ease-out}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.cap{font-size:.8rem;color:var(--walnut);margin-top:.2rem}
+.tag{font:700 11px/1 var(--mono);text-transform:uppercase;padding:2px 4px;margin-left:4px;border:1px solid currentColor}
+.tag:empty{display:none}
+.tag-repeated{color:var(--behind)}.tag-closed{color:var(--ahead)}.tag-new{color:var(--walnut)}
+.payers{margin:.3rem 0 0 16px;font:12px/1.45 var(--mono)}
+.prow{display:flex;justify-content:space-between;gap:.5rem;border-top:1px dotted var(--rule);padding:1px 0}
+.nopub{font:italic 11.5px/1.3 var(--sans);color:var(--level);margin:.15rem 0 0}
+.other{font:12.5px/1.4 var(--mono);color:var(--level);padding:.45rem 0;border-bottom:2px solid var(--walnut)}
+.total{font:13px/1.55 var(--mono);padding:.5rem 0}
+.total b{font-weight:700}
+.field{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.35rem 0;border-bottom:1px dotted var(--rule)}
+.field label{font-size:.9rem}
+.field small{display:block;color:var(--level);font-size:.78rem}
+.field input{width:6.5rem;min-height:36px;font:14px var(--mono);text-align:right;border:1px solid var(--oak);background:var(--card);color:var(--ink);padding:4px 6px}
+textarea{width:100%;min-height:9rem;font:12.5px/1.4 var(--mono);border:1px solid var(--oak);background:var(--card);color:var(--ink);padding:.5rem}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+button{font:600 14px var(--sans);min-height:40px;padding:0 .9rem;border:1.5px solid var(--walnut);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--walnut);color:var(--paper)}
+button:focus-visible,textarea:focus-visible,.field input:focus-visible{outline:2px solid var(--ahead);outline-offset:2px}
+.msg{font-size:.85rem;color:var(--walnut);min-height:1.2em}
+.big{font:700 1.05rem/1.4 var(--serif);margin:.5rem 0}
+.verdict{background:var(--card);border:1.5px solid var(--walnut);padding:.65rem .75rem;margin:.75rem 0}
+.verdict p{margin:.3rem 0;font-size:.92rem}
+table.cases{width:100%;border-collapse:collapse;font:12.5px/1.35 var(--mono);font-variant-numeric:tabular-nums;margin:.5rem 0}
+.cases th,.cases td{padding:4px 3px;border-bottom:1px dotted var(--rule);vertical-align:top}
+.cases thead th{border-bottom:2px solid var(--walnut);text-align:right;font-size:12px;text-transform:uppercase}
+.cases thead th:first-child{text-align:left}
+.cases td{text-align:right}
+.cases td:first-child{text-align:left;font-family:var(--sans);font-size:12.5px}
+.cases tr.grp th{text-align:left;font:700 13px/1.3 var(--serif);padding-top:.7rem;border-bottom:1px solid var(--walnut)}
+.ok{color:var(--ahead);font-weight:700}.bad{color:var(--behind);font-weight:700}
+ol,ul{padding-left:1.2rem;margin:.4rem 0}
+li{margin:.2rem 0;font-size:.92rem}
+footer{padding-top:1rem;font-size:.8rem;color:var(--level)}
+footer p{margin:.4rem 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  .btns,textarea,.noprint,.range svg{display:none!important}
+  .range input,.field input{border:0}
+  section{break-inside:avoid-page}
+  .verdict,.formula{background:#fff}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">Free denial benchmark checker</p>
+  <h1>Denial Code First</h1>
+  <p class="sub">Start from the denial reasons you already track. Your figure sits next to a typical range you can edit. Each gap is marked Ahead, Level, or Behind, then turned into staff hours per month.</p>
+</header>
+
+<section id="ledger" aria-labelledby="h-ledger">
+  <h2 id="h-ledger">1. Your five tracked reasons</h2>
+  <p class="help">Worked example: one month, 12,000 claims, 1,320 denials, three payers. Tap a range to edit it. The mark changes as you type. Try setting CARC 197 to 1.0 to 2.0.</p>
+  <div class="rowhead" aria-hidden="true"><span>CARC</span><span>Yours</span><span>Range</span><span>Mark</span><span>Hrs/mo</span></div>
+  <div id="rows"></div>
+  <div class="other" id="other"></div>
+  <div class="total" id="total"></div>
+  <div class="field">
+    <label for="mNow">Your minutes per reworked denial<small>From your own log. No benchmark is shown for this figure.</small></label>
+    <input id="mNow" type="number" min="0" step="1" value="31" inputmode="decimal">
+  </div>
+  <p class="formula">Rate = denials for the reason ÷ claims per month × 100<br>Hours per month = (your rate − range top) ÷ 100 × claims per month × your minutes ÷ 60<br>Only Behind rows add hours. Ahead: rate below range. Level: inside range.</p>
+  <p class="note">The ranges are starting points, not published figures. Replace them with your own source: a clearinghouse report, a state association survey, or your own best year.</p>
+</section>
+
+<section id="months" aria-labelledby="h-months">
+  <h2 id="h-months">2. Two questions</h2>
+  <div class="field">
+    <label for="claims">Claims you submit per month</label>
+    <input id="claims" type="number" min="1" step="100" value="12000" inputmode="numeric">
+  </div>
+  <div class="field">
+    <label for="monthsAbove">Months your Behind reasons have been above range</label>
+    <input id="monthsAbove" type="number" min="0" step="1" value="7" inputmode="numeric">
+  </div>
+  <div id="monthsOut"></div>
+  <p class="formula">Gap hours so far = Behind hours per month × months above range<br>Next 12 months = Behind hours per month × 12 × staff cost per hour<br>Staff months = hours ÷ 160 working hours</p>
+</section>
+
+<section id="source" aria-labelledby="h-source">
+  <h2 id="h-source">3. Your export</h2>
+  <p class="help">Paste CSV lines as CARC, payer, denials. Or paste raw 835 text: the page counts CAS reason codes once per claim and reads the payer from the N1*PR segment. Nothing leaves this device.</p>
+  <textarea id="paste" aria-label="Your denial export" spellcheck="false"></textarea>
+  <div class="btns">
+    <button class="primary" id="read" type="button">Read export</button>
+    <button id="reset" type="button">Reset to worked example</button>
+    <button id="clear" type="button">Clear</button>
+  </div>
+  <p class="msg" id="readMsg" aria-live="polite"></p>
+
+  <h3>Paste next month</h3>
+  <p class="help">This month's marks are kept as last month. Each reason is then tagged: repeated, closed, or new gap. A gap that repeats is a staffing cost. A gap that closes once may be noise.</p>
+  <textarea id="nextPaste" aria-label="Next month's export" spellcheck="false" placeholder="carc,payer,denials"></textarea>
+  <div class="btns">
+    <button class="primary" id="compare" type="button">Compare with this month</button>
+    <button id="sampleNext" type="button">Use sample next month</button>
+    <button id="forget" type="button">Forget last month</button>
+  </div>
+  <p class="msg" id="nextMsg" aria-live="polite"></p>
+</section>
+
+<section id="rework" aria-labelledby="h-rework">
+  <h2 id="h-rework">4. Who does the rework</h2>
+  <p class="help">Same denials, three paths. In-house is the usual path. The shortcut: a model reads the 835 codes and drafts each appeal, and a coder signs it. You can pay for that as a flat monthly fee or as a share of overturned dollars. Enter the quote you are weighing.</p>
+  <div class="field"><label for="rate">Staff cost per hour, loaded<small>From your payroll. Varies by region.</small></label><input id="rate" type="number" min="0" step="1" value="38"></div>
+  <div class="field"><label for="mAI">Minutes per denial with AI drafting<small>Coder review and sign-off included.</small></label><input id="mAI" type="number" min="0" step="1" value="12"></div>
+  <div class="field"><label for="overturn">Overturn rate on appeal, %</label><input id="overturn" type="number" min="0" max="100" step="1" value="50"></div>
+  <div class="field"><label for="avg">Average recovered per overturn, $</label><input id="avg" type="number" min="0" step="5" value="180"></div>
+  <div class="field"><label for="fee">Flat fee quote, $ per month</label><input id="fee" type="number" min="0" step="100" value="9000"></div>
+  <div class="field"><label for="share">Share quote, % of overturned dollars</label><input id="share" type="number" min="0" max="100" step="0.5" value="10"></div>
+  <div class="field"><label for="badVol">Bad case: denials ×<small>Volume falls.</small></label><input id="badVol" type="number" min="0" step="0.05" value="0.5"></div>
+  <div class="field"><label for="badOv">Bad case: overturn rate ×</label><input id="badOv" type="number" min="0" step="0.05" value="0.5"></div>
+  <div class="field"><label for="goodVol">Good case: denials ×</label><input id="goodVol" type="number" min="0" step="0.05" value="1"></div>
+  <div class="field"><label for="goodOv">Good case: overturn rate ×<small>Capped at 100%.</small></label><input id="goodOv" type="number" min="0" step="0.05" value="1.3"></div>
+
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <div id="caseTable"></div>
+  <p class="formula">Recovered = denials × overturn rate × average recovered<br>Staff cost = denials × minutes ÷ 60 × staff cost per hour<br>Fee path = staff cost at AI minutes + flat fee<br>Share path = staff cost at AI minutes + share % × recovered<br>Recovery is assumed equal on every path.</p>
+
+  <h3>What a person still reviews</h3>
+  <ul>
+    <li>The model reads CARC and RARC codes from the 835 and drafts the appeal letter.</li>
+    <li>A certified coder on your staff reviews and signs each AI-drafted appeal before it is sent.</li>
+    <li>A staff member checks the payer's current authorisation rules for CARC 197. These change by plan and by state.</li>
+    <li>A coder or clinician confirms the records attached for CARC 50 and 252.</li>
+    <li>A person decides which denials are written off instead of appealed.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>This page is a planning tool. It is not billing, legal, or compliance advice. Payer rules, appeal deadlines, and prior authorisation requirements vary by plan and by state. Check them against your contracts and enter your own figures.</p>
+  <p>Credits. Furniture maker: built on a real-size 12,000-claim export, the hours formula, the two questions. Printmaker: the five row parts, word marks, the live range edit. Revenue cycle manager: CARC-first order, payer rows under each reason, your minutes with no benchmark beside them. Ada Lovelace: the five-reason cut, the next-month paste, the fee-versus-share block.</p>
+  <p>Published by VoxxyAI.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var TRACK=[
+  {c:"197",d:"Precertification or authorisation absent",lo:1.5,hi:3.0},
+  {c:"16",d:"Claim lacks information or has billing errors",lo:1.0,hi:2.0},
+  {c:"50",d:"Not deemed a medical necessity by the payer",lo:1.0,hi:2.0},
+  {c:"4",d:"Procedure code inconsistent with modifier, or modifier missing",lo:0.5,hi:1.0},
+  {c:"252",d:"Additional documentation needed",lo:0.8,hi:1.5}
+];
+var SAMPLE=["carc,payer,denials",
+"197,Medicaid managed care,190","197,Commercial A,80","197,Medicare Advantage,70",
+"16,Commercial A,120","16,Medicaid managed care,100","16,Medicare Advantage,80",
+"50,Medicare Advantage,110","50,Medicaid managed care,60","50,Commercial A,40",
+"4,Commercial A,70","4,Medicaid managed care,50","4,Medicare Advantage,30",
+"252,Medicare Advantage,40","252,Commercial A,30",
+"18,Commercial A,60","18,Medicaid managed care,50","29,Medicare Advantage,60","27,Medicaid managed care,80"].join("\n");
+var NEXT=["carc,payer,denials",
+"197,Medicaid managed care,230","197,Commercial A,80","197,Medicare Advantage,70",
+"16,Commercial A,90","16,Medicaid managed care,70","16,Medicare Advantage,60",
+"50,Medicare Advantage,110","50,Medicaid managed care,60","50,Commercial A,40",
+"4,Commercial A,60","4,Medicaid managed care,50","4,Medicare Advantage,30",
+"252,Medicare Advantage,40","252,Commercial A,30",
+"18,Commercial A,60","18,Medicaid managed care,50","29,Medicare Advantage,60","27,Medicaid managed care,80"].join("\n");
+var KEY="voxxy-denial-ledger-v1";
+var data={},prev=null,memPrev=null,lastMarks={};
+
+function store(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}}
+function fetchStore(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function dropStore(){try{localStorage.removeItem(KEY)}catch(e){}}
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function money(n){var r=Math.round(n);return (r<0?"−$":"$")+fmt(Math.abs(r),0)}
+function normCode(s){s=String(s).trim().toUpperCase().replace(/^(CO|PR|OA|PI|CR)[\s\-:]*/,"");return s.replace(/[^0-9A-Z]/g,"")}
+
+function parse(text){
+  var out={},count=0;
+  function add(c,p,n){c=normCode(c);if(!c||!(n>0))return;p=String(p||"").trim()||"Unknown payer";out[c]=out[c]||{};out[c][p]=(out[c][p]||0)+n;count+=n}
+  if(/(^|~|\n)\s*CLP\*/.test(text)){
+    var segs=text.split(/~|\r?\n/),payer="Unknown payer",codes=null;
+    var flush=function(){if(codes){codes.forEach(function(c){add(c,payer,1)})}codes=null};
+    segs.forEach(function(s){
+      var f=s.trim().split("*"),id=f[0];
+      if(id==="N1"&&f[1]==="PR"){flush();payer=f[2]||payer}
+      else if(id==="CLP"){flush();codes=new Set()}
+      else if(id==="CAS"&&codes){for(var i=2;i<f.length;i+=3){if(f[i])codes.add(f[i])}}
+      else if(id==="SE"){flush()}
+    });flush();
+  }else{
+    text.split(/\r?\n/).forEach(function(l){
+      var f=l.split(/[,\t;]/);if(f.length<2)return;
+      var n,p;
+      if(f.length>=3){p=f[1];n=parseFloat(f[2])}else{p="All payers";n=parseFloat(f[1])}
+      if(!isFinite(n))return;add(f[0],p,n);
+    });
+  }
+  return {rows:out,count:count};
+}
+
+var PEN='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11l.6-2.6L8.4 1.6l2 2L3.6 10.4z" fill="none" stroke="#5a3e2b" stroke-width="1.2"/></svg>';
+
+function sumObj(o){var s=0;for(var k in o)s+=o[k];return s}
+
+function buildRows(){
+  var box=$("rows");box.innerHTML="";
+  TRACK.forEach(function(t,i){
+    var pay=data[t.c]||{},tot=sumObj(pay);
+    var names=Object.keys(pay).sort(function(a,b){return pay[b]-pay[a]});
+    var ph="";
+    if(names.length){
+      ph='<div class="payers">'+names.map(function(p){
+        return '<div class="prow"><span>'+esc(p)+'</span><span>'+fmt(pay[p],0)+' · '+fmt(tot?pay[p]/tot*100:0,0)+'%</span></div>'
+      }).join("")+'<p class="nopub">Your split, no published range.</p></div>';
+    }
+    var row=document.createElement("div");row.className="row";
+    row.innerHTML='<div class="line"><span class="code">'+t.c+'</span><span id="y'+i+'"></span>'+
+      '<span class="range"><input id="lo'+i+'" type="number" step="0.1" min="0" inputmode="decimal" value="'+t.lo+'" aria-label="Range low, percent, CARC '+t.c+'">–'+
+      '<input id="hi'+i+'" type="number" step="0.1" min="0" inputmode="decimal" value="'+t.hi+'" aria-label="Range top, percent, CARC '+t.c+'">'+PEN+'</span>'+
+      '<span class="mark" id="m'+i+'"></span><span class="hrs" id="h'+i+'"></span></div>'+
+      '<div class="cap">'+t.d+' · <span id="n'+i+'"></span><span class="tag" id="t'+i+'"></span></div>'+ph;
+    box.appendChild(row);
+    $("lo"+i).addEventListener("input",function(){var v=parseFloat(this.value);if(isFinite(v)){t.lo=v;update()}});
+    $("hi"+i).addEventListener("input",function(){var v=parseFloat(this.value);if(isFinite(v)){t.hi=v;update()}});
+  });
+}
+
+function markOf(rate,t){return rate<t.lo?"Ahead":(rate>t.hi?"Behind":"Level")}
+
+function currentMarks(){
+  var claims=Math.max(num("claims"),1),m={};
+  TRACK.forEach(function(t){m[t.c]=markOf(sumObj(data[t.c]||{})/claims*100,t)});
+  return m;
+}
+
+function totalDenials(){var s=0;for(var c in data)s+=sumObj(data[c]);return s}
+
+function update(){
+  var claims=Math.max(num("claims"),1),mNow=num("mNow"),rate=num("rate");
+  var behindHrs=0,trackedTot=0;
+  TRACK.forEach(function(t,i){
+    var n=sumObj(data[t.c]||{}),r=n/claims*100,mk=markOf(r,t);
+    var h=mk==="Behind"?(r-t.hi)/100*claims*mNow/60:0;
+    behindHrs+=h;trackedTot+=n;
+    $("y"+i).textContent=fmt(r,2)+"%";
+    $("n"+i).textContent=fmt(n,0)+" denials";
+    var el=$("m"+i);
+    el.textContent=mk;el.className="mark mk-"+mk.toLowerCase();
+    if(lastMarks[t.c]&&lastMarks[t.c]!==mk){el.classList.remove("flip");void el.offsetWidth;el.classList.add("flip")}
+    lastMarks[t.c]=mk;
+    $("h"+i).textContent=h>0?fmt(h,1):"–";
+    var tg=$("t"+i),pm=prev&&prev[t.c],tag="",cls="";
+    if(pm){
+      if(pm==="Behind"&&mk==="Behind"){tag="repeated";cls="tag-repeated"}
+      else if(pm==="Behind"){tag="closed";cls="tag-closed"}
+      else if(mk==="Behind"){tag="new gap";cls="tag-new"}
+    }
+    tg.textContent=tag;tg.className="tag "+cls;
+  });
+  var all=totalDenials(),other=all-trackedTot;
+  $("other").textContent="Other reasons: "+fmt(other,0)+" denials · "+fmt(other/claims*100,2)+"% · no range, left out of the check";
+  var allHrs=all*mNow/60;
+  $("total").innerHTML="All denials <b>"+fmt(all,0)+"</b> · "+fmt(all/claims*100,1)+"% of claims<br>All rework <b>"+fmt(allHrs,0)+" h/month</b> at "+fmt(mNow,0)+" min · "+fmt(allHrs/160,1)+" staff months<br>Behind gaps <b>"+fmt(behindHrs,1)+" h/month</b>";
+
+  var mo=num("monthsAbove");
+  $("monthsOut").innerHTML='<p class="big">Behind gaps: '+fmt(behindHrs,1)+' staff hours a month.</p>'+
+    '<p>Over the '+fmt(mo,0)+' months above range: about '+fmt(behindHrs*mo,0)+' hours, '+money(behindHrs*mo*rate)+' at '+money(rate)+' an hour.</p>'+
+    '<p>If the gaps hold 12 more months: '+fmt(behindHrs*12,0)+' hours, '+money(behindHrs*12*rate)+'.</p>'+
+    '<p>All denial rework runs '+fmt(allHrs*12,0)+' hours a year at your current minutes, '+fmt(allHrs*12/160,1)+' staff months.</p>';
+  cases(all);
+}
+
+function calc(base,vf,of){
+  var mNow=num("mNow"),mAI=num("mAI"),rate=num("rate");
+  var d=base*vf,ov=Math.min(num("overturn")*of,100),avg=num("avg");
+  var rec=d*ov/100*avg,hIn=d*mNow/60,cIn=hIn*rate,hAI=d*mAI/60,cAI=hAI*rate;
+  var feeT=cAI+num("fee"),shareAmt=rec*num("share")/100,shareT=cAI+shareAmt;
+  return {d:d,ov:ov,avg:avg,rec:rec,hIn:hIn,cIn:cIn,hAI:hAI,cAI:cAI,back:hIn-hAI,feeT:feeT,shareAmt:shareAmt,shareT:shareT};
+}
+
+function cases(all){
+  var bad=calc(all,num("badVol"),num("badOv")),base=calc(all,1,1),good=calc(all,num("goodVol"),num("goodOv"));
+  var C=[bad,base,good];
+  var mNow=num("mNow"),mAI=num("mAI"),rate=num("rate"),fee=num("fee"),sh=num("share")/100;
+  var save=(mNow-mAI)/60*rate;
+  var feeOK=bad.feeT<bad.cIn,shareOK=bad.shareT<bad.cIn;
+
+  function row(label,f){return "<tr><td>"+label+"</td>"+C.map(function(c){return "<td>"+f(c)+"</td>"}).join("")+"</tr>"}
+  function vs(t,c){var diff=c.cIn-t;return diff>0?'<span class="ok">saves '+money(diff)+'</span>':'<span class="bad">+'+money(-diff)+'</span>'}
+  function grp(t){return '<tr class="grp"><th colspan="4">'+t+'</th></tr>'}
+
+  var feeBlock=grp("Shortcut, flat fee")+row("Fee",function(){return money(fee)})+row("Total cost",function(c){return money(c.feeT)})+row("Against in-house",function(c){return vs(c.feeT,c)});
+  var shareBlock=grp("Shortcut, share of overturned $")+row("Share "+fmt(sh*100,1)+"%",function(c){return money(c.shareAmt)})+row("Total cost",function(c){return money(c.shareT)})+row("Against in-house",function(c){return vs(c.shareT,c)});
+  var order=(shareOK&&!feeOK)?shareBlock+feeBlock:(feeOK&&!shareOK)?feeBlock+shareBlock:(bad.shareT<=bad.feeT?shareBlock+feeBlock:feeBlock+shareBlock);
+
+  var html='<table class="cases"><thead><tr><th>Per month</th><th>Bad</th><th>Base</th><th>Good</th></tr></thead><tbody>'+
+    grp("Inputs")+
+    row("Denials",function(c){return fmt(c.d,0)})+
+    row("Overturn rate",function(c){return fmt(c.ov,0)+"%"})+
+    row("Avg recovered",function(c){return money(c.avg)})+
+    row("Recovered",function(c){return money(c.rec)})+
+    grp("Usual path, in-house, no AI ("+fmt(mNow,0)+" min)")+
+    row("Staff hours",function(c){return fmt(c.hIn,0)})+
+    row("Staff cost",function(c){return money(c.cIn)})+
+    grp("AI drafts, coder signs ("+fmt(mAI,0)+" min)")+
+    row("Staff hours",function(c){return fmt(c.hAI,0)})+
+    row("Hours back",function(c){return fmt(c.back,0)+" ("+fmt(c.back/160,1)+" FTE)"})+
+    row("Staff cost",function(c){return money(c.cAI)})+
+    order+"</tbody></table>";
+  $("caseTable").innerHTML=html;
+
+  var v=[];
+  var head;
+  if(!feeOK&&!shareOK){
+    head="Bad case: both shortcut paths cost more than in-house. Safer setting: keep rework in-house at "+money(bad.cIn)+" a month.";
+  }else if(shareOK&&feeOK){
+    head="Bad case: both paths hold. Share path "+money(bad.shareT)+", fee path "+money(bad.feeT)+", in-house "+money(bad.cIn)+".";
+  }else if(shareOK){
+    head="Bad case: the share path holds. The fee path fails.";
+  }else{
+    head="Bad case: the fee path holds. The share path fails.";
+  }
+  v.push('<p class="big">'+head+'</p>');
+
+  var recPer=bad.ov/100*bad.avg;
+  if(save>0&&sh>0){
+    var brk=save/sh,ovBrk=bad.avg>0?brk/bad.avg*100:0,mMax=mNow-60*(recPer*sh)/(rate||1);
+    if(shareOK){
+      v.push("<p>Share path in the bad case: "+money(bad.shareT)+" against "+money(bad.cIn)+" in-house. It stays cheaper until recovered dollars per denial pass "+money(brk)+(bad.avg>0?" (overturn "+fmt(ovBrk,0)+"% at "+money(bad.avg)+")":"")+", or until AI-assisted rework takes more than "+fmt(Math.max(mMax,0),1)+" minutes. It still gives back "+fmt(bad.back,0)+" staff hours.</p>");
+    }else{
+      v.push("<p>Share path in the bad case: "+money(bad.shareT)+" against "+money(bad.cIn)+" in-house. It needs recovered dollars per denial under "+money(brk)+"; the bad case has "+money(recPer)+". A lower share percentage is the setting to ask for.</p>");
+    }
+  }
+  if(save>0){
+    var dMin=fee/save;
+    if(feeOK){
+      v.push("<p>Fee path in the bad case: "+money(bad.feeT)+" against "+money(bad.cIn)+". It holds while denials stay above "+fmt(Math.ceil(dMin),0)+" a month. The bad case has "+fmt(bad.d,0)+".</p>");
+    }else{
+      v.push("<p>Fee path in the bad case: "+money(bad.feeT)+" against "+money(bad.cIn)+" in-house. The fee needs at least "+fmt(Math.ceil(dMin),0)+" denials a month to pay for itself. The bad case has "+fmt(bad.d,0)+".</p>");
+    }
+  }else{
+    v.push("<p>AI minutes are not lower than your current minutes, so neither shortcut saves staff time.</p>");
+  }
+  if(good.shareT>good.feeT){
+    v.push("<p>Good case: the share path costs "+money(good.shareT-good.feeT)+" more than the fee path, because you share more recovered dollars.</p>");
+  }
+  $("verdict").innerHTML=v.join("");
+}
+
+function loadData(text,msgEl){
+  var r=parse(text);data=r.rows;
+  buildRows();update();
+  if(msgEl)msgEl.textContent=r.count?("Read "+fmt(r.count,0)+" denials across "+Object.keys(data).length+" reason codes."):"No denial lines found. Rows show zero.";
+}
+
+$("read").addEventListener("click",function(){loadData($("paste").value,$("readMsg"))});
+$("reset").addEventListener("click",function(){$("paste").value=SAMPLE;loadData(SAMPLE,$("readMsg"))});
+$("clear").addEventListener("click",function(){$("paste").value="";loadData("",$("readMsg"))});
+$("sampleNext").addEventListener("click",function(){$("nextPaste").value=NEXT;$("nextMsg").textContent="Sample loaded. Press Compare with this month."});
+$("compare").addEventListener("click",function(){
+  var t=$("nextPaste").value;
+  if(!parse(t).count){$("nextMsg").textContent="No denial lines found in next month's paste.";return}
+  prev=currentMarks();memPrev=prev;
+  var ok=store({prevMarks:prev});
+  $("paste").value=t;$("nextPaste").value="";
+  loadData(t,$("readMsg"));
+  $("nextMsg").textContent="Last month's marks kept"+(ok?" on this device.":" for this visit only. Browser storage is blocked.")+" Tags show which gaps held.";
+});
+$("forget").addEventListener("click",function(){prev=null;memPrev=null;dropStore();update();$("nextMsg").textContent="Last month's marks removed."});
+
+["mNow","claims","monthsAbove","rate","mAI","overturn","avg","fee","share","badVol","badOv","goodVol","goodOv"].forEach(function(id){
+  $(id).addEventListener("input",update);
+});
+
+var saved=fetchStore();
+if(saved&&saved.prevMarks)prev=saved.prevMarks;
+$("paste").value=SAMPLE;
+loadData(SAMPLE,null);
+if(prev)$("nextMsg").textContent="Marks from an earlier paste are loaded. Tags compare against them.";
+})();
+</script>
+</body>
+</html>

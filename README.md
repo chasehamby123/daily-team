@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-11-28: The Pass Pile
+### 2026-11-29: Denial Code First
 
-<a href="days/2026-11-28/"><img src="days/2026-11-28/team.png" alt="Team for 2026-11-28: Game designer · Industrial designer · Family office CIO · Benjamin Franklin" width="100%"></a>
+<a href="days/2026-11-29/"><img src="days/2026-11-29/team.png" alt="Team for 2026-11-29: Furniture maker · Printmaker · Revenue cycle manager · Ada Lovelace" width="100%"></a>
 
-**Task:** Cost-of-inaction calculator: the buyer's current volumes and rates give what the problem costs per month and per year, with each step of the sum shown.
+**Task:** Benchmark checker: the buyer's own figures sit next to typical ranges they can edit, with each gap marked ahead, level, or behind.
 
-**Decision:** The page takes a family office's inbound deal count, screening hours, loaded rate, and idle capital, starts every deal in a pass pile, and prints, line by line, what screening off-mandate deals and leaving cash idle cost per month and pe...
+**Decision:** The page takes the buyer's denial counts by reason and payer and their logged rework minutes, places them in one column beside editable typical ranges marked Ahead, Level, or Behind, and turns each Behind into staff hours per month and a...
 
-<a href="days/2026-11-28/"><img src="days/2026-11-28/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-11-29/"><img src="days/2026-11-29/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-11-28/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-11-29/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-11-29](days/2026-11-29/) | <a href="days/2026-11-29/"><img src="days/2026-11-29/artifact-1.png" alt="Denial Code First" width="160"></a> | Denial Code First | Furniture maker · Printmaker · Revenue cycle manager · Ada Lovelace |
 | [2026-11-28](days/2026-11-28/) | <a href="days/2026-11-28/"><img src="days/2026-11-28/artifact-1.png" alt="The Pass Pile" width="160"></a> | The Pass Pile | Game designer · Industrial designer · Family office CIO · Benjamin Franklin |
 | [2026-11-27](days/2026-11-27/) | <a href="days/2026-11-27/"><img src="days/2026-11-27/artifact-1.png" alt="The Red List" width="160"></a> | The Red List | Data journalist · Animator · Clinic owner · Don Quixote |
 | [2026-11-26](days/2026-11-26/) | <a href="days/2026-11-26/"><img src="days/2026-11-26/artifact-1.png" alt="Permanent First, Five Views" width="160"></a> | Permanent First, Five Views | Florist · Sculptor · Insurance agency owner · Katsushika Hokusai |
 | [2026-11-25](days/2026-11-25/) | <a href="days/2026-11-25/"><img src="days/2026-11-25/artifact-1.png" alt="Entrance Count" width="160"></a> | Entrance Count | Beekeeper · Tailor · Corporate development head · Ibn al-Haytham |
 | [2026-11-24](days/2026-11-24/) | <a href="days/2026-11-24/"><img src="days/2026-11-24/artifact-1.png" alt="The Repayment Schedule" width="160"></a> | The Repayment Schedule | Locksmith · Upholsterer · Private credit fund manager · Florence Nightingale |
 | [2026-11-22](days/2026-11-22/) | <a href="days/2026-11-22/"><img src="days/2026-11-22/artifact-1.png" alt="The Pass" width="160"></a> | The Pass | Chef · Cobbler · Merchant banker · Scheherazade |
-| [2026-11-21](days/2026-11-21/) | <a href="days/2026-11-21/"><img src="days/2026-11-21/artifact-1.png" alt="The Zero Ledger, Fixed-Width Docket" width="160"></a> | The Zero Ledger, Fixed-Width Docket | Weaver · Clockmaker · Multi-family office adviser · Alice |
 
-[All 55 days](ARCHIVE.md)
+[All 56 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
