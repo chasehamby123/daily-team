@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close Before the Clock: follow-up dates for an equity raise</title>
+<style>
+:root{
+  --paper:#f4efe3;--ink:#141414;--mute:#5a564d;--line:#c9c0aa;
+  --red:#a3170f;--redbg:#f7dcd6;--card:#fbf8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sign{background:var(--ink);color:var(--paper);padding:22px 0 18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1{margin:0;font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.sign p{margin:10px 0 0;max-width:62ch;font-size:15px;color:#e9e1cc}
+.clock{margin:14px 0 0;font-size:18pt;font-weight:800;font-variant-numeric:tabular-nums}
+h2{font-size:22px;font-weight:900;text-transform:uppercase;margin:34px 0 6px;border-bottom:3px solid var(--ink);padding-bottom:4px}
+h3{font-size:16px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.02em}
+.lede{color:var(--mute);margin:4px 0 12px;font-size:15px}
+form{margin-top:20px}
+fieldset{border:2px solid var(--ink);background:var(--card);margin:0 0 12px;padding:12px 14px}
+legend{font-weight:900;text-transform:uppercase;padding:0 6px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+label{display:block;font-size:11pt;font-weight:700}
+label small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+input,select{width:100%;font:inherit;font-size:17px;padding:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;margin-top:3px}
+input:focus,select:focus,button:focus{outline:3px solid #d29a1c;outline-offset:1px}
+input.bad{border-color:var(--red);background:var(--redbg)}
+details.assume summary{cursor:pointer;font-weight:900;text-transform:uppercase;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+button{font:inherit;font-weight:800;font-size:14px;padding:9px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:0;transition:background .15s}
+button.ghost{background:transparent;color:var(--ink)}
+button:hover{background:#333;color:var(--paper)}
+.empty{border:3px dashed var(--ink);padding:28px 18px;margin-top:20px;background:var(--card)}
+.empty .big{font-size:24px;font-weight:900;margin:0 0 8px}
+.errbox{border:3px solid var(--red);background:var(--redbg);color:var(--red);padding:14px 16px;margin-top:20px}
+.errbox p{margin:4px 0;font-weight:700}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:230px 1fr;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.rows .d{font-size:18pt;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.rows .k{font-size:11pt;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.rows .s{font-size:15px}
+.rows li.err{background:var(--redbg);color:var(--red);border-left:6px solid var(--red);padding-left:8px}
+.rows li.err .why{font-weight:800}
+.rows li.mark{border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+.rows li.endrow .d{text-decoration:underline}
+.note{font-size:13px;color:var(--mute);margin:6px 0}
+.legend{font-size:13px;margin:8px 0 0}
+.legend span{color:var(--red);background:var(--redbg);border-left:6px solid var(--red);padding:2px 6px;font-weight:700}
+svg.bar{display:block;width:100%;height:auto;margin:12px 0 2px}
+.verdict{border:3px solid var(--ink);padding:12px 14px;background:var(--card);margin:10px 0}
+.verdict p{margin:4px 0;font-weight:600}
+.verdict .no{color:var(--red)}
+.path{margin:18px 0 6px}
+.path .tag{display:inline-block;font-size:12px;font-weight:900;text-transform:uppercase;border:2px solid var(--ink);padding:1px 6px;margin-left:6px;vertical-align:2px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.case{border:2px solid var(--ink);background:#fff;padding:10px;break-inside:avoid;display:flex;flex-direction:column}
+.case.fail{border-color:var(--red);border-width:3px}
+.case .hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;text-transform:uppercase;font-size:13px}
+.case .stamp{border:2px solid currentColor;padding:0 5px;font-size:12px}
+.case.fail .stamp{color:var(--red)}
+.case .in{font-size:12px;color:var(--mute);margin:4px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.case .num{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.case .unit{font-size:12px;font-weight:700;text-transform:uppercase}
+.case.fail .num{color:var(--red)}
+.case p{margin:6px 0;font-size:14px}
+.push{border-left:6px solid var(--ink);padding:6px 10px;margin:10px 0;background:var(--card);font-weight:600}
+.push.no{border-color:var(--red)}
+.sent{margin:6px 0}
+.ai li{margin:4px 0}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#fff;border:2px solid var(--ink);padding:10px;overflow-x:auto;white-space:pre-wrap}
+details.f summary{cursor:pointer;font-weight:900;text-transform:uppercase;font-size:14px;margin-top:20px}
+footer{margin:36px 0 30px;border-top:3px solid var(--ink);padding-top:10px;font-size:12px;color:var(--mute)}
+footer p{margin:5px 0}
+.print-only{display:none}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){
+  .rows li{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+@page{size:landscape;margin:12mm}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .sign{background:#fff;color:#000;border-bottom:4px solid #000;padding:0 0 8px}
+  .sign p{color:#000}
+  form,.no-print{display:none !important}
+  .print-only{display:block}
+  .case,.verdict,fieldset,.push{background:#fff}
+  .rows li.err{background:#fff;color:#000;border-left:6px solid #000}
+  .rows li.err .why::before{content:"ERROR: "}
+  .case.fail .num,.verdict .no,.case.fail .stamp{color:#000}
+  h2{margin-top:18px}
+  .cases{grid-template-columns:repeat(3,1fr)}
+  details{display:block}
+  details>summary{list-style:none}
+  details.f .formula{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#141414" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="sign">
+  <div class="wrap">
+    <h1>Close Before the Clock</h1>
+    <p>A raise against an exclusivity clock runs for three months or more. Enter the equity you still need and the date exclusivity ends. The sheet prints dated follow-up touches for one investor and compares the usual raise with one anchor partner who shares in the deal.</p>
+    <p class="clock" id="clock">No dates yet.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<form id="f" autocomplete="off" onsubmit="return false">
+  <fieldset>
+    <legend>Your deal</legend>
+    <div class="grid">
+      <label for="gap">Equity still needed
+        <small>Dollars. 3,000,000 or 3M both work.</small>
+        <input id="gap" inputmode="decimal" type="text">
+      </label>
+      <label for="end">Exclusivity ends
+        <small>The last day the seller is held to you.</small>
+        <input id="end" type="date">
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>The investor</legend>
+    <div class="grid">
+      <label for="src">Where they came from
+        <small>Warm sources get 5 touches. Cold get 7.</small>
+        <select id="src">
+          <option value="lp">LP referral</option>
+          <option value="fo">Family office intro</option>
+          <option value="conf">Conference</option>
+          <option value="cold">Cold list</option>
+        </select>
+      </label>
+      <label for="start">First touch
+        <small>The day touch 1 goes out.</small>
+        <input id="start" type="date">
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <details class="assume" open>
+      <summary>Assumptions</summary>
+      <p class="note">These drive the three cases. The bad case halves your reply rate and has the anchor walk. The good case raises the reply rate by half.</p>
+      <div class="grid">
+        <label for="rate">Reply rate, base case <small>Percent of investors who reply.</small><input id="rate" inputmode="decimal" type="text"></label>
+        <label for="avg">Average check <small>Dollars per small commit.</small><input id="avg" inputmode="decimal" type="text"></label>
+        <label for="rpc">Replies per commit <small>2 means one commit per two replies.</small><input id="rpc" inputmode="decimal" type="text"></label>
+        <label for="cap">Touches you can send a day <small>Your own limit, one person.</small><input id="cap" inputmode="decimal" type="text"></label>
+        <label for="anc">Anchor check <small>Dollars from one partner.</small><input id="anc" inputmode="decimal" type="text"></label>
+        <label for="ancn">Anchor yes rate, 1 in <small>Contacts per anchor yes.</small><input id="ancn" inputmode="decimal" type="text"></label>
+        <label for="walk">Anchor walks on day <small>Bad case only.</small><input id="walk" inputmode="decimal" type="text"></label>
+        <label for="fee">Placement fee rate <small>Percent. Set by agreement and local rules.</small><input id="fee" inputmode="decimal" type="text"></label>
+        <label for="mh">Drafting by hand <small>Minutes per investor, all touches.</small><input id="mh" inputmode="decimal" type="text"></label>
+        <label for="ma">With AI drafts <small>Minutes per investor, including your review.</small><input id="ma" inputmode="decimal" type="text"></label>
+      </div>
+    </details>
+  </fieldset>
+  <div class="btns">
+    <button type="button" id="bPrint">Print the sheet</button>
+    <button type="button" id="bIcs">Download .ics</button>
+    <button type="button" id="bCopy" class="ghost">Copy dates</button>
+    <button type="button" id="bEx" class="ghost">Load the example</button>
+    <button type="button" id="bClear" class="ghost">Clear</button>
+  </div>
+  <p class="note" id="status" role="status" aria-live="polite"></p>
+</form>
+
+<div class="print-only" id="printIn"></div>
+<section id="out" aria-live="polite"></section>
+
+<footer>
+  <p>Credits. Sign painter: the empty state, red error rows with one-sentence reasons, 18pt dates, and a sentence for every result. Creative coder: a cadence that changes shape with deal size and the black-tick bar under the list. Independent sponsor: the date list first, the anchor column with fees in dollars, and no middleman wording. Penelope: seven touches at most per investor and the decision point before the deadline.</p>
+  <p>This sheet gives no legal, tax, or investment advice. Fee rates, terms, and timing rules depend on your agreements and local rules. Enter your own figures. Nothing you enter leaves this page.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var DAY=86400000, KEY="cbtc-v1";
+var $=function(id){return document.getElementById(id);};
+var FIELDS=["gap","end","src","start","rate","avg","rpc","cap","anc","ancn","walk","fee","mh","ma"];
+var SRC={lp:"LP referral",fo:"Family office intro",conf:"Conference",cold:"Cold list"};
+var SRCP={lp:"An LP referral",fo:"A family office intro",conf:"A conference lead",cold:"A cold-list lead"};
+var last=null;
+
+function todayUTC(){var t=new Date();return new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));}
+function parseD(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null;}
+function iso(d){return d.toISOString().slice(0,10);}
+function addD(d,n){return new Date(d.getTime()+n*DAY);}
+function diff(a,b){return Math.round((b-a)/DAY);}
+function fd(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});}
+function money(x){if(x>=1e6)return "$"+(x/1e6).toFixed(1)+"M";if(x>=1e3)return "$"+Math.round(x/1e3)+"k";return "$"+Math.round(x);}
+function moneyFull(x){return "$"+Math.round(x).toLocaleString("en-US");}
+function pct(r){return (Math.round(r*1000)/10)+"%";}
+function n1(x){return (Math.round(x*10)/10).toFixed(1);}
+function parseNum(s){
+  if(s==null)return NaN;s=String(s).trim().replace(/[$,\s%]/g,"");if(!s)return NaN;
+  var mult=1,c=s.slice(-1).toLowerCase();
+  if(c==="m"){mult=1e6;s=s.slice(0,-1);}else if(c==="k"){mult=1e3;s=s.slice(0,-1);}
+  var v=Number(s);return isFinite(v)?v*mult:NaN;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+function example(){
+  var s=todayUTC(),w=s.getUTCDay();
+  if(w===6)s=addD(s,2);else if(w===0)s=addD(s,1);
+  return {gap:"3,000,000",end:iso(addD(s,90)),src:"conf",start:iso(s),rate:"18",avg:"750,000",rpc:"2",cap:"6",anc:"2,000,000",ancn:"12",walk:"45",fee:"3",mh:"40",ma:"6"};
+}
+function setForm(o){FIELDS.forEach(function(k){if(o[k]!=null)$(k).value=o[k];});}
+function getForm(){var o={};FIELDS.forEach(function(k){o[k]=$(k).value;});return o;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(getForm()));}catch(e){}}
+function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+
+/* Cadence: shape depends on lead source and deal size */
+function cadence(warm,gap){
+  var T={
+    intro:["Intro email","an intro email with the teaser"],
+    fu:["Follow-up email","a short follow-up email"],
+    call:["Call","a call"],
+    dr:["Data room access","data room access"],
+    q:["Call on questions","a call on open questions"],
+    sc:["Soft-circle ask","a soft-circle ask"],
+    fin:["Final call","a final call"],
+    terms:["Terms summary","a one-page terms summary"]
+  };
+  var off,types;
+  if(gap<2e6){
+    if(warm){off=[0,3,10,21];types=["intro","call","terms","sc"];}
+    else{off=[0,3,10,21,35];types=["intro","call","terms","sc","fin"];}
+  }else if(warm){off=[0,2,7,14,21];types=["intro","call","dr","q","sc"];}
+  else if(gap>=1e7){off=[0,2,7,14,21,28,35];types=["intro","call","dr","fu","q","sc","fin"];}
+  else{off=[0,2,7,14,21,28,35];types=["intro","fu","call","dr","q","sc","fin"];}
+  var steps=off.map(function(o,i){return {off:o,label:T[types[i]][0],phrase:T[types[i]][1]};});
+  var drAt=types.indexOf("dr")+1;
+  return {steps:steps,n:steps.length,len:off[off.length-1],drAt:drAt};
+}
+
+function read(){
+  var o=getForm(),v={},errs=[],bad=[];
+  v.gap=parseNum(o.gap);v.end=parseD(o.end);v.start=parseD(o.start);v.src=o.src;
+  v.rate=parseNum(o.rate)/100;v.avg=parseNum(o.avg);v.rpc=parseNum(o.rpc);v.cap=parseNum(o.cap);
+  v.anc=parseNum(o.anc);v.ancn=Math.round(parseNum(o.ancn));v.walk=Math.round(parseNum(o.walk));
+  v.fee=parseNum(o.fee)/100;v.mh=parseNum(o.mh);v.ma=parseNum(o.ma);
+  v.empty=!o.gap.trim()||!o.end;
+  if(v.empty)return v;
+  if(!v.start){v.start=todayUTC();}
+  function chk(cond,id,msg){if(!cond){errs.push(msg);bad.push(id);}}
+  chk(v.gap>0,"gap","Equity still needed has to be a dollar amount above zero.");
+  chk(v.end instanceof Date,"end","Exclusivity end has to be a date.");
+  if(v.end&&v.start)chk(diff(v.start,v.end)>0,"end","Exclusivity ends on or before the first touch, so no touch can land in time.");
+  chk(v.rate>0&&v.rate<=1,"rate","Reply rate has to be between 0.1 and 100 percent.");
+  chk(v.avg>0,"avg","Average check has to be above zero.");
+  chk(v.rpc>=1,"rpc","Replies per commit has to be 1 or more.");
+  chk(v.cap>0,"cap","Touches you can send a day has to be above zero.");
+  chk(v.anc>0,"anc","Anchor check has to be above zero.");
+  chk(v.ancn>=1,"ancn","Anchor yes rate has to be 1 in 1 or more.");
+  chk(v.walk>=1,"walk","The anchor walk day has to be day 1 or later.");
+  chk(v.fee>=0&&v.fee<1,"fee","Placement fee rate has to be between 0 and 100 percent.");
+  chk(v.mh>=0,"mh","Drafting minutes by hand cannot be negative.");
+  chk(v.ma>=0,"ma","Drafting minutes with AI cannot be negative.");
+  v.errs=errs;v.bad=bad;return v;
+}
+
+function usual(v,cad,days,rate){
+  var C=Math.ceil(v.gap/v.avg),R=C*v.rpc,I=Math.ceil(R/rate),T=I*cad.n,load=T/days;
+  var fits=cad.len<days;
+  var maxI=Math.floor(v.cap*days/cad.n);
+  var exp=fits?maxI*rate/v.rpc*v.avg:0;
+  var reached=Math.min(v.gap,exp);
+  return {C:C,R:R,I:I,T:T,load:load,fits:fits,holds:fits&&load<=v.cap+1e-9,reached:reached,short:v.gap-reached,inv:I,rate:rate};
+}
+function anchorP(v,cad,wcad,days,rate,walks){
+  var A=v.ancn,aAmt=Math.min(v.anc,v.gap),small=Math.max(0,v.gap-aAmt);
+  var C2=Math.ceil(small/v.avg),R2=C2*v.rpc,I2=C2?Math.ceil(R2/rate):0;
+  var T1=(A+I2)*cad.n,load=T1/days,T2=0,fits=cad.len<days,fits2=true,win=0;
+  if(walks){win=days-v.walk;fits2=v.walk<days&&v.walk+1+wcad.len<=days;T2=A*wcad.n;load+=win>0?T2/win:Infinity;}
+  var budget=v.cap*days-A*cad.n-T2,maxS=Math.max(0,Math.floor(budget/cad.n));
+  var anchorIn=(fits&&fits2)?aAmt:0;
+  var smallExp=fits?maxS*rate/v.rpc*v.avg:0;
+  var reached=Math.min(v.gap,anchorIn+Math.min(small,smallExp));
+  return {A:A,aAmt:aAmt,small:small,C2:C2,I2:I2,T:T1+T2,T2:T2,load:load,fits:fits&&fits2,fits2:fits2,win:win,
+    holds:fits&&fits2&&load<=v.cap+1e-9,reached:reached,short:v.gap-reached,inv:A+I2+(walks?A:0),rate:rate,walks:walks};
+}
+
+function bar(reached,gap){
+  var w=Math.max(0,Math.min(300,300*reached/gap));
+  return '<svg class="bar" viewBox="0 0 300 16" role="img" aria-label="'+esc(money(reached)+" of "+money(gap)+" expected")+'">'+
+    '<rect x="0" y="0" width="300" height="16" fill="url(#hatch)" stroke="#141414" stroke-width="2"/>'+
+    '<rect x="0" y="0" width="'+w.toFixed(1)+'" height="16" fill="#141414"/></svg>';
+}
+
+function timeline(v,cad,days){
+  var W=1000,x=function(d){return Math.min(W,Math.max(0,d/days*W));};
+  var lastStart=days-cad.len,s='<svg class="bar" viewBox="0 0 1000 70" role="img" aria-label="Timeline from first touch to exclusivity end">';
+  if(lastStart<days){var hs=x(Math.max(0,lastStart));s+='<rect x="'+hs+'" y="18" width="'+(W-hs)+'" height="22" fill="url(#hatch)"/>';}
+  s+='<line x1="0" y1="29" x2="1000" y2="29" stroke="#141414" stroke-width="4"/>';
+  cad.steps.forEach(function(st){var over=st.off>days;var xx=x(st.off);
+    s+='<line x1="'+xx+'" y1="10" x2="'+xx+'" y2="48" stroke="'+(over?"#a3170f":"#141414")+'" stroke-width="'+(over?6:4)+'"/>';});
+  var dp=days-35;
+  if(dp>0){var dx=x(dp);s+='<line x1="'+dx+'" y1="4" x2="'+dx+'" y2="54" stroke="#141414" stroke-width="2" stroke-dasharray="4 3"/>'+
+    '<text x="'+Math.min(dx+4,930)+'" y="66" font-size="13" font-family="system-ui,sans-serif">decision</text>';}
+  s+='<text x="0" y="66" font-size="13" font-family="system-ui,sans-serif">day 0</text>';
+  s+='<text x="1000" y="66" font-size="13" text-anchor="end" font-family="system-ui,sans-serif">day '+days+', exclusivity ends</text></svg>';
+  return s;
+}
+
+function render(){
+  var v=read(),out=$("out");
+  FIELDS.forEach(function(k){$(k).classList.remove("bad");});
+  last=null;
+  if(v.empty){
+    $("clock").textContent="No dates yet.";
+    out.innerHTML='<div class="empty"><p class="big">No dates yet. Your exclusivity clock is running anyway.</p>'+
+      '<p>Enter the equity you still need and the date exclusivity ends. The dates and both paths fill in from there.</p>'+
+      '<p class="note">Nothing is saved anywhere but this browser.</p>'+
+      '<button type="button" class="no-print" id="bEx2">Load the example</button></div>';
+    var b=$("bEx2");if(b)b.onclick=loadExample;
+    $("printIn").textContent="";
+    return;
+  }
+  if(v.errs.length){
+    v.bad.forEach(function(k){$(k).classList.add("bad");});
+    $("clock").textContent="Check the red fields.";
+    out.innerHTML='<div class="errbox" role="alert"><h3>The sheet cannot print yet</h3>'+v.errs.map(function(e){return "<p>"+esc(e)+"</p>";}).join("")+'</div>';
+    return;
+  }
+  var warm=v.src==="lp"||v.src==="fo";
+  var cad=cadence(warm,v.gap),wcad=cadence(true,v.gap);
+  var days=diff(v.start,v.end);
+  $("clock").textContent="Exclusivity ends "+fd(v.end)+". That is "+days+" days from your first touch.";
+
+  /* Date list */
+  var rows=[],events=[];
+  cad.steps.forEach(function(st,i){
+    var d=addD(v.start,st.off),dl=diff(d,v.end),why=[];
+    var wd=d.getUTCDay();
+    if(wd===0)why.push("This touch falls on a Sunday. Move it to "+fd(addD(d,1))+".");
+    if(wd===6)why.push("This touch falls on a Saturday. Move it to "+fd(addD(d,2))+".");
+    if(dl<0)why.push("This touch falls "+(-dl)+" day"+(dl===-1?"":"s")+" after exclusivity ends.");
+    var when=dl>0?dl+" day"+(dl===1?"":"s")+" before exclusivity ends":dl===0?"the day exclusivity ends":(-dl)+" days after exclusivity ends";
+    var sent="Touch "+(i+1)+" of "+cad.n+" is "+st.phrase+" on "+fd(d)+", "+when+".";
+    rows.push({d:d,html:'<li class="'+(why.length?"err":"")+'"><div class="d">'+fd(d)+'</div><div><div class="k">Touch '+(i+1)+" of "+cad.n+": "+esc(st.label)+'</div><div class="s">'+esc(sent)+'</div>'+
+      (why.length?'<div class="s why">'+esc(why.join(" "))+'</div>':"")+'</div></li>'});
+    events.push({d:d,t:"Touch "+(i+1)+" of "+cad.n+": "+st.label,desc:sent+(why.length?" "+why.join(" "):"")});
+  });
+  var dpDay=days-35;
+  if(dpDay>0){
+    var dp=addD(v.start,dpDay),half=v.gap/2;
+    var dsent="If soft circles are under "+money(half)+" by "+fd(dp)+", decide whether to ask the seller for 30 days.";
+    rows.push({d:dp,html:'<li class="mark"><div class="d">'+fd(dp)+'</div><div><div class="k">Decision point, day '+dpDay+'</div><div class="s">'+esc(dsent)+'</div>'+
+      '<div class="note">The sheet marks the date. It does not draft the request. Penelope holds that this date is the request with its name taken off. That argument is still open.</div></div></li>'});
+    events.push({d:dp,t:"Decision point: soft circles vs "+money(half),desc:dsent});
+  }
+  rows.push({d:v.end,html:'<li class="mark endrow"><div class="d">'+fd(v.end)+'</div><div><div class="k">Exclusivity ends</div><div class="s">Exclusivity ends on '+fd(v.end)+', day '+days+' from your first touch.</div></div></li>'});
+  events.push({d:v.end,t:"Exclusivity ends",desc:"Exclusivity ends, day "+days+" from the first touch."});
+  rows.sort(function(a,b){return a.d-b.d;});
+  events.sort(function(a,b){return a.d-b.d;});
+
+  var shape=SRCP[v.src]+" gets "+cad.n+" touches over "+cad.len+" days.";
+  if(v.gap<2e6)shape+=" Under $2.0M still needed, the sequence is cut short and a terms summary replaces the data room.";
+  else if(v.gap>=1e7)shape+=" Above $10.0M still needed, data room access comes by touch "+cad.drAt+".";
+  else shape+=" At "+money(v.gap)+" still needed, data room access comes at touch "+cad.drAt+".";
+  var lastStart=addD(v.end,-cad.len);
+  var lsSent=cad.len<days?"No new "+SRC[v.src].toLowerCase()+" investor should start after "+fd(lastStart)+", or the last touch falls after exclusivity ends. The hatched stretch on the bar marks those days.":
+    "This sequence is "+cad.len+" days long and only "+days+" days remain, so it cannot finish before exclusivity ends.";
+
+  /* Cases */
+  var bR=v.rate/2,gR=Math.min(0.95,v.rate*1.5);
+  var U={bad:usual(v,cad,days,bR),base:usual(v,cad,days,v.rate),good:usual(v,cad,days,gR)};
+  var Aa={bad:anchorP(v,cad,wcad,days,bR,true),base:anchorP(v,cad,wcad,days,v.rate,false),good:anchorP(v,cad,wcad,days,gR,false)};
+
+  function inputsLine(r,walks){return "Reply rate "+pct(r)+" · "+v.cap+" touches a day"+(walks?" · anchor walks day "+v.walk:"");}
+  function usualCard(key,lab,c){
+    var s1="At a "+pct(c.rate)+" reply rate you need "+c.I+" investors and "+c.T+" touches, which is "+n1(c.load)+" touches a day against your "+v.cap+".";
+    var s2="The expected raise by "+fd(v.end)+" is "+money(c.reached)+" of "+money(v.gap)+(c.short>1?", so you are "+money(c.short)+" short.":", so the gap closes.");
+    var s3=c.fits?"":"The "+cad.len+"-day sequence does not fit in "+days+" days.";
+    return card(lab,inputsLine(c.rate,false),n1(c.load),"touches a day",[s1,s2,s3],c);
+  }
+  function anchorCard(key,lab,c){
+    var s1="With 1 anchor yes from "+c.A+" contacts and "+c.I2+" investors for "+money(c.small)+" in small checks, you send "+c.T+" touches, about "+n1(c.load)+" a day against your "+v.cap+".";
+    var s2="";
+    if(c.walks){
+      s2="The anchor walks on day "+v.walk+". The sheet reprints from day "+(v.walk+1)+", "+fd(addD(v.start,v.walk+1))+", with up to "+money(v.gap)+" open and "+c.win+" days left. You re-approach "+c.A+" contacts who already have the teaser, at "+wcad.n+" touches each.";
+      if(!c.fits2)s2+=" A "+wcad.len+"-day re-approach does not fit before exclusivity ends.";
+    }
+    var s3="The expected raise by "+fd(v.end)+" is "+money(c.reached)+" of "+money(v.gap)+(c.short>1?", so you are "+money(c.short)+" short.":", so the gap closes.");
+    return card(lab,inputsLine(c.rate,c.walks),n1(c.load),"touches a day",[s1,s2,s3],c);
+  }
+  function card(lab,inp,big,unit,sents,c){
+    return '<div class="case'+(c.holds?"":" fail")+'"><div class="hd"><span>'+lab+'</span><span class="stamp">'+(c.holds?"Holds":"Fails")+'</span></div>'+
+      '<div class="in">'+esc(inp)+'</div><div><span class="num">'+big+'</span> <span class="unit">'+unit+'</span></div>'+
+      sents.filter(Boolean).map(function(s){return "<p>"+esc(s)+"</p>";}).join("")+
+      '<p><b>'+(c.holds?"This case holds.":"This case fails.")+'</b></p>'+bar(c.reached,v.gap)+'</div>';
+  }
+
+  /* Push or safer setting */
+  function pushUsual(){
+    var c=U.bad;
+    if(c.holds){
+      var r=bR,lastOk=bR,nxt=null;
+      while(r>0.0051){r=Math.round((r-0.005)*1000)/1000;var t=usual(v,cad,days,r);if(t.holds)lastOk=r;else{nxt=t;break;}}
+      return '<p class="push">The usual path holds down to a '+pct(lastOk)+' reply rate.'+(nxt?" At "+pct(nxt.rate)+" it needs "+n1(nxt.load)+" touches a day, above your "+v.cap+".":"")+'</p>';
+    }
+    var need=Math.ceil(c.load*10)/10,minBase=null;
+    for(var b=v.rate;b<=1.0001;b=Math.round((b+0.005)*1000)/1000){if(usual(v,cad,days,b/2).holds){minBase=b;break;}}
+    return '<p class="push no">Safer setting first: to hold the bad case on the usual path you would need '+Math.ceil(need)+' touches a day instead of '+v.cap+
+      (minBase?', or a base reply rate of at least '+pct(minBase)+' instead of '+pct(v.rate):'')+'.</p>';
+  }
+  function pushAnchor(){
+    var c=Aa.bad;
+    if(c.holds){
+      var r=bR,lastOk=bR,nxt=null;
+      while(r>0.0051){r=Math.round((r-0.005)*1000)/1000;var t=anchorP(v,cad,wcad,days,r,true);if(t.holds)lastOk=r;else{nxt=t;break;}}
+      return '<p class="push">The anchor path holds down to a '+pct(lastOk)+' reply rate with the anchor walking on day '+v.walk+'.'+(nxt?" At "+pct(nxt.rate)+" it needs "+n1(nxt.load)+" touches a day, above your "+v.cap+".":"")+'</p>';
+    }
+    var need=Math.ceil(c.load),txt='Safer setting first: to hold the bad case on the anchor path you would need '+(isFinite(need)?need+' touches a day instead of '+v.cap:'more days after the walk');
+    if(!c.fits2)txt+=', and the anchor walk has to come before day '+Math.max(1,days-wcad.len-1)+' so a re-approach still fits';
+    return '<p class="push no">'+esc(txt)+'.</p>';
+  }
+
+  var fee=v.fee*v.gap;
+  var usualHtml='<div class="path"><h3>Usual raise<span class="tag">usual path</span></h3>'+
+    '<p class="sent">Many small checks from the full investor list. If you hand this path to a placement agent at '+pct(v.fee)+', the fee is '+moneyFull(fee)+' on '+money(v.gap)+', and the agent works from your investor list. Fee rates vary by agreement and local rules, so enter your own.</p>'+
+    '<div class="cases">'+usualCard("bad","Bad case",U.bad)+usualCard("base","Base case",U.base)+usualCard("good","Good case",U.good)+'</div>'+pushUsual()+'</div>';
+  var anchorHtml='<div class="path"><h3>One anchor partner<span class="tag">shortcut</span></h3>'+
+    '<p class="sent">One partner puts in '+money(Math.min(v.anc,v.gap))+' and takes equity pro rata, and small checks cover the remaining '+money(Math.max(0,v.gap-v.anc))+'. On the terms you set, the board seat and the promote stay with you. There is no placement fee on this path, so the fee is $0.</p>'+
+    '<div class="cases">'+anchorCard("bad","Bad case",Aa.bad)+anchorCard("base","Base case",Aa.base)+anchorCard("good","Good case",Aa.good)+'</div>'+pushAnchor()+'</div>';
+
+  var anchorFirst;
+  if(Aa.bad.holds!==U.bad.holds)anchorFirst=Aa.bad.holds;
+  else anchorFirst=Aa.bad.load<=U.bad.load;
+
+  var vlines=[];
+  vlines.push('<p class="'+(Aa.bad.holds?"":"no")+'">'+esc("On the anchor path the plan "+(Aa.bad.holds?"holds":"does not hold")+" in the bad case, at "+n1(Aa.bad.load)+" touches a day against your "+v.cap+".")+'</p>');
+  vlines.push('<p class="'+(U.bad.holds?"":"no")+'">'+esc("On the usual path the plan "+(U.bad.holds?"holds":"does not hold")+" in the bad case: at a "+pct(bR)+" reply rate it needs "+U.bad.I+" investors and "+n1(U.bad.load)+" touches a day.")+'</p>');
+  if(Aa.bad.holds&&!U.bad.holds)vlines.push("<p>"+esc("A close by "+fd(v.end)+" is reachable in the bad case only on the anchor path.")+"</p>");
+  else if(!Aa.bad.holds&&!U.bad.holds)vlines.push('<p class="no">'+esc("Neither path holds the bad case at these settings. The safer setting for each path is shown under its cases.")+"</p>");
+  else if(Aa.bad.holds&&U.bad.holds)vlines.push("<p>"+esc("Both paths reach a close by "+fd(v.end)+" in the bad case at these settings.")+"</p>");
+
+  /* AI drafting */
+  function hrs(inv,m){return inv*m/60;}
+  function aiLine(path,cs,inv){
+    var h=hrs(inv,v.mh),a=hrs(inv,v.ma);
+    return "<li>"+esc(path+", "+cs+": "+inv+" investors take "+n1(h)+" hours to draft by hand and "+n1(a)+" hours with AI drafts, which gives back "+n1(h-a)+" hours.")+"</li>";
+  }
+  var aiHtml='<ul class="ai">'+aiLine("Usual path","base case",U.base.inv)+aiLine("Usual path","bad case",U.bad.inv)+
+    aiLine("Anchor path","base case",Aa.base.inv)+aiLine("Anchor path","bad case",Aa.bad.inv)+'</ul>'+
+    '<p class="note">This page drafts nothing. The minutes are your own estimate, set in the assumptions. If the deal dies on day 70, the drafting hours you did not spend stay with you.</p>'+
+    '<p class="sent"><b>A person still does these steps.</b></p><ul class="ai"><li>Chooses which investors get contacted.</li><li>Reads, edits, and signs every message before it goes out.</li><li>Makes the call at the decision point.</li><li>Checks every date before importing the calendar file.</li></ul>';
+
+  /* Formulas, base-case numbers */
+  var b=U.base,ab=Aa.base;
+  var f="Commits needed = ceil(equity needed ÷ average check) = ceil("+money(v.gap)+" ÷ "+money(v.avg)+") = "+b.C+"\n"+
+    "Replies needed = commits × replies per commit = "+b.C+" × "+v.rpc+" = "+b.R+"\n"+
+    "Investors = ceil(replies ÷ reply rate) = ceil("+b.R+" ÷ "+pct(v.rate)+") = "+b.I+"\n"+
+    "Touches = investors × touches per investor = "+b.I+" × "+cad.n+" = "+b.T+"\n"+
+    "Touches a day = touches ÷ days to exclusivity end = "+b.T+" ÷ "+days+" = "+n1(b.load)+"\n"+
+    "Anchor path touches = (anchor contacts + small-check investors) × touches per investor = ("+ab.A+" + "+ab.I2+") × "+cad.n+" = "+ab.T+"\n"+
+    "Bad case adds anchor contacts × warm touches ÷ days after the walk = "+Aa.bad.A+" × "+wcad.n+" ÷ "+Aa.bad.win+" a day\n"+
+    "Expected raise = floor(touches a day you can send × days ÷ touches per investor) × reply rate ÷ replies per commit × average check, capped at the amount needed\n"+
+    "A case holds when touches a day ≤ "+v.cap+" and every sequence ends on or before exclusivity end\n"+
+    "Bad case: reply rate × 0.5 = "+pct(bR)+", anchor walks on day "+v.walk+". Good case: reply rate × 1.5 = "+pct(gR)+"\n"+
+    "Placement fee = fee rate × equity needed = "+pct(v.fee)+" × "+money(v.gap)+" = "+moneyFull(fee)+"\n"+
+    "Decision point = exclusivity end − 35 days. Threshold = half the equity needed = "+money(v.gap/2)+"\n"+
+    "Drafting hours = investors × minutes per investor ÷ 60";
+
+  out.innerHTML=
+    '<h2>Dates for this investor</h2><p class="lede">'+esc(shape)+'</p>'+
+    '<ul class="rows">'+rows.map(function(r){return r.html;}).join("")+'</ul>'+
+    '<p class="legend no-print">Rows that break a rule turn red with the reason: <span>This touch falls on a Sunday. Move it to Monday.</span></p>'+
+    timeline(v,cad,days)+'<p class="note">'+esc(lsSent)+'</p>'+
+    '<h2>Two paths, three cases</h2><p class="lede">Same inputs for both paths. Each case lists the inputs that drive it. Black is the money you are expected to reach by the deadline. Hatched is the money you are not.</p>'+
+    '<div class="verdict">'+vlines.join("")+'</div>'+
+    (anchorFirst?anchorHtml+usualHtml:usualHtml+anchorHtml)+
+    '<h2>Drafting time, with and without AI</h2>'+aiHtml+
+    '<details class="f"><summary>Formulas</summary><div class="formula">'+esc(f)+'</div></details>';
+
+  $("printIn").textContent="Inputs: "+money(v.gap)+" equity still needed. Exclusivity ends "+fd(v.end)+". Lead source: "+SRC[v.src]+". First touch "+fd(v.start)+". Base reply rate "+pct(v.rate)+", average check "+money(v.avg)+", "+v.rpc+" replies per commit, "+v.cap+" touches a day, anchor "+money(v.anc)+" at 1 in "+v.ancn+".";
+  last={events:events,v:v};
+}
+
+/* Exports */
+function pad(n){return (n<10?"0":"")+n;}
+function icsDate(d){return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate());}
+function icsEsc(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");}
+function say(t){$("status").textContent=t;}
+function downloadIcs(){
+  if(!last){say("There are no dates to export yet.");return;}
+  var now=new Date(),st=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+"Z";
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Close Before the Clock//EN","CALSCALE:GREGORIAN"];
+  last.events.forEach(function(e,i){
+    L.push("BEGIN:VEVENT","UID:cbtc-"+icsDate(e.d)+"-"+i+"-"+Math.random().toString(36).slice(2,8),"DTSTAMP:"+st,
+      "DTSTART;VALUE=DATE:"+icsDate(e.d),"DTEND;VALUE=DATE:"+icsDate(addD(e.d,1)),"SUMMARY:"+icsEsc(e.t),"DESCRIPTION:"+icsEsc(e.desc),"END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  try{
+    var blob=new Blob([L.join("\r\n")],{type:"text/calendar"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="follow-up-dates.ics";document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    say("The calendar file holds "+last.events.length+" dates.");
+  }catch(e){say("This browser blocked the download. Use Copy dates instead.");}
+}
+function copyDates(){
+  if(!last){say("There are no dates to copy yet.");return;}
+  var txt=last.events.map(function(e){return fd(e.d)+"\t"+e.t;}).join("\n");
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=txt;ta.className="sr";document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();
+    say(ok?"Copied "+last.events.length+" dates.":"Copy was blocked. Select the dates on the page instead.");
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){say("Copied "+last.events.length+" dates.");},fallback);
+    }else fallback();
+  }catch(e){fallback();}
+}
+function loadExample(){setForm(example());save();render();say("The worked example is loaded: $3.0M still needed, 90 days of exclusivity, a conference lead.");}
+function clearAll(){$("gap").value="";$("end").value="";$("start").value="";save();render();say("Cleared.");}
+
+FIELDS.forEach(function(k){$(k).addEventListener("input",function(){save();render();});$(k).addEventListener("change",function(){save();render();});});
+$("bPrint").onclick=function(){window.print();};
+$("bIcs").onclick=downloadIcs;
+$("bCopy").onclick=copyDates;
+$("bEx").onclick=loadExample;
+$("bClear").onclick=clearAll;
+
+var saved=load();
+setForm(example());
+if(saved)setForm(saved);
+render();
+})();
+</script>
+</body>
+</html>
