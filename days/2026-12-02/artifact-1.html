@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What They Ask First: a buyer's risk register for owners preparing to sell</title>
+<style>
+:root{
+  --paper:#f5f2ec;--card:#fffdf9;--ink:#1d1d1b;--muted:#5b5750;--rule:#d3ccbf;
+  --slate:#24272c;--tc:#c8432f;--low:#dbe6d1;--mid:#f0d89e;--hot:#e8906f;--high:#c8432f;
+  --ok:#2f6b3a;--bad:#a3321f;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.top{background:var(--slate);color:#f5f2ec;padding:22px 0 18px;border-bottom:6px solid var(--tc)}
+.kick{font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e9b7a9;margin:0 0 6px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.02;margin:0 0 10px;letter-spacing:-.01em}
+.lede{max-width:62ch;margin:0 0 12px;color:#ddd8cf}
+.meter{display:flex;flex-wrap:wrap;gap:8px;font:13px/1.3 var(--mono)}
+.meter span{border:1px solid #5a5e66;padding:4px 8px;border-radius:3px}
+.meter b{color:#fff}
+section{margin:22px 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.stephead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;flex-wrap:wrap}
+.tc{font:700 13px/1 var(--mono);background:var(--ink);color:var(--paper);padding:5px 7px;border-radius:2px}
+h2{font-size:22px;margin:0}
+h3{font-size:17px;margin:16px 0 8px}
+h4{margin:0 0 4px;font-size:15px}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.help{color:var(--muted);font-size:13px;margin:4px 0 0}
+.formula{font:13px/1.45 var(--mono);background:#efeae0;border-left:3px solid var(--ink);padding:8px 10px;margin:10px 0 0;white-space:pre-wrap}
+.empty{border:1px dashed var(--muted);border-radius:4px;padding:12px;color:var(--ink);background:#faf7f1;font-size:14px}
+button{font:inherit;font-size:14px;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer;min-height:40px}
+button.pri{background:var(--ink);color:var(--paper)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* asked first */
+.asked{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ask{background:var(--card);border:1px solid var(--rule);border-top:5px solid var(--high);border-radius:6px;padding:12px}
+.ask .n{font:700 12px var(--mono);color:var(--tc)}
+.ask q{display:block;font-size:18px;line-height:1.3;font-weight:600;margin:4px 0 6px;quotes:"\201C" "\201D"}
+.ask .r{font-size:13px;color:var(--muted)}
+/* step 1 */
+.qual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.qual label{font-weight:600;font-size:14px;display:block}
+input[type=number],select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);min-height:40px}
+input[type=number]{width:100%;max-width:180px}
+.qual select{width:100%;max-width:260px}
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.rh{display:grid;grid-template-columns:1fr 66px 66px;gap:6px;font:600 11px var(--mono);text-transform:uppercase;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--rule)}
+.risk{display:grid;grid-template-columns:1fr 66px 66px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.risk label{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer}
+.risk input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--tc)}
+.risk select{width:66px;padding:4px}
+.risk.off label span{color:var(--muted)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:600 11px var(--mono);text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:2px solid var(--ink);padding:6px}
+td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
+td.num{font-family:var(--mono);white-space:nowrap}
+.badge{display:inline-block;font:700 11px var(--mono);background:var(--high);color:#fff;padding:2px 6px;border-radius:2px;margin-top:3px}
+td q{quotes:"\201C" "\201D";font-style:italic}
+.sc1,.sc2{background:var(--low)}.sc3,.sc4{background:var(--mid)}.sc6{background:var(--hot)}.sc9{background:var(--high);color:#fff}
+.pill{display:inline-block;min-width:28px;text-align:center;padding:1px 6px;border-radius:3px;font-weight:700}
+.late{color:var(--bad);font-weight:600}
+/* grid + plan */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.heat{display:grid;grid-template-columns:26px repeat(3,1fr);grid-template-rows:repeat(3,minmax(96px,auto)) 26px;gap:4px}
+.cell{border-radius:4px;padding:6px;font-size:13px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;border:1px solid rgba(0,0,0,.08)}
+.cell .e{font-size:12px;color:var(--ink);opacity:.8}
+.cell.sc9 .e{color:#fff;opacity:.95}
+.chip{background:var(--card);color:var(--ink);border:1px solid rgba(0,0,0,.25);border-radius:3px;padding:2px 6px;font-size:12px;line-height:1.3}
+.chip.open{border-style:dashed}
+.ax{font:600 11px var(--mono);color:var(--muted);display:flex;align-items:center;justify-content:center}
+.ax.y{writing-mode:vertical-rl;transform:rotate(180deg)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.case{border:1px solid var(--rule);border-radius:5px;padding:10px;background:#fff}
+.case.bad{border-top:4px solid var(--bad)}.case.base{border-top:4px solid var(--ink)}.case.good{border-top:4px solid var(--ok)}
+.case .in{font-size:12px;color:var(--muted);margin:0 0 6px}
+.big{font:700 24px/1.1 var(--mono);margin:4px 0}
+.case p{margin:4px 0;font-size:13px}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:4px;font-size:14px}
+.verdict.no{background:#f6e1dc;border-left:4px solid var(--bad)}
+.verdict.yes{background:#e3eedc;border-left:4px solid var(--ok)}
+.verdict p{margin:4px 0}
+.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.inputs label{font-size:13px;font-weight:600;display:block}
+.ptable td,.ptable th{text-align:right}
+.ptable td:first-child,.ptable th:first-child{text-align:left}
+ul.tight{margin:6px 0;padding-left:20px;font-size:14px}
+textarea{width:100%;min-height:200px;font:13px/1.4 var(--mono);padding:10px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink)}
+footer{border-top:2px solid var(--ink);margin-top:30px;padding:14px 0 30px;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+@media (max-width:820px){
+  .asked,.cases{grid-template-columns:1fr}
+  .two,.risks,.qual{grid-template-columns:1fr}
+  .inputs{grid-template-columns:1fr 1fr}
+  .rtable thead{display:none}
+  .rtable tr{display:block;border-bottom:2px solid var(--rule);padding:6px 0}
+  .rtable td{display:block;border:0;padding:3px 0}
+  .rtable td::before{content:attr(data-l);display:block;font:600 11px var(--mono);text-transform:uppercase;color:var(--muted)}
+}
+@media (prefers-reduced-motion:no-preference){.chip,.cell{transition:background-color .2s}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  header.top{background:#fff;color:#000;border-bottom:3px solid #000}
+  .lede,.kick{color:#000}.meter span{border-color:#000}.meter b{color:#000}
+  .noprint{display:none!important}
+  .card,.case,.ask{break-inside:avoid}
+  section{break-inside:auto}
+  textarea{display:none}
+  .cell,.pill,.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kick">Risk register · 12 boxes · 2 questions · about 90 seconds</p>
+    <h1>What They Ask First</h1>
+    <p class="lede">Buyers check the same 12 things before they talk price. Tick the ones that are true of your business and score each from 1 to 3. The page ranks them in the order a buyer will ask, then sets the months of fixes against your sale date. No sign-up. Price comes last, in step 3.</p>
+    <div class="meter" id="meter" aria-live="polite"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-asked">
+    <div class="stephead"><span class="tc">ASKED FIRST</span><h2 id="h-asked">The three questions a buyer opens with</h2></div>
+    <div id="asked"></div>
+  </section>
+
+  <section aria-labelledby="h-s1">
+    <div class="stephead"><span class="tc">00:00</span><h2 id="h-s1">Step 1. Two questions, then tick what is true</h2><p class="sub">About 45 seconds. A worked example is loaded: an engineering services firm, £4m turnover.</p></div>
+    <div class="card">
+      <div class="qual">
+        <div>
+          <label for="band">Revenue band</label>
+          <select id="band"></select>
+          <p class="help">Sets a rough adviser cost in step 3. You can overwrite it.</p>
+        </div>
+        <div>
+          <label for="months">Months until you want to sell</label>
+          <input id="months" type="number" min="1" max="120" step="1" inputmode="numeric">
+          <p class="help">The fixes are set against this date.</p>
+        </div>
+      </div>
+      <p class="help" style="margin-bottom:6px">Likely: 1 unlikely, 3 already true. Impact: 1 small price cut, 3 buyer walks. Changing a score ticks the box.</p>
+      <div class="risks" id="risks"></div>
+      <div class="row noprint" style="margin-top:12px">
+        <button type="button" id="reset">Reset to worked example</button>
+        <button type="button" id="clear">Clear all</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-s2">
+    <div class="stephead"><span class="tc">00:45</span><h2 id="h-s2">Step 2. The ranked register and the fix plan</h2><p class="sub">Read the top three rows and the top-right cell. That is the meeting.</p></div>
+    <div class="card">
+      <div id="tablewrap"></div>
+      <p class="formula">Score = likelihood × impact (1 to 9). Rows sort by score, highest first. Ties go to the fix that takes longer, so it starts first.</p>
+      <div class="two">
+        <div>
+          <div class="row" style="justify-content:space-between">
+            <h3 style="margin:0">Heat grid</h3>
+            <div class="row noprint" role="group" aria-label="Grid view">
+              <button type="button" id="vNow" aria-pressed="true">Now</button>
+              <button type="button" id="vAfter" aria-pressed="false">After fixes</button>
+            </div>
+          </div>
+          <p class="help" id="gridnote"></p>
+          <div class="heat" id="heat" style="margin-top:8px"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0" id="planhead">Fix plan against your sale date</h3>
+          <div id="plan"></div>
+          <p class="formula">Fixes run in rank order, 2 at a time. Each starts when a slot frees up.
+Finish month = end of the last fix.
+Bad: 2 at a time + 6-month slip. Base: 2 at a time. Good: 3 at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-s3">
+    <div class="stephead"><span class="tc">01:30</span><h2 id="h-s3">Step 3. Price, after the risks</h2><p class="sub">Optional. Figures are before tax and fees. Multiples vary by sector; enter your own.</p></div>
+    <div class="card">
+      <h3 style="margin-top:0">Sell all now, or keep a share and sell it after the fixes</h3>
+      <div class="inputs">
+        <div><label for="profit">Last year's profit, £ (optional)</label><input id="profit" data-k="profit" type="number" min="0" step="10000" inputmode="numeric"></div>
+        <div><label for="m0">Multiple now, open risks</label><input id="m0" data-k="m0" type="number" min="0" step="0.1"></div>
+        <div><label for="m1">Multiple after fixes</label><input id="m1" data-k="m1" type="number" min="0" step="0.1"></div>
+        <div><label for="keep">Share you keep, %</label><input id="keep" data-k="keep" type="number" min="0" max="100" step="5"></div>
+        <div><label for="bad">Bad case: profit falls, %</label><input id="bad" data-k="bad" type="number" min="0" max="100" step="5"></div>
+        <div><label for="good">Good case: profit grows, %</label><input id="good" data-k="good" type="number" min="0" max="100" step="5"></div>
+        <div><label for="mgood">Good case: later multiple</label><input id="mgood" data-k="mgood" type="number" min="0" step="0.1"></div>
+      </div>
+      <div id="price"></div>
+      <p class="formula">Sell all now = profit × multiple now.
+Keep a share = (1 − kept) × profit × multiple now
+             + kept × profit × (1 + profit change) × later multiple.
+No discount is applied for waiting. Tax on sale depends on where you live; ask your accountant.</p>
+
+      <h3>Getting ready for diligence: advisers, or an AI pre-read your accountant checks</h3>
+      <div class="inputs">
+        <div><label for="adv">Adviser-prepared pack, £</label><input id="adv" data-k="adv" type="number" min="0" step="1000"></div>
+        <div><label for="ai">AI pre-read, £</label><input id="ai" data-k="ai" type="number" min="0" step="50"></div>
+        <div><label for="hrs">Accountant review, hours</label><input id="hrs" data-k="hrs" type="number" min="0" step="1"></div>
+        <div><label for="rate">Accountant rate, £ per hour</label><input id="rate" data-k="rate" type="number" min="0" step="10"></div>
+      </div>
+      <p class="help">The adviser figure follows your revenue band as a rough midpoint. Replace it with a real quote if you have one.</p>
+      <div id="ai-out"></div>
+      <p class="formula">Usual path = adviser pack.
+AI path = AI pre-read + review hours × rate.
+Bad: buyer pulls out after the spend; review takes 2× hours. Good: review takes ⅔ of the hours.</p>
+      <h4 style="margin-top:12px">What a person still reviews</h4>
+      <ul class="tight">
+        <li>Your accountant checks every figure the AI pulls from three years of bank exports against the ledger.</li>
+        <li>You confirm customer shares, who signs quotes, and staff terms. The AI only sees the documents.</li>
+        <li>A solicitor reads any clause the AI flags, such as change of control or assignment. These rules depend on where you trade.</li>
+        <li>The buyer still runs their own diligence. The pre-read prepares you for it. Check your AI tool's data terms before you upload contracts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-s4">
+    <div class="stephead"><span class="tc">01:30+</span><h2 id="h-s4">Send it to your accountant</h2><p class="sub">Plain text. Copy it into an email, or print this page.</p></div>
+    <div class="card">
+      <label for="summary" class="help">Summary, built from your answers</label>
+      <textarea id="summary" readonly></textarea>
+      <div class="row noprint" style="margin-top:8px">
+        <button type="button" class="pri" id="copy">Copy summary</button>
+        <button type="button" id="print">Print page</button>
+        <span class="help" id="copied" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Credits.</b> Documentary director: the 12 tickboxes, the two questions, the 90-second target and the fix plan in months. Exhibition designer: the buyer's question on every row and the months-to-fix column. Owner preparing to sell: no price until step 3, the optional profit field and the "Asked first" labels. Daedalus: a fix, a person and a month count on every row, the Now and After toggle, and the two sale paths with their bad case.</p>
+    <p>This is a planning tool. It is not legal, tax or investment advice. Contract, employment and tax rules depend on where you trade; enter your own figures and check them with your advisers. Your answers stay in this browser.</p>
+    <p>Published by OuterHaven Advisory.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var RISKS=[
+{id:'cust',n:'Top customer over 25% of revenue',s:'Top customer',q:'If your top customer leaves next year, what is left?',L:3,I:3,m:18,fix:'Sign a multi-year contract with them. Win other work until they fall under 25%.',who:'Owner and sales lead',aL:2,aI:2,on:1},
+{id:'quotes',n:'Owner signs every quote',s:'Owner signs quotes',q:'Who prices the work when you are gone?',L:3,I:2,m:9,fix:'Write pricing rules. Hand quote sign-off to a manager up to a set value.',who:'Owner',aL:1,aI:2,on:1},
+{id:'books',n:'Books kept on a cash basis',s:'Cash-basis books',q:'Can we see accrual accounts for the last three years?',L:2,I:3,m:6,fix:'Restate to accrual accounts. Close the books every month.',who:'Accountant',aL:1,aI:2,on:1},
+{id:'lease',n:'Premises lease ends within 24 months',s:'Lease ending',q:'Will the landlord let us stay, and on what terms?',L:2,I:2,m:4,fix:'Agree an extension or new lease that allows a change of owner.',who:'Owner and solicitor',aL:1,aI:1,on:1},
+{id:'staff',n:'Key staff with no written contract',s:'Staff contracts',q:'Which people walk out the door with the knowledge?',L:2,I:2,m:2,fix:'Issue written contracts with notice periods that fit local rules.',who:'Owner and HR adviser',aL:1,aI:1,on:1},
+{id:'mgmt',n:'No monthly management accounts',s:'No monthly accounts',q:'How did last month go, and how do you know?',L:2,I:2,m:3,fix:'Monthly profit, cash and debtor report by day 10.',who:'Accountant',aL:1,aI:1,on:1},
+{id:'ip',n:'Software, brand or designs not owned by the company',s:'Rights not owned',q:'Does the company own what it sells?',L:1,I:3,m:5,fix:'Assign rights from founders and contractors to the company.',who:'Solicitor',aL:1,aI:1,on:0},
+{id:'debt',n:'Debtors over 60 days',s:'Old debtors',q:'How much of this is cash we will never see?',L:2,I:2,m:3,fix:'Chase or write off. Set payment terms and stick to them.',who:'Finance lead',aL:1,aI:1,on:0},
+{id:'supp',n:'One supplier for a core input',s:'Single supplier',q:'What happens if they put prices up 20 percent?',L:2,I:2,m:6,fix:'Qualify a second supplier and run a test order.',who:'Operations lead',aL:1,aI:2,on:0},
+{id:'disp',n:'Open dispute or claim',s:'Open dispute',q:'Is anything going to land on us after completion?',L:1,I:3,m:6,fix:'Settle or set aside a provision. Keep the file in order.',who:'Owner and solicitor',aL:1,aI:2,on:0},
+{id:'perm',n:'Licences or permits in the owner\'s name',s:'Permits in your name',q:'Do the permits transfer with the company?',L:1,I:2,m:3,fix:'Move licences into the company name where rules allow.',who:'Owner',aL:1,aI:1,on:0},
+{id:'tax',n:'Unfiled or late tax returns',s:'Late tax returns',q:'Are there any tax surprises in the last four years?',L:1,I:3,m:4,fix:'File and settle. Get a clean confirmation where available.',who:'Accountant',aL:1,aI:1,on:0}
+];
+var BANDS={u1:{t:'Under £1m',adv:20000,hrs:4},b1:{t:'£1m to £5m',adv:45000,hrs:6},b5:{t:'£5m to £20m',adv:90000,hrs:10},b20:{t:'Over £20m',adv:150000,hrs:16}};
+var KEY='what-they-ask-first-v1';
+var NUMK=['profit','m0','m1','keep','bad','good','mgood','adv','ai','hrs','rate'];
+var S;
+
+function example(){
+  var s={on:[],sc:{},band:'b1',months:24,profit:600000,m0:3.2,m1:4,keep:30,bad:30,good:10,mgood:4.5,adv:45000,ai:300,hrs:6,rate:150,view:'now'};
+  RISKS.forEach(function(r){s.sc[r.id]={L:r.L,I:r.I};if(r.on)s.on.push(r.id);});
+  return s;
+}
+function load(){
+  try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.sc&&o.on){var d=example();for(var k in d){if(!(k in o))o[k]=d[k];}RISKS.forEach(function(r){if(!o.sc[r.id])o.sc[r.id]={L:r.L,I:r.I};});return o;}}}catch(e){}
+  return null;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function money(v){var a=Math.abs(v),s=v<0?'−':'';if(a>=1e6)return s+'£'+(+(a/1e6).toFixed(3))+'m';if(a>=1e4)return s+'£'+Math.round(a/1e3)+'k';return s+'£'+Math.round(a).toLocaleString('en-GB');}
+function num(v){return v===null||v===''||isNaN(v)?null:+v;}
+function x(v){return (+(+v).toFixed(2))+'x';}
+function byId(id){for(var i=0;i<RISKS.length;i++)if(RISKS[i].id===id)return RISKS[i];}
+
+function ranked(){
+  var a=[];
+  RISKS.forEach(function(r,i){if(S.on.indexOf(r.id)>-1){var c=S.sc[r.id];a.push({r:r,i:i,L:c.L,I:c.I,score:c.L*c.I});}});
+  a.sort(function(p,q){return q.score-p.score||q.r.m-p.r.m||p.i-q.i;});
+  return a;
+}
+function schedule(list,tracks){
+  var t=[],ends={},max=0,k;for(k=0;k<tracks;k++)t.push(0);
+  list.forEach(function(it){var j=0;for(k=1;k<tracks;k++)if(t[k]<t[j])j=k;var st=t[j],en=st+it.r.m;t[j]=en;ends[it.r.id]={s:st,e:en};if(en>max)max=en;});
+  return{ends:ends,total:max};
+}
+
+/* step 1 inputs */
+function buildInputs(){
+  var b=$('band');b.innerHTML='';
+  for(var k in BANDS){var o=document.createElement('option');o.value=k;o.textContent=BANDS[k].t;b.appendChild(o);}
+  b.value=S.band;
+  $('months').value=S.months==null?'':S.months;
+  var half=Math.ceil(RISKS.length/2),h='';
+  [RISKS.slice(0,half),RISKS.slice(half)].forEach(function(col){
+    h+='<div><div class="rh"><span>Risk a buyer checks</span><span>Likely</span><span>Impact</span></div>';
+    col.forEach(function(r){
+      var on=S.on.indexOf(r.id)>-1,c=S.sc[r.id];
+      h+='<div class="risk'+(on?'':' off')+'" data-id="'+r.id+'"><label><input type="checkbox"'+(on?' checked':'')+'><span>'+esc(r.n)+'</span></label>'+sel('L',c.L,r.n)+sel('I',c.I,r.n)+'</div>';
+    });
+    h+='</div>';
+  });
+  $('risks').innerHTML=h;
+  NUMK.forEach(function(k){var el=$(k);if(el)el.value=S[k]==null?'':S[k];});
+}
+function sel(k,v,n){
+  var h='<select data-s="'+k+'" aria-label="'+(k==='L'?'Likelihood':'Impact')+' for '+esc(n)+'">';
+  for(var i=1;i<=3;i++)h+='<option'+(i===v?' selected':'')+'>'+i+'</option>';
+  return h+'</select>';
+}
+
+/* outputs */
+function render(){
+  var list=ranked(),sb=schedule(list,2),sg=schedule(list,3);
+  var base=sb.total,bad=list.length?sb.total+6:0,good=sg.total,M=S.months;
+  renderMeter(list,base,M);
+  renderAsked(list);
+  renderTable(list,sb,M);
+  renderGrid(list,sb,M);
+  renderPlan(list,sb,base,bad,good,M);
+  renderPrice(base,bad,good);
+  renderAI();
+  renderSummary(list,sb,base,bad,good,M);
+  save();
+}
+function renderMeter(list,base,M){
+  $('meter').innerHTML='<span>Ticked <b>'+list.length+'</b> of 12</span><span>Fixes <b>'+(list.length?base+' months':'none yet')+'</b></span><span>Sale in <b>'+(M?M+' months':'not set')+'</b></span>';
+}
+function renderAsked(list){
+  var el=$('asked');
+  if(!list.length){
+    el.innerHTML='<div class="empty">No risks ticked. Start with three: top customer share, who signs quotes, how the books are kept. <div class="row noprint" style="margin-top:8px"><button type="button" class="pri" id="startThree">Tick those three</button></div></div>';
+    $('startThree').onclick=function(){S.on=['cust','quotes','books'];buildInputs();render();};
+    return;
+  }
+  var h='<div class="asked">';
+  list.slice(0,3).forEach(function(it,i){
+    h+='<div class="ask"><div class="n">ASKED FIRST · '+(i+1)+' · SCORE '+it.score+'</div><q>'+esc(it.r.q)+'</q><div class="r">'+esc(it.r.n)+'. Fix in '+it.r.m+' months.</div></div>';
+  });
+  for(var j=list.length;j<3;j++)h+='<div class="ask" style="border-top-color:var(--rule)"><div class="empty">Slot '+(j+1)+' is empty. Tick another risk in step 1 if it is true of your business.</div></div>';
+  el.innerHTML=h+'</div>';
+}
+function renderTable(list,sb,M){
+  var el=$('tablewrap');
+  if(!list.length){el.innerHTML='<div class="empty">No risks ticked. Start with three in step 1: top customer share, who signs quotes, how the books are kept.</div>';return;}
+  var h='<table class="rtable"><thead><tr><th>#</th><th>Risk</th><th>The buyer asks</th><th>L × I</th><th>Months</th><th>Fix · who</th><th>Done by</th></tr></thead><tbody>';
+  list.forEach(function(it,i){
+    var e=sb.ends[it.r.id].e,late=M&&e>M;
+    h+='<tr><td class="num" data-l="Rank">'+(i+1)+(i<3?'<br><span class="badge">Asked first</span>':'')+'</td>'+
+      '<td data-l="Risk"><b>'+esc(it.r.n)+'</b></td>'+
+      '<td data-l="The buyer asks"><q>'+esc(it.r.q)+'</q></td>'+
+      '<td class="num" data-l="Likelihood × impact">'+it.L+' × '+it.I+' = <span class="pill sc'+it.score+'">'+it.score+'</span></td>'+
+      '<td class="num" data-l="Months to fix">'+it.r.m+'</td>'+
+      '<td data-l="Fix · who">'+esc(it.r.fix)+' <span style="color:var(--muted)">· '+esc(it.r.who)+'</span></td>'+
+      '<td class="num'+(late?' late':'')+'" data-l="Done by (base)">Month '+e+(late?'<br>after sale':'')+'</td></tr>';
+  });
+  el.innerHTML=h+'</tbody></table>';
+}
+function renderGrid(list,sb,M){
+  var after=S.view==='after';
+  $('vNow').setAttribute('aria-pressed',String(!after));
+  $('vAfter').setAttribute('aria-pressed',String(after));
+  var cells={},moved=0,open=0;
+  list.forEach(function(it){
+    var L=it.L,I=it.I,cls='chip';
+    if(after){
+      var done=!M||sb.ends[it.r.id].e<=M;
+      if(done){L=Math.min(L,it.r.aL);I=Math.min(I,it.r.aI);moved++;}else{cls+=' open';open++;}
+    }
+    var k=L+'-'+I;(cells[k]=cells[k]||[]).push('<span class="'+cls+'">'+esc(it.r.s)+(cls.indexOf('open')>-1?' (open at sale)':'')+'</span>');
+  });
+  $('gridnote').textContent=after?
+    (list.length?moved+' fixes done by the sale in the base case. '+(open?open+' still open, shown dashed.':'None left open.'):'Tick risks in step 1 to see where fixes move them.'):
+    'Where each ticked risk sits today. Top right is what a buyer asks first.';
+  var h='';
+  for(var L=3;L>=1;L--){
+    if(L===2)h+='<div class="ax y">Likelihood ↑</div>';else h+='<div class="ax">'+L+'</div>';
+    for(var I=1;I<=3;I++){
+      var c=cells[L+'-'+I],sc=L*I,txt;
+      if(c)txt=c.join('');
+      else if(after&&L===3&&I===3)txt='<span class="e">Clear after fixes. Keep the top fix on schedule to keep it clear.</span>';
+      else txt='<span class="e">Nothing here. Tick a risk in step 1, or change its scores to move it here.</span>';
+      h+='<div class="cell sc'+sc+'" aria-label="Likelihood '+L+', impact '+I+'">'+txt+'</div>';
+    }
+  }
+  h+='<div></div><div class="ax">Impact 1</div><div class="ax">Impact 2 →</div><div class="ax">Impact 3</div>';
+  $('heat').innerHTML=h;
+}
+function renderPlan(list,sb,base,bad,good,M){
+  var el=$('plan');
+  if(!list.length){$('planhead').textContent='Fix plan against your sale date';el.innerHTML='<div class="empty">No fixes to plan. Tick a risk in step 1 to see how many months the fixes take.</div>';return;}
+  $('planhead').textContent='Fixes run for '+base+' months'+(M?'. Your sale is in '+M+'.':'.');
+  function vs(f){if(!M)return '<p>Enter months to sale in step 1 to compare.</p>';var d=M-f;return d>=0?'<p style="color:var(--ok)">'+d+' months to spare</p>':'<p class="late">'+(-d)+' months after the sale</p>';}
+  var h='<div class="cases">'+
+    '<div class="case bad"><h4>Bad</h4><p class="in">2 fixes at a time · 6-month slip</p><div class="big">Month '+bad+'</div>'+vs(bad)+'</div>'+
+    '<div class="case base"><h4>Base</h4><p class="in">2 fixes at a time · no slip</p><div class="big">Month '+base+'</div>'+vs(base)+'</div>'+
+    '<div class="case good"><h4>Good</h4><p class="in">3 fixes at a time · no slip</p><div class="big">Month '+good+'</div>'+vs(good)+'</div></div>';
+  if(!M){el.innerHTML=h+'<div class="empty" style="margin-top:10px">Enter months until you want to sell in step 1. The plan is then checked against that date.</div>';return;}
+  if(bad<=M){
+    h+='<div class="verdict yes"><p><b>The plan survives the bad case.</b> Fixes end by month '+bad+' even with a 6-month slip, '+(M-bad)+' months before your sale.</p><p>How far you can push: the sale can come forward to month '+bad+' before the bad case breaks. A slip of up to '+(M-base)+' months still lands in time.</p></div>';
+  }else{
+    var lateList=list.filter(function(it){return sb.ends[it.r.id].e+6>M;}).map(function(it){return it.r.s;});
+    h+='<div class="verdict no"><p><b>Safer setting first: aim to sell at month '+bad+'.</b> That date holds even in the bad case.</p>'+
+      '<p>At month '+M+' the plan does not survive the bad case. Fixes finish at month '+bad+', '+(bad-M)+' months late. '+(base>M?'It misses the base case too. ':'The base case lands with '+(M-base)+' months to spare. ')+'</p>'+
+      '<p>Open at sale in the bad case: '+esc(lateList.join(', '))+'. A buyer will ask about each one.</p></div>';
+  }
+  el.innerHTML=h;
+}
+function priceCalc(P,k,dP,mL){var now=(1-k)*P*S.m0,later=k*P*(1+dP)*mL;return{now:now,later:later,total:now+later};}
+function renderPrice(base,bad,good){
+  var el=$('price'),P=num(S.profit),m0=num(S.m0),m1=num(S.m1),kp=num(S.keep),bd=num(S.bad),gd=num(S.good),mg=num(S.mgood);
+  if(!P||P<=0){el.innerHTML='<div class="empty">Enter last year\'s profit to compare selling all now with keeping 30 percent. The field is optional; the register above works without it.</div>';return;}
+  if(m0==null||m1==null||kp==null||bd==null||gd==null||mg==null){el.innerHTML='<div class="empty">One of the multiples or percentages is empty. Fill it in above to see both paths.</div>';return;}
+  var k=kp/100,all=P*m0,second=base||S.months||24;
+  var C=[
+    {c:'bad',t:'Bad',in:'Profit −'+bd+'% · later multiple '+x(m0)+', fixes do not lift it · second sale month '+(second+6),r:priceCalc(P,k,-bd/100,m0)},
+    {c:'base',t:'Base',in:'Profit flat · later multiple '+x(m1)+' · second sale month '+second,r:priceCalc(P,k,0,m1)},
+    {c:'good',t:'Good',in:'Profit +'+gd+'% · later multiple '+x(mg)+' · second sale month '+(good||second),r:priceCalc(P,k,gd/100,mg)}
+  ];
+  var h='<div class="cases">';
+  C.forEach(function(c){
+    var d=c.r.total-all;
+    h+='<div class="case '+c.c+'"><h4>'+c.t+'</h4><p class="in">'+c.in+'</p>'+
+      '<p>Sell all now ('+x(m0)+'): <b>'+money(all)+'</b></p>'+
+      '<p>Keep '+kp+'%: '+money(c.r.now)+' now + '+money(c.r.later)+' later</p>'+
+      '<div class="big">'+money(c.r.total)+'</div>'+
+      '<p class="'+(d<0?'late':'')+'" style="'+(d>=0?'color:var(--ok)':'')+'">'+(d>=0?'+':'')+money(d)+' against selling all ('+(d>=0?'+':'')+(d/all*100).toFixed(1)+'%)</p></div>';
+  });
+  h+='</div>';
+  var badR=C[0].r,dB=badR.total-all,be=m1>m0?(1-m0/m1)*100:0,need=bd<100?m0/(1-bd/100):null;
+  if(dB>=0){
+    h+='<div class="verdict yes"><p><b>Keeping '+kp+'% survives the bad case.</b> It ends '+money(dB)+' ahead of selling all now.</p><p>How far you can push: at '+x(m1)+' after fixes, it stays ahead until profit falls '+be.toFixed(0)+'%.</p></div>';
+  }else{
+    h+='<div class="verdict no"><p><b>Safer setting first: sell all now, '+money(all)+'.</b> That figure is the same in every case, because the price is set on last year\'s profit at signing.</p>'+
+      '<p>Keeping '+kp+'% does not survive the bad case. It ends '+money(-dB)+' ('+(-dB/all*100).toFixed(1)+'%) below selling all now.</p>'+
+      '<p>How far it can be pushed: it stays ahead while profit falls less than '+be.toFixed(0)+'% and the fixes reach '+x(m1)+'.'+(need?' If profit falls '+bd+'%, the kept share needs '+x(need)+' to break even.':'')+'</p>'+
+      '<p>The page does not pick a path. Selling all now assumes the deal completes at '+x(m0)+'; if a buyer cuts the price over an open risk, lower the multiple now and both paths move.</p></div>';
+  }
+  el.innerHTML=h;
+}
+function renderAI(){
+  var el=$('ai-out'),adv=num(S.adv),ai=num(S.ai),hrs=num(S.hrs),rate=num(S.rate);
+  if(adv==null||ai==null||hrs==null||rate==null){el.innerHTML='<div class="empty">One of the four costs is empty. Fill it in above, or pick a revenue band in step 1 to reset the adviser figure.</div>';return;}
+  var gh=Math.round(hrs*2/3);
+  var C=[
+    {c:'bad',t:'Bad',in:'Buyer pulls out after the spend · review takes '+(hrs*2)+' h',u:adv,a:ai+hrs*2*rate,lost:true},
+    {c:'base',t:'Base',in:'Deal goes ahead · review takes '+hrs+' h',u:adv,a:ai+hrs*rate},
+    {c:'good',t:'Good',in:'Deal goes ahead · review takes '+gh+' h',u:adv,a:ai+gh*rate}
+  ];
+  var h='<div class="cases">';
+  C.forEach(function(c){
+    h+='<div class="case '+c.c+'"><h4>'+c.t+'</h4><p class="in">'+c.in+'</p>'+
+      '<p>Usual path, advisers: <b>'+money(c.u)+'</b></p>'+
+      '<p>AI pre-read + accountant: <b>'+money(c.a)+'</b></p>'+
+      '<div class="big">'+money(c.u-c.a)+'</div><p>'+(c.lost?'less lost if the deal dies: '+money(c.a)+' gone instead of '+money(c.u):'saved before a buyer is committed')+'</p></div>';
+  });
+  el.innerHTML=h+'</div>';
+}
+function renderSummary(list,sb,base,bad,good,M){
+  var L=[];
+  L.push('WHAT THEY ASK FIRST: risk register before a sale');
+  L.push('Revenue band: '+BANDS[S.band].t+'. Months until sale: '+(M||'not set')+'.');
+  L.push('');
+  if(!list.length)L.push('No risks ticked yet.');
+  list.forEach(function(it,i){
+    L.push((i+1)+'. '+it.r.n+' (likely '+it.L+' x impact '+it.I+' = '+it.score+')'+(i<3?' [asked first]':''));
+    L.push('   Buyer asks: "'+it.r.q+'"');
+    L.push('   Fix: '+it.r.fix+' Who: '+it.r.who+'. '+it.r.m+' months, done by month '+sb.ends[it.r.id].e+'.');
+  });
+  if(list.length){
+    L.push('');
+    L.push('Fix plan: bad month '+bad+', base month '+base+', good month '+good+(M?' against a sale at month '+M+'. Bad case '+(bad<=M?'lands in time.':'is '+(bad-M)+' months late.'):'.'));
+  }
+  var P=num(S.profit);
+  if(P&&P>0&&S.m0!=null&&S.m1!=null&&S.keep!=null&&S.bad!=null){
+    var k=S.keep/100,all=P*S.m0,b=priceCalc(P,k,0,S.m1).total,bb=priceCalc(P,k,-S.bad/100,S.m0).total;
+    L.push('');
+    L.push('Profit '+money(P)+'. Sell all now at '+x(S.m0)+': '+money(all)+'.');
+    L.push('Keep '+S.keep+'%: base '+money(b)+', bad case (profit -'+S.bad+'%) '+money(bb)+'.');
+  }
+  L.push('');
+  L.push('Questions for you: are these scores fair, and which fixes can start this month?');
+  L.push('Not advice. Figures are before tax and fees.');
+  $('summary').value=L.join('\n');
+}
+
+/* events */
+function init(){
+  S=load()||example();
+  buildInputs();
+  $('risks').addEventListener('change',function(e){
+    var row=e.target.closest('.risk');if(!row)return;var id=row.getAttribute('data-id'),i=S.on.indexOf(id);
+    if(e.target.type==='checkbox'){if(e.target.checked&&i<0)S.on.push(id);if(!e.target.checked&&i>-1)S.on.splice(i,1);}
+    else{var k=e.target.getAttribute('data-s');S.sc[id][k]=+e.target.value;if(i<0){S.on.push(id);row.querySelector('input').checked=true;}}
+    row.classList.toggle('off',S.on.indexOf(id)<0);
+    render();
+  });
+  $('band').addEventListener('change',function(){S.band=this.value;S.adv=BANDS[S.band].adv;S.hrs=BANDS[S.band].hrs;$('adv').value=S.adv;$('hrs').value=S.hrs;render();});
+  $('months').addEventListener('input',function(){var v=num(this.value);S.months=v&&v>0?Math.round(v):null;render();});
+  NUMK.forEach(function(k){var el=$(k);if(el)el.addEventListener('input',function(){S[k]=num(this.value);render();});});
+  $('vNow').onclick=function(){S.view='now';render();};
+  $('vAfter').onclick=function(){S.view='after';render();};
+  $('reset').onclick=function(){S=example();buildInputs();render();};
+  $('clear').onclick=function(){S.on=[];S.months=null;S.profit=null;buildInputs();render();};
+  $('print').onclick=function(){window.print();};
+  $('copy').onclick=function(){
+    var t=$('summary'),done=function(){$('copied').textContent='Copied.';};
+    try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});return;}}catch(e){}
+    t.focus();t.select();try{document.execCommand('copy');done();}catch(e){$('copied').textContent='Select the text and copy it.';}
+  };
+  render();
+}
+init();
+})();
+</script>
+</body>
+</html>
