@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-02: What They Ask First
+### 2026-12-03: Two Plates
 
-<a href="days/2026-12-02/"><img src="days/2026-12-02/team.png" alt="Team for 2026-12-02: Documentary director · Exhibition designer · Owner preparing to sell · Daedalus" width="100%"></a>
+<a href="days/2026-12-03/"><img src="days/2026-12-03/team.png" alt="Team for 2026-12-03: Chef · Locksmith · Real estate developer · The Null" width="100%"></a>
 
-**Task:** Risk register: risks with likelihood and impact give a ranked table and a three-by-three heat grid.
+**Task:** Seat comparer: the same work done for a fee or for a share gives cash now against value later, with the bad case for each and the point where the share wins.
 
-**Decision:** The page lists the 12 risks buyers check in diligence, ranks the ones the owner ticks, places them on a 3×3 grid, and shows the months of fixes against the owner's sale date before any price appears.
+**Decision:** The page takes a developer's equity gap and closing date and puts the fee seat and the share seat side by side in dollars: cash paid now against profit given later, the dead-deal and slip cases for each, and the profit figure where the s...
 
-<a href="days/2026-12-02/"><img src="days/2026-12-02/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-03/"><img src="days/2026-12-03/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-02/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-03/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-03](days/2026-12-03/) | <a href="days/2026-12-03/"><img src="days/2026-12-03/artifact-1.png" alt="Two Plates" width="160"></a> | Two Plates | Chef · Locksmith · Real estate developer · The Null |
 | [2026-12-02](days/2026-12-02/) | <a href="days/2026-12-02/"><img src="days/2026-12-02/artifact-1.png" alt="What They Ask First" width="160"></a> | What They Ask First | Documentary director · Exhibition designer · Owner preparing to sell · Daedalus |
 | [2026-12-01](days/2026-12-01/) | <a href="days/2026-12-01/"><img src="days/2026-12-01/artifact-1.png" alt="Close Before the Clock" width="160"></a> | Close Before the Clock | Sign painter · Creative coder · Independent sponsor · Penelope |
 | [2026-11-29](days/2026-11-29/) | <a href="days/2026-11-29/"><img src="days/2026-11-29/artifact-1.png" alt="Denial Code First" width="160"></a> | Denial Code First | Furniture maker · Printmaker · Revenue cycle manager · Ada Lovelace |
 | [2026-11-28](days/2026-11-28/) | <a href="days/2026-11-28/"><img src="days/2026-11-28/artifact-1.png" alt="The Pass Pile" width="160"></a> | The Pass Pile | Game designer · Industrial designer · Family office CIO · Benjamin Franklin |
 | [2026-11-27](days/2026-11-27/) | <a href="days/2026-11-27/"><img src="days/2026-11-27/artifact-1.png" alt="The Red List" width="160"></a> | The Red List | Data journalist · Animator · Clinic owner · Don Quixote |
 | [2026-11-26](days/2026-11-26/) | <a href="days/2026-11-26/"><img src="days/2026-11-26/artifact-1.png" alt="Permanent First, Five Views" width="160"></a> | Permanent First, Five Views | Florist · Sculptor · Insurance agency owner · Katsushika Hokusai |
-| [2026-11-25](days/2026-11-25/) | <a href="days/2026-11-25/"><img src="days/2026-11-25/artifact-1.png" alt="Entrance Count" width="160"></a> | Entrance Count | Beekeeper · Tailor · Corporate development head · Ibn al-Haytham |
 
-[All 58 days](ARCHIVE.md)
+[All 59 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

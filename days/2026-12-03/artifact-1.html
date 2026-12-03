@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Plates: Fee Seat or Share Seat, a Seat Comparer for Project Capital</title>
+<style>
+:root{
+  --paper:#f5f1e8;
+  --card:#fffdf8;
+  --ink:#1d1b18;
+  --soft:#5a544b;
+  --rule:#cfc6b6;
+  --brick:#7d3a1e;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+header .kicker{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brick);margin:0 0 8px}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+.lede{max-width:62ch;margin:0 0 16px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;font-size:14px}
+.legend span{padding:4px 10px;background:var(--card)}
+.lg-fee{border:2px solid var(--ink)}
+.lg-share{border:2px dashed var(--ink)}
+section{background:var(--card);border:1px solid var(--rule);padding:16px;margin:0 0 16px}
+.recipe{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px;align-items:start}
+.recipe ol{margin:0;padding-left:20px;font-size:14px;color:var(--soft)}
+.recipe ol li{margin-bottom:4px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.unit{font-weight:400;color:var(--soft)}
+input[type=number],input[type=date]{width:100%;font:16px var(--mono);padding:8px 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+input:focus{outline:3px solid var(--brick);outline-offset:1px}
+.big input{font-size:22px;padding:10px 12px}
+.src{display:block;font:12px/1.3 var(--mono);color:var(--soft);margin-top:4px}
+.src::before{content:"source: "}
+.src.guess{font-weight:700;color:var(--ink)}
+.src.guess::after{content:" [GUESS]"}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fieldset-title{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brick);margin:14px 0 8px}
+.fieldset-title:first-child{margin-top:0}
+details.defaults summary{cursor:pointer;font-weight:600}
+details.defaults[open] summary{margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 14px var(--sans);padding:8px 14px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;border-radius:0}
+button:hover{background:var(--paper)}
+.note{font-size:14px;color:var(--soft)}
+.warn{font-size:14px;border-left:4px solid var(--ink);padding:6px 10px;background:var(--paper);margin:8px 0 0}
+/* stack */
+.stackbar{display:flex;height:40px;border:2px solid var(--ink);margin:8px 0}
+.seg{height:100%;min-width:2px}
+.seg.debt{background:repeating-linear-gradient(0deg,var(--ink) 0 2px,#fff 2px 6px)}
+.seg.eq{background:repeating-linear-gradient(45deg,var(--soft) 0 2px,#fff 2px 7px)}
+.seg.gap{background:#fff;outline:2px dashed var(--ink);outline-offset:-5px}
+.stackkey{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px}
+.stackkey b{font-family:var(--mono);display:block;font-size:17px}
+.sw{display:inline-block;width:18px;height:12px;border:1px solid var(--ink);vertical-align:middle;margin-right:6px}
+.sw.debt{background:repeating-linear-gradient(0deg,var(--ink) 0 2px,#fff 2px 5px)}
+.sw.eq{background:repeating-linear-gradient(45deg,var(--soft) 0 2px,#fff 2px 5px)}
+.sw.gap{border-style:dashed;border-width:2px}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.case{border:1px solid var(--rule);padding:12px;background:#fff;break-inside:avoid}
+.case .tag{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.drivers{list-style:none;margin:8px 0;padding:0;font-size:13px;font-family:var(--mono)}
+.drivers li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--rule);padding:2px 0}
+.profit{font:700 22px var(--mono);margin:6px 0 10px}
+.profit small{display:block;font:12px var(--sans);color:var(--soft)}
+.plate{padding:10px;margin:0 0 8px;background:var(--card)}
+.plate.fee{border:2px solid var(--ink)}
+.plate.share{border:2px dashed var(--ink)}
+.plate .ph{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:6px}
+.plate .amt{font:700 20px var(--mono);margin:4px 0 2px}
+.plate .sub{font-size:13px;color:var(--soft)}
+.win{font:700 11px var(--mono);border:1px solid var(--ink);padding:1px 5px;white-space:nowrap}
+.verdict{font-size:14px;font-weight:600;margin-top:6px}
+.toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:10px;border:1px solid var(--ink);background:var(--paper)}
+.toggle input{width:22px;height:22px}
+.toggle label{margin:0}
+.breakeven{font:700 18px var(--mono);margin:14px 0 4px;padding:10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.dead{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
+.dead .plate{margin:0}
+.survive{border:2px solid var(--ink);padding:12px;margin-top:12px}
+.survive p{margin:4px 0}
+.survive .head{font:700 16px var(--sans)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+td.n{font-family:var(--mono)}
+.col-fee{border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.col-share{border-left:2px dashed var(--ink);border-right:2px dashed var(--ink)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.timeline .d{font:700 13px var(--mono)}
+.formula{font:13px/1.7 var(--mono);background:var(--paper);padding:10px;border:1px solid var(--rule);overflow-x:auto;white-space:pre-wrap}
+.upload{border:2px dashed var(--ink);padding:12px;margin-bottom:12px}
+.upload input[type=file]{font-size:14px;max-width:100%}
+.gate{border:2px solid var(--ink);padding:12px}
+footer{font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:12px}
+footer p{margin:6px 0}
+.hide{display:none}
+@media (max-width:880px){
+  .recipe{grid-template-columns:1fr 1fr}
+  .recipe .steps{grid-column:1/-1}
+  .grid{grid-template-columns:1fr 1fr}
+  .cases{grid-template-columns:1fr}
+  .dead{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  h1{font-size:24px}
+  .recipe{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .stackkey{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:2px}
+  table{font-size:13px}
+  th,td{padding:6px 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  section{border:1px solid #999;padding:10px;break-inside:avoid}
+  .noprint,.btns,.upload input[type=file]{display:none !important}
+  details.defaults{display:block}
+  details.defaults>*{display:block}
+  .cases{grid-template-columns:repeat(3,1fr)}
+  .dead{grid-template-columns:repeat(3,1fr)}
+  .seg,.sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  input[type=number],input[type=date]{border:1px solid #666;padding:2px 4px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Seat comparer</p>
+  <h1>Two Plates: fee seat or share seat</h1>
+  <p class="lede">The same capital-raising work, paid two ways. A fee is cash out now. A share is part of your profit later. Enter two figures. Read across.</p>
+  <div class="legend" aria-label="Legend">
+    <span class="lg-fee">Solid border = FEE seat</span>
+    <span class="lg-share">Dashed border = SHARE seat</span>
+    <span style="border:1px solid var(--ink)">[GUESS] = estimate, not a fact</span>
+  </div>
+</header>
+
+<section aria-labelledby="q-h">
+  <h2 id="q-h">Two questions</h2>
+  <div class="recipe">
+    <div class="big">
+      <label for="gap">1. Equity gap <span class="unit">($ millions)</span></label>
+      <input id="gap" type="number" step="0.1" min="0" inputmode="decimal">
+      <span class="src" data-for="gap"></span>
+    </div>
+    <div class="big">
+      <label for="wdate">2. Window closes <span class="unit">(date)</span></label>
+      <input id="wdate" type="date">
+      <span class="src" data-for="wdate"></span>
+    </div>
+    <div class="steps">
+      <ol>
+        <li>Enter the equity you still need.</li>
+        <li>Enter the date the money has to be in.</li>
+        <li>Read across each case. Base first, bad case next.</li>
+        <li>Every other figure is a default with its source beside it. Change any of them below.</li>
+      </ol>
+      <p class="note" id="daysline" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="stack-h">
+  <h2 id="stack-h">Your capital stack</h2>
+  <div class="stackbar" id="stackbar" role="img" aria-label="Capital stack bar"></div>
+  <div class="stackkey" id="stackkey"></div>
+  <p class="warn hide" id="stackwarn"></p>
+</section>
+
+<section aria-labelledby="cases-h">
+  <h2 id="cases-h">Three cases, two plates each</h2>
+  <p class="note" style="margin-top:0">Each case lists the inputs that drive it. Profit is after any extra interest from a slip.</p>
+  <div class="cases" id="cases"></div>
+
+  <div class="toggle noprint-keep">
+    <input id="slipAll" type="checkbox">
+    <label for="slipAll">Deal slips <span id="slipLbl">6</span> months in every case</label>
+    <span class="note">Adds carry at the base rate to base and good. The bad case always includes the slip.</span>
+  </div>
+
+  <div class="breakeven" id="breakeven"></div>
+  <p class="note" id="breakeven2" style="margin:0"></p>
+
+  <h3 style="margin-top:16px">Dead deal: nothing closes</h3>
+  <div class="dead" id="dead"></div>
+
+  <div class="survive" id="survive" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="tl-h">
+  <h2 id="tl-h">When each dollar moves</h2>
+  <ul class="timeline" id="timeline"></ul>
+</section>
+
+<section aria-labelledby="ai-h">
+  <h2 id="ai-h">Filling the stack: usual path or shortcut</h2>
+  <div class="upload">
+    <label for="pf">Fill from a pro forma <span class="unit">(CSV or text, read in this browser, nothing is sent)</span></label>
+    <input id="pf" type="file" accept=".csv,.txt,text/plain,text/csv">
+    <p class="note" style="margin:6px 0 0">This file reads lines like "Total cost, 40,000,000" or "Senior debt $28M". A PDF pro forma needs an AI parse tool you choose. The costs below compare that path with an analyst.</p>
+    <p class="note" id="pfmsg" style="margin:6px 0 0" aria-live="polite"></p>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Case</th><th>Usual path: analyst builds it</th><th>Shortcut: AI parse, person reviews</th><th>Saved</th></tr>
+    </thead>
+    <tbody id="aitable"></tbody>
+  </table>
+  <p class="note" id="aisaved"></p>
+  <h3>A person still reviews</h3>
+  <ul class="note" style="margin:0;padding-left:20px">
+    <li>Senior debt amount and rate, checked against the lender's term sheet.</li>
+    <li>Exit value. It stays your estimate, whoever typed it.</li>
+    <li>Any line the parse could not match or read twice.</li>
+    <li>Any fee or share term sheet: a named attorney in your jurisdiction reviews it before signing.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="def-h">
+  <details class="defaults" open>
+    <summary id="def-h">Defaults and their sources</summary>
+    <div class="fieldset-title">Project</div>
+    <div class="grid">
+      <div><label for="cost">Total cost <span class="unit">($M)</span></label><input id="cost" type="number" step="0.1" min="0"><span class="src" data-for="cost"></span></div>
+      <div><label for="debt">Senior debt <span class="unit">($M)</span></label><input id="debt" type="number" step="0.1" min="0"><span class="src" data-for="debt"></span></div>
+      <div><label for="exit">Exit value <span class="unit">($M)</span></label><input id="exit" type="number" step="0.1" min="0"><span class="src" data-for="exit"></span></div>
+      <div><label for="rate">Debt rate, base <span class="unit">(% per year)</span></label><input id="rate" type="number" step="0.1" min="0"><span class="src" data-for="rate"></span></div>
+    </div>
+    <div class="fieldset-title">Seat terms (enter the terms you are offered)</div>
+    <div class="grid">
+      <div><label for="feePct">Fee <span class="unit">(% of equity raised)</span></label><input id="feePct" type="number" step="0.1" min="0"><span class="src" data-for="feePct"></span></div>
+      <div><label for="ret">Retainer, due now <span class="unit">($ thousands)</span></label><input id="ret" type="number" step="1" min="0"><span class="src" data-for="ret"></span></div>
+      <div><label for="sharePct">Share <span class="unit">(% of profit)</span></label><input id="sharePct" type="number" step="0.1" min="0"><span class="src" data-for="sharePct"></span></div>
+    </div>
+    <div class="fieldset-title">Bad and good case drivers</div>
+    <div class="grid">
+      <div><label for="slipM">Slip <span class="unit">(months)</span></label><input id="slipM" type="number" step="1" min="0"><span class="src" data-for="slipM"></span></div>
+      <div><label for="badRate">Debt rate, bad <span class="unit">(%)</span></label><input id="badRate" type="number" step="0.1" min="0"><span class="src" data-for="badRate"></span></div>
+      <div><label for="drop">Exit lower, bad <span class="unit">(%)</span></label><input id="drop" type="number" step="0.5" min="0" max="100"><span class="src" data-for="drop"></span></div>
+      <div><label for="rise">Exit higher, good <span class="unit">(%)</span></label><input id="rise" type="number" step="0.5" min="0"><span class="src" data-for="rise"></span></div>
+    </div>
+    <div class="fieldset-title">Stack fill</div>
+    <div class="grid">
+      <div><label for="aH">Analyst build <span class="unit">(hours)</span></label><input id="aH" type="number" step="0.5" min="0"><span class="src" data-for="aH"></span></div>
+      <div><label for="hr">Analyst rate <span class="unit">($/hour)</span></label><input id="hr" type="number" step="5" min="0"><span class="src" data-for="hr"></span></div>
+      <div><label for="rev">Review of AI fill <span class="unit">(hours)</span></label><input id="rev" type="number" step="0.25" min="0"><span class="src" data-for="rev"></span></div>
+      <div><label for="fix">Fix a misread, bad <span class="unit">(hours)</span></label><input id="fix" type="number" step="0.25" min="0"><span class="src" data-for="fix"></span></div>
+      <div><label for="aiMin">AI parse run <span class="unit">(minutes)</span></label><input id="aiMin" type="number" step="1" min="0"><span class="src" data-for="aiMin"></span></div>
+      <div><label for="aiCost">AI tool cost <span class="unit">($ per parse)</span></label><input id="aiCost" type="number" step="1" min="0"><span class="src" data-for="aiCost"></span></div>
+    </div>
+    <div class="btns">
+      <button type="button" id="reset">Reset to worked example</button>
+      <button type="button" id="clear">Clear all to zero</button>
+      <button type="button" id="print">Print for your CFO</button>
+    </div>
+    <p class="note" id="storenote"></p>
+  </details>
+</section>
+
+<section aria-labelledby="f-h">
+  <h2 id="f-h">Formulas</h2>
+  <div class="formula">Extra carry   = Senior debt × Debt rate × Slip months ÷ 12
+Profit        = Exit value − Total cost − Extra carry
+Fee seat      = the larger of (Fee % × Equity gap) and Retainer
+                Retainer due now, balance due at window close
+Share seat    = Share % × Profit, or $0 when Profit ≤ 0
+Share is less = when Profit &lt; Fee seat ÷ Share %
+Dead deal     = Fee seat pays the Retainer. Share seat pays $0.
+Your equity   = Total cost − Senior debt − Equity gap
+Room, bad     = Exit can fall to (Total cost + Bad carry) before profit is $0
+Stack fill    = Hours × Analyst rate (+ AI tool cost per parse)</div>
+  <p class="note">Fee and share terms, securities rules, and tax treatment vary by place. Enter the terms you are offered and the rules that apply where you build. This page does arithmetic. It is not legal, tax, or investment advice.</p>
+</section>
+
+<section class="gate hide" id="gate" aria-labelledby="gate-h">
+  <h2 id="gate-h">Talk through your stack</h2>
+  <p id="gatetext" style="margin:0"></p>
+</section>
+
+<footer>
+  <p>Credits. Chef: the two-plate layout, the two questions, and solid and dashed borders with text labels. Locksmith: the slip toggle, the dead-deal row, and the pro forma fill with hours and dollars saved. Real estate developer: the capital stack in dollars, the dates each payment falls due, and the share written as a dollar figure. The Null: a source on every default and the guess label on exit value.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var DEF = {
+    gap:12, wdate:"2027-03-15", cost:40, debt:28, exit:48, rate:7,
+    feePct:2, ret:60, sharePct:5, slipM:6, badRate:9, drop:10, rise:10,
+    aH:6, hr:150, rev:1, fix:2, aiMin:4, aiCost:0
+  };
+  var SRC = {
+    gap:"worked example: $12M gap on a $40M build. Required.",
+    wdate:"worked example: March window. Required.",
+    cost:"worked example: $40M build",
+    debt:"worked example: 70% of cost",
+    exit:"worked example",
+    rate:"worked example: set by your lender",
+    feePct:"worked example: terms vary",
+    ret:"worked example: credited against the fee",
+    sharePct:"worked example: terms vary",
+    slipM:"test: 6-month slip",
+    badRate:"test: rate up 2 points",
+    drop:"test: exit 10% lower",
+    rise:"test: exit 10% higher",
+    aH:"worked example: analyst estimate",
+    hr:"entered on this page: replace with your rate",
+    rev:"worked example: one person-hour",
+    fix:"worked example",
+    aiMin:"worked example: about 4 minutes",
+    aiCost:"zero until you enter your tool's cost"
+  };
+  var IDS = Object.keys(DEF);
+  var edited = {};
+  var KEY = "twoPlates.v1";
+  var storageOK = true;
+
+  function $(id){return document.getElementById(id)}
+  function num(id){var x=parseFloat($(id).value);return isFinite(x)?x:0}
+  function fx(s){return s.indexOf(".")>=0?s.replace(/0+$/,"").replace(/\.$/,""):s}
+  function m(n){
+    if(!isFinite(n)) return "n/a";
+    var s=n<0?"\u2212":""; n=Math.abs(n);
+    if(n>=1e6) return s+"$"+fx((n/1e6).toFixed(2))+"M";
+    if(n>=1e3) return s+"$"+fx((n/1e3).toFixed(1))+"k";
+    return s+"$"+Math.round(n);
+  }
+  function pct(x){return fx((x*100).toFixed(1))+"%"}
+  function hrs(h){return fx(h.toFixed(2))+" hrs"}
+
+  function setSrc(id){
+    var el=document.querySelector('.src[data-for="'+id+'"]');
+    if(!el) return;
+    el.classList.remove("guess");
+    if(edited[id]==="file"){el.textContent="from your file: check it";}
+    else if(edited[id]){el.textContent=(id==="exit")?"your figure, still an estimate":"your figure";}
+    else{
+      el.textContent=SRC[id];
+      if(id==="exit") el.classList.add("guess");
+    }
+  }
+
+  function save(){
+    if(!storageOK) return;
+    try{
+      var o={v:{},e:edited,slip:$("slipAll").checked};
+      IDS.forEach(function(id){o.v[id]=$(id).value});
+      localStorage.setItem(KEY,JSON.stringify(o));
+    }catch(e){storageOK=false;noteStore();}
+  }
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return false;
+      var o=JSON.parse(raw);
+      IDS.forEach(function(id){ if(o.v && o.v[id]!==undefined) $(id).value=o.v[id]; });
+      edited=o.e||{};
+      $("slipAll").checked=!!o.slip;
+      return true;
+    }catch(e){storageOK=false;return false;}
+  }
+  function noteStore(){
+    $("storenote").textContent=storageOK?"Your entries stay in this browser only.":"Browser storage is blocked. The page works; entries clear on reload.";
+  }
+  function fillDefaults(){
+    IDS.forEach(function(id){$(id).value=DEF[id]});
+    edited={}; $("slipAll").checked=false;
+  }
+
+  function daysTo(dstr){
+    if(!dstr) return null;
+    var p=dstr.split("-"); if(p.length!==3) return null;
+    var t=new Date(+p[0],+p[1]-1,+p[2]);
+    var n=new Date(); n=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    return Math.round((t-n)/864e5);
+  }
+  function todayStr(){
+    var n=new Date();
+    return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+  }
+
+  function calc(){
+    var S={
+      cost:num("cost")*1e6, debt:num("debt")*1e6, gap:num("gap")*1e6, exit:num("exit")*1e6,
+      rate:num("rate")/100, feePct:num("feePct")/100, ret:num("ret")*1e3, sharePct:num("sharePct")/100,
+      slipM:num("slipM"), badRate:num("badRate")/100, drop:num("drop")/100, rise:num("rise")/100
+    };
+    var slipAll=$("slipAll").checked;
+    S.fee=Math.max(S.feePct*S.gap,S.ret);
+    S.bal=Math.max(S.fee-S.ret,0);
+    function c(name,exit,rate,slip){
+      var carry=S.debt*rate*slip/12;
+      var profit=exit-S.cost-carry;
+      var share=profit>0?S.sharePct*profit:0;
+      return {name:name,exit:exit,rate:rate,slip:slip,carry:carry,profit:profit,fee:S.fee,share:share};
+    }
+    S.base=c("Base",S.exit,S.rate,slipAll?S.slipM:0);
+    S.bad=c("Bad",S.exit*(1-S.drop),S.badRate,S.slipM);
+    S.good=c("Good",S.exit*(1+S.rise),S.rate,slipAll?S.slipM:0);
+    S.breakP=S.sharePct>0?S.fee/S.sharePct:Infinity;
+    S.slipAll=slipAll;
+    return S;
+  }
+
+  function plate(kind,amt,sub,wins){
+    return '<div class="plate '+kind+'"><div class="ph"><span>'+(kind==="fee"?"Fee seat (solid)":"Share seat (dashed)")+'</span>'+
+      (wins?'<span class="win">COSTS LESS</span>':'')+'</div><div class="amt">'+amt+'</div><div class="sub">'+sub+'</div></div>';
+  }
+
+  function caseCard(k,S,driverNote){
+    var feeWins=k.fee<k.share, shareWins=k.share<k.fee;
+    var diff=Math.abs(k.fee-k.share);
+    var verdict;
+    if(feeWins) verdict="Fee seat costs "+m(diff)+" less. The share seat keeps "+m(S.fee)+" of cash in hand before the window closes.";
+    else if(shareWins) verdict="Share seat costs "+m(diff)+" less"+(k.profit<=0?", and $0 at a loss.":".");
+    else verdict="Both seats cost the same.";
+    var exitTag = edited.exit ? "" : " [GUESS]";
+    return '<div class="case"><div class="tag">'+k.name+' case</div>'+
+      '<ul class="drivers">'+
+      '<li><span>Exit value</span><span>'+m(k.exit)+exitTag+'</span></li>'+
+      '<li><span>Debt rate</span><span>'+pct(k.rate)+'</span></li>'+
+      '<li><span>Slip</span><span>'+fx(k.slip.toFixed(1))+' mo</span></li>'+
+      '<li><span>Extra carry</span><span>'+m(k.carry)+'</span></li>'+
+      (driverNote?'<li><span>Driver</span><span>'+driverNote+'</span></li>':'')+
+      '</ul>'+
+      '<div class="profit">'+m(k.profit)+'<small>profit</small></div>'+
+      plate("fee",m(k.fee),m(S.ret)+" now, "+m(S.bal)+" at close",feeWins)+
+      plate("share",m(k.share),pct(S.sharePct)+" of profit = "+m(k.share)+", paid at sale",shareWins)+
+      '<div class="verdict">'+verdict+'</div></div>';
+  }
+
+  function render(){
+    var S=calc();
+    $("slipLbl").textContent=fx(S.slipM.toFixed(1));
+
+    // days
+    var d=daysTo($("wdate").value);
+    var dl=$("daysline");
+    if(!$("gap").value) dl.textContent="Required: enter your equity gap. Until then it counts as $0.";
+    else if(d===null) dl.textContent="Required: enter the window close date.";
+    else if(d<0) dl.textContent="That window date has passed ("+Math.abs(d)+" days ago).";
+    else dl.textContent="Window closes in "+d+" days. You need "+m(S.gap)+" in by then.";
+
+    // stack
+    var yourEq=S.cost-S.debt-S.gap;
+    var tot=Math.max(S.cost,S.debt+S.gap,1);
+    var w=function(x){return Math.max(0,x)/tot*100};
+    $("stackbar").innerHTML='<div class="seg debt" style="width:'+w(S.debt)+'%"></div><div class="seg eq" style="width:'+w(yourEq)+'%"></div><div class="seg gap" style="width:'+w(S.gap)+'%"></div>';
+    $("stackbar").setAttribute("aria-label","Senior debt "+m(S.debt)+", your equity in "+m(Math.max(0,yourEq))+", equity gap "+m(S.gap)+", total cost "+m(S.cost));
+    $("stackkey").innerHTML=
+      '<div><span class="sw debt"></span>Senior debt (lined)<b>'+m(S.debt)+'</b></div>'+
+      '<div><span class="sw eq"></span>Your equity in (hatched)<b>'+m(Math.max(0,yourEq))+'</b></div>'+
+      '<div><span class="sw gap"></span>Equity gap (dashed)<b>'+m(S.gap)+'</b></div>';
+    var sw=$("stackwarn");
+    if(yourEq< -1){sw.classList.remove("hide");sw.textContent="Debt plus gap exceed total cost by "+m(-yourEq)+". Check the figures.";}
+    else sw.classList.add("hide");
+
+    // cases: base first, bad next, then good
+    $("cases").innerHTML=
+      caseCard(S.base,S,"")+
+      caseCard(S.bad,S,"exit \u2212"+pct(S.drop))+
+      caseCard(S.good,S,"exit +"+pct(S.rise));
+
+    // breakeven
+    var exitBE=S.cost+S.base.carry+S.breakP;
+    if(isFinite(S.breakP)){
+      $("breakeven").textContent="Share costs less below "+m(S.breakP)+" profit.";
+      $("breakeven2").textContent="At base carry that is an exit below "+m(exitBE)+". Above it the share costs more: "+m(S.base.share)+" against "+m(S.fee)+" in the base case. Breakeven = "+m(S.fee)+" fee \u00f7 "+pct(S.sharePct)+" share.";
+    }else{
+      $("breakeven").textContent="Share is 0%. It always costs less.";
+      $("breakeven2").textContent="";
+    }
+
+    // dead deal
+    $("dead").innerHTML=
+      plate("fee",m(S.ret),"Retainer paid now and gone if nothing closes.",false)+
+      plate("share","$0","No profit, no share.",S.ret>0)+
+      '<div class="plate" style="border:1px solid var(--rule)"><div class="ph"><span>Stack fill spent</span></div><div class="amt">'+m(num("aH")*num("hr"))+'</div><div class="sub">Analyst path on a dead deal. AI fill with review: '+m(num("rev")*num("hr")+num("aiCost"))+'.</div></div>';
+
+    // survive
+    var sv=$("survive"), b=S.bad, h="";
+    if(b.profit>0){
+      var floor=S.cost+b.carry;
+      var maxDrop=S.exit>0?1-floor/S.exit:0;
+      var per=S.debt*S.badRate/12;
+      var maxSlip=per>0?(b.exit-S.cost)/per:Infinity;
+      h='<p class="head">The deal survives the bad case. Bad-case profit is '+m(b.profit)+'.</p>'+
+        '<p>Under the share seat it costs '+m(b.share)+'. Under the fee seat it costs '+m(b.fee)+'. '+(b.share<b.fee?"The share holds.":"The fee still costs less.")+'</p>'+
+        '<p>Room before profit hits $0: exit can fall '+pct(Math.max(0,maxDrop))+' from '+m(S.exit)+' (to '+m(floor)+') with the '+fx(S.slipM.toFixed(1))+'-month slip at '+pct(S.badRate)+'. '+
+        (isFinite(maxSlip)?'Or, with the exit '+pct(S.drop)+' lower, the slip can run '+fx(maxSlip.toFixed(1))+' months at '+pct(S.badRate)+'.':'')+'</p>';
+    }else{
+      var needExit=(1-S.drop)>0?(S.cost+b.carry)/(1-S.drop):Infinity;
+      var needCost=b.exit-b.carry;
+      h='<p class="head">Safer setting first: the share seat. At a loss it costs $0. The fee seat still costs '+m(b.fee)+'.</p>'+
+        '<p>The deal does not survive the bad case. Bad-case profit is '+m(b.profit)+'.</p>'+
+        '<p>Bad-case profit reaches $0 if your base exit is at least '+m(needExit)+', or total cost comes down to '+m(needCost)+'.</p>';
+    }
+    sv.innerHTML=h;
+
+    // timeline
+    var wd=$("wdate").value||"date not set";
+    $("timeline").innerHTML=
+      '<li><span class="d">Today '+todayStr()+'</span><span>Fee seat: retainer '+m(S.ret)+' due. Share seat: $0.</span></li>'+
+      '<li><span class="d">Window '+wd+'</span><span>Equity gap of '+m(S.gap)+' must be in. Fee seat: balance '+m(S.bal)+' due at close. Share seat: $0.</span></li>'+
+      '<li><span class="d">Sale or refi [GUESS]</span><span>Share seat: '+pct(S.sharePct)+' of profit = '+m(S.base.share)+' base, '+m(S.bad.share)+' bad. Bad case pays '+fx(S.slipM.toFixed(1))+' months later. Fee seat: nothing further.</span></li>';
+
+    // AI
+    var aH=num("aH"),hr=num("hr"),rev=num("rev"),fix=num("fix"),aiMin=num("aiMin"),aiC=num("aiCost");
+    var uB=aH, uBc=aH*hr, sB=rev+aiMin/60, sBc=rev*hr+aiC;
+    var uX=2*aH, uXc=uX*hr, sX=2*rev+fix+2*aiMin/60, sXc=(2*rev+fix)*hr+2*aiC;
+    $("aitable").innerHTML=
+      '<tr><td>Base: one pro forma</td><td class="n">'+hrs(uB)+', '+m(uBc)+'</td><td class="n">'+fx(aiMin.toFixed(1))+' min parse + '+hrs(rev)+' review, '+m(sBc)+'</td><td class="n">'+hrs(uB-sB)+', '+m(uBc-sBc)+'</td></tr>'+
+      '<tr><td>Bad: pro forma revised after the slip, parse misreads one line</td><td class="n">'+hrs(uX)+', '+m(uXc)+'</td><td class="n">2 parses + '+hrs(2*rev)+' review + '+hrs(fix)+' fix, '+m(sXc)+'</td><td class="n">'+hrs(uX-sX)+', '+m(uXc-sXc)+'</td></tr>';
+    $("aisaved").textContent="Saved in the base case: "+hrs(uB-sB)+", "+m(uBc-sBc)+" (rate: $"+hr+"/hr, entered on this page). Same inputs feed both paths.";
+
+    // gate
+    var g=$("gate"), reasons=[];
+    if(S.gap>5e6) reasons.push("your gap is "+m(S.gap)+", above $5M");
+    if(d!==null && d>=0 && d<120) reasons.push("your window closes in "+d+" days");
+    if(reasons.length){
+      g.classList.remove("hide");
+      $("gatetext").textContent="This stack is worth a conversation before the window closes: "+reasons.join(" and ")+". Print this page first. It carries every figure, source, and formula, so your CFO can read it without a walkthrough.";
+    }else g.classList.add("hide");
+
+    IDS.forEach(setSrc);
+  }
+
+  // events
+  IDS.forEach(function(id){
+    $(id).addEventListener("input",function(){edited[id]=true;render();save();});
+  });
+  $("slipAll").addEventListener("change",function(){render();save();});
+  $("reset").addEventListener("click",function(){
+    fillDefaults();
+    try{localStorage.removeItem(KEY)}catch(e){storageOK=false;noteStore();}
+    render();
+  });
+  $("clear").addEventListener("click",function(){
+    IDS.forEach(function(id){$(id).value="";edited[id]=true;});
+    render();save();
+  });
+  $("print").addEventListener("click",function(){window.print()});
+
+  // local pro forma read
+  $("pf").addEventListener("change",function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      var text=String(r.result||"");
+      var rules=[
+        {id:"gap",name:"equity gap",re:/equity\s*(gap|needed|required|raise)|\bgap\b/},
+        {id:"debt",name:"senior debt",re:/senior|construction\s*loan|\bloan\b|\bdebt\b/},
+        {id:"exit",name:"exit value",re:/exit|sale\s*price|stabili[sz]ed\s*value|valuation/},
+        {id:"cost",name:"total cost",re:/total\s*(development\s*|project\s*)?cost|\btdc\b|total\s*budget/}
+      ];
+      var found={};
+      text.split(/\r?\n/).forEach(function(line){
+        var low=line.toLowerCase();
+        for(var i=0;i<rules.length;i++){
+          var ru=rules[i];
+          if(found[ru.id]!==undefined) continue;
+          if(!ru.re.test(low)) continue;
+          var mt=low.match(/\$?\s*([\d][\d,]*(?:\.\d+)?)\s*(mm|m|million|k|thousand)?\b/);
+          if(!mt) continue;
+          var v=parseFloat(mt[1].replace(/,/g,"")); if(!isFinite(v)) continue;
+          var u=mt[2]||"";
+          if(u==="k"||u==="thousand") v=v/1000;
+          else if(!u && v>10000) v=v/1e6;
+          found[ru.id]=Math.round(v*100)/100;
+          break;
+        }
+      });
+      var got=[],miss=[];
+      rules.forEach(function(ru){
+        if(found[ru.id]!==undefined){$(ru.id).value=found[ru.id];edited[ru.id]="file";got.push(ru.name+" "+m(found[ru.id]*1e6));}
+        else miss.push(ru.name);
+      });
+      $("pfmsg").textContent=(got.length?"Filled from "+f.name+": "+got.join(", ")+". Check each figure.":"No figures matched in "+f.name+".")+(miss.length?" Not found: "+miss.join(", ")+".":"");
+      render();save();
+    };
+    r.onerror=function(){$("pfmsg").textContent="Could not read that file.";};
+    r.readAsText(f);
+  });
+
+  // start
+  fillDefaults();
+  if(!load()) fillDefaults();
+  noteStore();
+  render();
+})();
+</script>
+</body>
+</html>
