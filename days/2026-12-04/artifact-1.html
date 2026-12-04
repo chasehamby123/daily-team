@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cost Per Seller Who Stays: hire, share, or automate add-on sourcing</title>
+<style>
+:root{--bg:#f6f3ec;--panel:#fffdf8;--ink:#1d1f24;--muted:#4a4f57;--rule:#cfc7b6;--warp:#e2dacb;--accent:#2c3e7a;--stay:#1f5f3a;--exit:#8a2a1f;--unclear:#6a4f00;--field:#ffffff;--fieldb:#8d877a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--panel:#1d2027;--ink:#ebe7de;--muted:#b6b1a6;--rule:#3d414b;--warp:#2a2e38;--accent:#a9b9f0;--stay:#93d6ab;--exit:#f1a294;--unclear:#e6c76a;--field:#11131a;--fieldb:#6c7080}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:2.5rem;line-height:1.08;margin:.25rem 0 .6rem;letter-spacing:-.01em}
+h2{font-size:1.35rem;line-height:1.2;margin:0 0 .5rem}
+h3{font-size:1.05rem;margin:0 0 .4rem}
+p{margin:.4rem 0}
+.kicker{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.lede{font-size:1.12rem;max-width:46rem}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+section{margin-top:36px;border-top:2px solid var(--ink);padding-top:16px}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:46rem;margin:18px 0 8px}
+.q input{font-size:1.5rem;font-variant-numeric:tabular-nums;padding:6px 10px}
+label{display:block;font-size:.875rem;color:var(--muted);margin-bottom:4px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--fieldb);border-radius:3px;padding:6px 8px;width:100%}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-size:.9rem;background:transparent;color:var(--accent);border:1px solid var(--accent);padding:6px 12px;border-radius:3px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:920px){.cases{grid-template-columns:1fr}}
+.case{background:var(--panel);border:1px solid var(--rule);padding:12px}
+.drivers{font-size:.8rem;color:var(--muted);margin:0 0 8px;min-height:3.6em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+td+td,th+th{border-left:1px solid var(--warp)}
+thead th{font-size:.8rem;color:var(--muted);font-weight:600}
+td .sub{display:block;font-size:.75rem;color:var(--muted);font-weight:400}
+.big{font-weight:600}
+tr.gap td{border-top:2px solid var(--ink)}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+.check{background:var(--panel);border-left:4px solid var(--accent);padding:12px 14px;margin-top:14px;max-width:52rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+ul{margin:.4rem 0;padding-left:1.2rem}
+li{margin:.2rem 0}
+fieldset{border:1px solid var(--rule);padding:12px;margin:0 0 12px;background:var(--panel)}
+legend{font-weight:600;padding:0 4px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 14px}
+.help{font-size:.75rem;color:var(--muted);margin:3px 0 0}
+.entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 14px}
+.entry .wide{grid-column:1/-1}
+.tag{font-weight:600}
+.tag.stay{color:var(--stay)}.tag.exit{color:var(--exit)}.tag.unclear{color:var(--unclear)}
+.status{font-size:.85rem;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+.ctl label{display:inline;margin:0 0 0 4px;color:var(--ink)}
+.ctl input[type=radio]{width:auto}
+.ctl select{width:auto}
+pre{background:var(--panel);border:1px solid var(--rule);padding:12px;overflow-x:auto;font:.85rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+footer{margin-top:36px;border-top:1px solid var(--rule);padding-top:12px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{
+:root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--rule:#999;--warp:#ccc;--accent:#000;--stay:#000;--exit:#000;--unclear:#000;--field:#fff;--fieldb:#999}
+body{font-size:10.5pt}.noprint{display:none!important}
+.cases{grid-template-columns:repeat(3,1fr)}
+.case,fieldset,table,.check,pre{break-inside:avoid}
+h1{font-size:22pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<p class="kicker">Add-on sourcing: hire, share, or automate</p>
+<h1>Cost per seller who stays</h1>
+<p class="lede">For the operator on broker calls every Tuesday and Thursday. Hire or automate is the second question. The first is what one add-on costs you when its owner is still running the shop at month 24.</p>
+<div class="q">
+ <div><label for="addons">Add-ons you want to close each year</label><input id="addons" type="number" inputmode="decimal" min="0" step="1" data-f="1"></div>
+ <div><label for="brokerMonths">Months you have sourced through brokers alone</label><input id="brokerMonths" type="number" inputmode="decimal" min="0" step="1" data-f="1"></div>
+</div>
+<p id="frame" class="small"></p>
+<div class="bar noprint">
+ <button type="button" id="reset">Reload worked example</button>
+ <button type="button" id="clear">Clear inputs</button>
+</div>
+</header>
+
+<section aria-labelledby="h-res">
+<h2 id="h-res">Three paths, three cases</h2>
+<p class="small muted">Each cell shows cost per seller who stays, then total spent and the expected sellers still in place out of those closed. Every total includes integration and owners who leave. Assumptions are below the results.</p>
+<div class="cases" id="cases"></div>
+<div class="check" id="check" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-short">
+<h2 id="h-short">The shortcut beside the usual path</h2>
+<p class="small muted">Usual path: one sourcing associate on full salary. Shortcut: a lower base plus a share of enterprise value paid only at close. Same inputs for both.</p>
+<div class="scroll" id="short"></div>
+<p class="small" id="shortNote"></p>
+</section>
+
+<section aria-labelledby="h-ai">
+<h2 id="h-ai">The tool, with and without AI tags</h2>
+<div class="two">
+ <div>
+  <div class="scroll" id="ai"></div>
+  <p class="small" id="aiNote"></p>
+ </div>
+ <div>
+  <h3>Who does what</h3>
+  <ul class="small">
+   <li>AI reads broker teasers and first-call transcripts. It tags each owner stay, exit, or unclear, and attaches the sentence it relied on.</li>
+   <li>You review every tag against its quoted sentence, Friday morning. A tag counts only with your name and a date.</li>
+   <li>You call back every owner tagged unclear. The tag does not decide.</li>
+   <li>Nothing goes to QoE until the tags on that seller are signed off.</li>
+   <li>A person still runs the broker calls, the owner conversations, and the integration estimate.</li>
+  </ul>
+ </div>
+</div>
+</section>
+
+<section aria-labelledby="h-own">
+<h2 id="h-own">Owner intent, one seller at a time</h2>
+<p class="small muted">Paste a teaser line or transcript excerpt, the tag your AI pass returned, and the sentence it quoted. A tag counts toward the tally only after a reviewer name and date are entered.</p>
+<div id="entries"></div>
+<div class="bar noprint"><button type="button" id="addEntry">Add excerpt</button></div>
+<p class="small" id="tally"></p>
+</section>
+
+<section aria-labelledby="h-led">
+<h2 id="h-led">Ledger</h2>
+<p class="small muted">Every line for each path. Rows and columns are summed separately and checked against each other.</p>
+<div class="ctl noprint" role="group" aria-label="Case and month">
+ <span><input type="radio" name="lcase" id="lc-bad" value="bad"><label for="lc-bad">Bad</label></span>
+ <span><input type="radio" name="lcase" id="lc-base" value="base" checked><label for="lc-base">Base</label></span>
+ <span><input type="radio" name="lcase" id="lc-good" value="good"><label for="lc-good">Good</label></span>
+ <span><label for="lh" style="margin:0 6px 0 8px">Month</label><select id="lh"><option>6</option><option>12</option><option selected>24</option></select></span>
+</div>
+<p class="small" id="ledTitle"></p>
+<div class="scroll" id="ledger"></div>
+<p class="small" id="ledCheck"></p>
+</section>
+
+<section aria-labelledby="h-as">
+<h2 id="h-as">Assumptions</h2>
+<p class="small muted">The worked example is a home-services roll-up buying HVAC and plumbing shops at about $4M enterprise value. Change any figure. A cleared field counts as zero.</p>
+<div id="assume"></div>
+</section>
+
+<section aria-labelledby="h-f">
+<h2 id="h-f">Formula</h2>
+<pre>Start month (M)        = first close months + case shift + path ramp
+Closes by month t      = 0 when t &le; M, or when broker calls are 0
+                       = 1 + floor((t &minus; M) &times; broker calls &divide; calls per close)
+Owners out             = closes &times; leave rate + extra owners out (bad case),
+                         capped at closes
+Sellers who stay       = closes &minus; owners out  (an expected value, so it can be 4.5)
+
+Pay, loaded            = yearly pay &times; loaded factor &times; t &divide; 12
+Close share            = share % &times; enterprise value &times; closes
+Tool                   = monthly price &times; t
+Your time              = hours a week &times; 52 &times; t &divide; 12 &times; your hour
+Integration            = integration cost &times; closes
+Owners who leave       = owners out &times; cost when an owner leaves
+Total                  = pay + close share + tool + your time + integration + owners who leave
+
+Cost per seller who stays = total &divide; sellers who stay
+
+Bad case  = broker calls &times; bad %, first close later, extra owners out at month 4
+Good case = broker calls &times; good %, first close sooner
+Each line is rounded to the dollar before it is added.</pre>
+</section>
+
+<section aria-labelledby="h-n">
+<h2 id="h-n">Notes</h2>
+<ul class="small">
+ <li>This page estimates costs. It is not investment, legal, tax, or employment advice.</li>
+ <li>Payroll load, close bonuses, and contractor rules depend on where you operate. Enter your own figures.</li>
+ <li>Your time counts only hours a path adds. Broker calls you take today are not counted again.</li>
+ <li>Inputs save in this browser when storage is allowed. Nothing leaves this page.</li>
+</ul>
+</section>
+
+<footer>
+<p>Credits. Brand strategist: the one operator this page is for, the two opening questions, and a headline that states the question. Weaver: three columns, no verdict banner, dark mode that follows the system at 4.5 to 1 contrast, and totals that reconcile. Roll-up operator: integration cost, the $180,000 cost of an owner who leaves, and the owner-intent panel. The Outsider: cost per seller who stays, and the AI read of teasers and transcripts with a person signing off.</p>
+<p>Published by OuterHaven Advisory.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='ohv-cost-per-seller-v1';
+var F=[
+['q','addons','',3,1],
+['q','brokerMonths','',18,1],
+['flow','calls','Broker calls a month',40,1],
+['flow','cpc','Broker calls per closed add-on',160,1],
+['flow','firstClose','Months from ramped to first close',6,1],
+['flow','ev','Enterprise value per add-on ($)',4000000,50000],
+['flow','integ','Integration cost per add-on ($)',60000,1000],
+['flow','leaveCost','Cost when an owner leaves ($)',180000,1000,'Integration rework plus lost accounts.'],
+['flow','leaveUn','Owners who leave, no screening (%)',25,1],
+['flow','leaveSc','Owners who leave, reviewed tags (%)',10,1],
+['flow','hour','Your hour, valued at ($)',150,5],
+['flow','load','Loaded cost factor on pay',1.3,0.01,'Payroll tax and benefits. Depends on local rules. Enter yours.'],
+['full','salary','Salary ($ a year)',95000,1000],
+['full','rampH','Ramp (months)',4,1],
+['full','hrsFull','Your hours a week managing',2,0.5],
+['share','base','Base pay ($ a year)',60000,1000],
+['share','sharePct','Share of enterprise value at close (%)',1,0.1,'Close bonuses follow local employment rules. Check yours.'],
+['share','rampS','Ramp (months)',4,1],
+['share','hrsShare','Your hours a week managing',2,0.5],
+['tool','aiMonthly','Tool with AI tags ($ a month)',1800,50],
+['tool','hrsAi','Your review hours a week, with AI',4,0.5],
+['tool','noaiMonthly','Tool without AI tags ($ a month)',1200,50],
+['tool','hrsNoai','Your reading hours a week, without AI',12,0.5],
+['tool','rampT','Setup (months)',1,1],
+['cases','badCalls','Bad case: broker calls (% of base)',50,5],
+['cases','badDelay','Bad case: first close later by (months)',6,1],
+['cases','badOut','Bad case: extra owners out at month 4',1,1],
+['cases','goodCalls','Good case: broker calls (% of base)',125,5],
+['cases','goodDelay','Good case: first close sooner by (months)',2,1]
+];
+var G={flow:'Deal flow, integration, your time',full:'Full hire (usual path)',share:'Base plus share (shortcut)',tool:'Tool',cases:'Bad and good case settings'};
+var DEF_ENTRIES=[
+{src:'Broker teaser',text:'Third-generation HVAC and plumbing shop, 38 techs, $14.2M revenue, 61% service agreements. Owner flexible on transition.',tag:'unclear',quote:'Owner flexible on transition.',rev:'Dana K.',date:'2026-11-27'},
+{src:'First-call transcript',text:'We have the crews booked into March. I want to run them another three years, then hand the keys to my son Luis. He runs dispatch now.',tag:'stay',quote:'I want to run them another three years, then hand the keys to my son Luis.',rev:'Dana K.',date:'2026-11-27'},
+{src:'First-call transcript',text:'Honestly, once the check clears my wife and I are done with winters. The ops manager can take it from there.',tag:'exit',quote:'Once the check clears my wife and I are done with winters.',rev:'',date:''}
+];
+var entries=clone(DEF_ENTRIES);
+function clone(a){return JSON.parse(JSON.stringify(a))}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function money(n){return (n<0?'\u2212':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US')}
+function fx(n){var r=Math.round(n*10)/10;return String(r)}
+function hrs(n){return Math.round(n).toLocaleString('en-US')+' h'}
+
+/* build assumption fields */
+var html='';
+Object.keys(G).forEach(function(g){
+ html+='<fieldset><legend>'+G[g]+'</legend><div class="fields">';
+ F.forEach(function(f){if(f[0]!==g)return;
+  html+='<div><label for="'+f[1]+'">'+f[2]+'</label><input id="'+f[1]+'" type="number" inputmode="decimal" step="'+f[4]+'" data-f="1">'+(f[5]?'<p class="help">'+f[5]+'</p>':'')+'</div>';});
+ html+='</div></fieldset>';
+});
+$('assume').innerHTML=html;
+
+function setDefaults(){F.forEach(function(f){$(f[1]).value=f[3]})}
+function read(){var I={};F.forEach(function(f){var v=parseFloat($(f[1]).value);I[f[1]]=isFinite(v)?v:0});return I}
+
+var P={
+full:{n:'Full hire',d:function(I){return{pay:I.salary*I.load,sp:0,mo:0,h:I.hrsFull,lv:I.leaveUn,r:I.rampH}}},
+share:{n:'Base plus share',d:function(I){return{pay:I.base*I.load,sp:I.sharePct,mo:0,h:I.hrsShare,lv:I.leaveUn,r:I.rampS}}},
+ai:{n:'Tool with AI tags',d:function(I){return{pay:0,sp:0,mo:I.aiMonthly,h:I.hrsAi,lv:I.leaveSc,r:I.rampT}}},
+noai:{n:'Tool, read by hand',d:function(I){return{pay:0,sp:0,mo:I.noaiMonthly,h:I.hrsNoai,lv:I.leaveSc,r:I.rampT}}}
+};
+var MAIN=['full','share','ai'],H=[6,12,24],CN={bad:'Bad case',base:'Base case',good:'Good case'};
+
+function cs(I,w){
+ if(w==='bad')return{f:I.badCalls/100,d:I.badDelay,x:Math.max(0,I.badOut)};
+ if(w==='good')return{f:I.goodCalls/100,d:-I.goodDelay,x:0};
+ return{f:1,d:0,x:0};
+}
+function calc(k,I,c,t){
+ var d=P[k].d(I);
+ var calls=(c.abs!=null)?c.abs:I.calls*c.f;
+ var m0=Math.max(0,I.firstClose+c.d),M=m0+Math.max(0,d.r);
+ var rate=I.cpc>0?calls/I.cpc:0;
+ var closes=(calls>0&&t>M)?1+Math.floor((t-M)*rate+1e-9):0;
+ var lv=Math.min(100,Math.max(0,d.lv));
+ var dep=closes>0?Math.min(closes,closes*lv/100+c.x):0;
+ var hours=Math.max(0,d.h)*52*t/12;
+ var r={pay:Math.round(d.pay*t/12),share:Math.round(d.sp/100*I.ev*closes),tool:Math.round(d.mo*t),time:Math.round(hours*I.hour),integ:Math.round(I.integ*closes),leave:Math.round(dep*I.leaveCost)};
+ r.total=r.pay+r.share+r.tool+r.time+r.integ+r.leave;
+ r.hours=hours;r.closes=closes;r.dep=dep;r.stay=closes-dep;r.cps=r.stay>1e-9?r.total/r.stay:null;r.calls=calls;r.m0=m0;
+ return r;
+}
+function best(I,c,t,keys){var b=null;(keys||MAIN).forEach(function(k){var r=calc(k,I,c,t);if(r.cps!==null&&(!b||r.cps<b.r.cps))b={k:k,r:r}});return b}
+function cell(r){
+ if(r.cps===null)return '<span class="big">No seller yet</span><span class="sub">spent '+money(r.total)+'</span>';
+ return '<span class="big">'+money(r.cps)+'</span><span class="sub">spent '+money(r.total)+' \u00b7 '+fx(r.stay)+' of '+r.closes+' stay</span>';
+}
+
+function renderCases(I){
+ var out='';
+ ['bad','base','good'].forEach(function(w){
+  var c=cs(I,w),calls=I.calls*c.f,m0=Math.max(0,I.firstClose+c.d);
+  out+='<div class="case"><h3>'+CN[w]+'</h3><p class="drivers">'+fx(calls)+' broker calls a month. First close '+fx(m0)+' months after ramp. '+fx(c.x)+' extra owner'+(c.x===1?'':'s')+' out at month 4. Leave rates '+fx(I.leaveUn)+'% unscreened, '+fx(I.leaveSc)+'% with reviewed tags.</p>';
+  out+='<div class="scroll"><table><thead><tr><th scope="col">Path</th>'+H.map(function(t){return '<th scope="col">Month '+t+'</th>'}).join('')+'</tr></thead><tbody>';
+  MAIN.forEach(function(k){out+='<tr><th scope="row">'+P[k].n+'</th>'+H.map(function(t){return '<td>'+cell(calc(k,I,c,t))+'</td>'}).join('')+'</tr>'});
+  out+='<tr class="gap"><th scope="row">Gap: full hire minus tool</th>'+H.map(function(t){
+   var a=calc('full',I,c,t),b=calc('ai',I,c,t);
+   if(a.cps!==null&&b.cps!==null)return '<td><span class="big">'+money(a.cps-b.cps)+'</span><span class="sub">per seller who stays</span></td>';
+   return '<td><span class="big">'+money(a.total-b.total)+'</span><span class="sub">in spend</span></td>';
+  }).join('')+'</tr></tbody></table></div></div>';
+ });
+ $('cases').innerHTML=out;
+}
+
+function renderCheck(I){
+ var base=cs(I,'base'),bad=cs(I,'bad'),good=cs(I,'good');
+ var plan=best(I,base,24),bb=best(I,bad,24),gb=best(I,good,24);
+ var s='';
+ if(!plan){
+  s='<p><strong>No path keeps a seller by month 24 in the base case.</strong> Raise broker calls, lower calls per close, or shorten the months to first close.</p>';
+  $('check').innerHTML=s;return;
+ }
+ if(!bb){
+  var cheap=null;MAIN.forEach(function(k){var r=calc(k,I,bad,24);if(!cheap||r.total<cheap.r.total)cheap={k:k,r:r}});
+  s='<p><strong>The plan does not survive the bad case.</strong> No path keeps a seller by month 24.</p>';
+  s+='<p>Safer setting first: '+P[cheap.k].n+'. It spends the least in the bad case, '+money(cheap.r.total)+' by month 24.</p>';
+  s+='<p>Base-case pick, second: '+P[plan.k].n+', '+money(plan.r.cps)+' per seller who stays at month 24.</p>';
+ } else if(bb.k===plan.k){
+  s='<p><strong>The plan survives the bad case.</strong> '+P[plan.k].n+' costs the least per seller who stays at month 24 in the base case, '+money(plan.r.cps)+', and still does in the bad case, '+money(bb.r.cps)+'.</p>';
+  var second=null;MAIN.forEach(function(k){if(k===plan.k)return;var r=calc(k,I,bad,24);if(r.cps!==null&&(!second||r.cps<second.r.cps))second={k:k,r:r}});
+  if(second){var room=(second.r.cps-bb.r.cps)*bb.r.stay/24;
+   s+='<p>How far it bends: in the bad case its cost could rise by '+money(room)+' a month before '+P[second.k].n+' costs less per seller who stays.</p>';}
+  else s+='<p>In the bad case no other path keeps a seller by month 24.</p>';
+  var bc=I.calls*bad.f,floor=null;
+  for(var c=Math.floor(bc);c>=1;c--){var b=best(I,{f:bad.f,d:bad.d,x:bad.x,abs:c},24);if(b&&b.k===plan.k)floor=c;else break;}
+  if(floor===1)s+='<p>It holds down to 1 broker call a month in the bad case.</p>';
+  else if(floor)s+='<p>It holds down to '+floor+' broker calls a month in the bad case. At '+(floor-1)+', it breaks.</p>';
+ } else {
+  s='<p><strong>The plan does not survive the bad case.</strong></p>';
+  s+='<p>Safer setting first: '+P[bb.k].n+'. Bad case, month 24: '+money(bb.r.cps)+' per seller who stays.</p>';
+  var pr=calc(plan.k,I,bad,24);
+  s+='<p>Base-case pick, second: '+P[plan.k].n+'. Bad case, month 24: '+(pr.cps===null?'no seller kept, '+money(pr.total)+' spent':money(pr.cps)+' per seller who stays')+'.</p>';
+ }
+ if(gb)s+='<p class="small muted">Good case, month 24: '+P[gb.k].n+' at '+money(gb.r.cps)+' per seller who stays.</p>';
+ $('check').innerHTML=s;
+}
+
+function renderFrame(I){
+ var c=cs(I,'base');
+ var cl=MAIN.map(function(k){return P[k].n.toLowerCase()+' '+calc(k,I,c,24).closes}).join(', ');
+ $('frame').innerHTML='Target: '+fx(I.addons)+' add-ons a year, '+fx(I.addons*2)+' by month 24. Base-case closes by month 24: '+cl+'. Broker-only sourcing has run '+fx(I.brokerMonths)+' months. The month 24 column ends at month '+fx(I.brokerMonths+24)+' of the same problem.';
+}
+
+function renderShort(I){
+ var base=cs(I,'base'),bad=cs(I,'bad');
+ var t='<table><thead><tr><th scope="col">Path</th><th scope="col">Base, month 24</th><th scope="col">Bad, month 12</th><th scope="col">Bad, month 24</th></tr></thead><tbody>';
+ [['full','Full hire (usual)'],['share','Base plus share (shortcut)']].forEach(function(p){
+  var a=calc(p[0],I,base,24),b=calc(p[0],I,bad,12),c=calc(p[0],I,bad,24);
+  t+='<tr><th scope="row">'+p[1]+'</th><td>'+cell(a)+'</td><td><span class="big">'+money(b.total)+'</span><span class="sub">spent \u00b7 '+b.closes+' closed</span></td><td>'+cell(c)+'</td></tr>';
+ });
+ $('short').innerHTML=t+'</tbody></table>';
+ var f12=calc('full',I,bad,12),s12=calc('share',I,bad,12),f24=calc('full',I,base,24),s24=calc('share',I,base,24);
+ var d12=f12.total-s12.total,d24=s24.total-f24.total;
+ $('shortNote').textContent='Bad case, month 12: base plus share spends '+money(Math.abs(d12))+(d12>=0?' less':' more')+' than full hire. Base case, month 24: it spends '+money(Math.abs(d24))+(d24>=0?' more':' less')+', because the share is paid only on closes. The shortcut costs less when deals slip and more when they close.';
+}
+
+function renderAI(I){
+ var t='<table><thead><tr><th scope="col">Case</th><th scope="col">With AI tags</th><th scope="col">Read by hand</th><th scope="col">AI saves</th></tr></thead><tbody>';
+ var last=null;
+ [['base',12],['base',24],['bad',12],['bad',24]].forEach(function(x){
+  var c=cs(I,x[0]),a=calc('ai',I,c,x[1]),n=calc('noai',I,c,x[1]);
+  function td(r){return '<td><span class="big">'+money(r.total)+'</span><span class="sub">tool '+money(r.tool)+' + '+hrs(r.hours)+' ('+money(r.time)+')</span></td>'}
+  t+='<tr><th scope="row">'+CN[x[0]]+', month '+x[1]+'</th>'+td(a)+td(n)+'<td><span class="big">'+money(n.total-a.total)+'</span><span class="sub">'+hrs(n.hours-a.hours)+' of your time</span></td></tr>';
+  if(x[0]==='bad'&&x[1]===12)last={a:a,n:n};
+ });
+ $('ai').innerHTML=t+'</tbody></table>';
+ $('aiNote').textContent='Bad case, month 12: the tool with AI tags costs '+money(last.a.tool)+' plus '+hrs(last.a.hours)+' of review. Read by hand, it costs '+money(last.n.tool)+' plus '+hrs(last.n.hours)+'. Both paths use the same screened leave rate. The difference is your time.';
+}
+
+function renderLedger(I){
+ var el=document.querySelector('input[name=lcase]:checked'),w=el?el.value:'base',t=+$('lh').value||24,c=cs(I,w);
+ var R=MAIN.map(function(k){return calc(k,I,c,t)});
+ var rows=[['pay','Pay, loaded'],['share','Close share'],['tool','Tool'],['time','Your time'],['integ','Integration'],['leave','Owners who leave']];
+ var h='<table><thead><tr><th scope="col">Line</th>'+MAIN.map(function(k){return '<th scope="col">'+P[k].n+'</th>'}).join('')+'<th scope="col">Row total</th></tr></thead><tbody>';
+ var grand=0;
+ rows.forEach(function(r){var s=0;h+='<tr><th scope="row">'+r[1]+'</th>';
+  R.forEach(function(x){s+=x[r[0]];h+='<td>'+money(x[r[0]])+(r[0]==='time'?'<span class="sub">'+hrs(x.hours)+'</span>':'')+'</td>'});
+  grand+=s;h+='<td>'+money(s)+'</td></tr>';});
+ var colSum=0;h+='<tr class="tot"><th scope="row">Total</th>';R.forEach(function(x){colSum+=x.total;h+='<td>'+money(x.total)+'</td>'});h+='<td>'+money(grand)+'</td></tr>';
+ h+='<tr><th scope="row">Closed</th>'+R.map(function(x){return '<td>'+x.closes+'</td>'}).join('')+'<td></td></tr>';
+ h+='<tr><th scope="row">Sellers who stay</th>'+R.map(function(x){return '<td>'+fx(x.stay)+'</td>'}).join('')+'<td></td></tr>';
+ h+='<tr><th scope="row">Cost per seller who stays</th>'+R.map(function(x){return '<td class="big">'+(x.cps===null?'No seller yet':money(x.cps))+'</td>'}).join('')+'<td></td></tr>';
+ $('ledger').innerHTML=h+'</tbody></table>';
+ $('ledTitle').textContent=CN[w]+', month '+t+'.';
+ $('ledCheck').textContent=grand===colSum?'Rows sum to '+money(grand)+'. Columns sum to '+money(colSum)+'. They match to the dollar.':'Rows sum to '+money(grand)+'. Columns sum to '+money(colSum)+'. Off by '+money(grand-colSum)+'.';
+}
+
+/* owner intent */
+function reviewed(e){return String(e.rev||'').trim()!==''&&String(e.date||'').trim()!==''}
+function statusText(e){return reviewed(e)?'Counts. Reviewed by '+esc(e.rev)+', '+esc(e.date)+'.':'Waiting for review. Does not count yet.'}
+function renderEntries(){
+ var h='';
+ entries.forEach(function(e,i){
+  var tg=['stay','exit','unclear'].indexOf(e.tag)>=0?e.tag:'unclear';
+  h+='<fieldset><legend>Excerpt '+(i+1)+'</legend><div class="entry">'+
+  '<div><label for="e'+i+'src">Source</label><select id="e'+i+'src" data-i="'+i+'" data-k="src">'+['Broker teaser','First-call transcript','Follow-up call'].map(function(o){return '<option'+(o===e.src?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+
+  '<div><label for="e'+i+'tag">AI tag</label><select id="e'+i+'tag" data-i="'+i+'" data-k="tag">'+['stay','exit','unclear'].map(function(o){return '<option value="'+o+'"'+(o===tg?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+
+  '<div><label for="e'+i+'rev">Reviewer</label><input id="e'+i+'rev" data-i="'+i+'" data-k="rev" value="'+esc(e.rev)+'"></div>'+
+  '<div><label for="e'+i+'date">Review date</label><input id="e'+i+'date" type="date" data-i="'+i+'" data-k="date" value="'+esc(e.date)+'"></div>'+
+  '<div class="wide"><label for="e'+i+'text">Excerpt</label><textarea id="e'+i+'text" data-i="'+i+'" data-k="text">'+esc(e.text)+'</textarea></div>'+
+  '<div class="wide"><label for="e'+i+'quote">Sentence the tag relied on</label><input id="e'+i+'quote" data-i="'+i+'" data-k="quote" value="'+esc(e.quote)+'"></div>'+
+  '<div class="wide"><p id="e'+i+'show" class="small"></p><p id="e'+i+'st" class="status"></p><button type="button" class="noprint" data-rm="'+i+'">Remove excerpt</button></div>'+
+  '</div></fieldset>';
+ });
+ $('entries').innerHTML=h||'<p class="small muted">No excerpts yet.</p>';
+ entries.forEach(function(e,i){updEntry(i)});
+ renderTally();
+}
+function updEntry(i){
+ var e=entries[i];if(!e)return;
+ var tg=['stay','exit','unclear'].indexOf(e.tag)>=0?e.tag:'unclear';
+ var s=$('e'+i+'show');if(s)s.innerHTML='<span class="tag '+tg+'">'+tg.toUpperCase()+'</span> beside \u201c'+esc(e.quote||'no sentence quoted')+'\u201d';
+ var st=$('e'+i+'st');if(st)st.innerHTML=statusText(e);
+}
+function renderTally(){
+ var n={stay:0,exit:0,unclear:0},r=0,p=0;
+ entries.forEach(function(e){if(reviewed(e)){r++;if(n[e.tag]!=null)n[e.tag]++}else p++});
+ $('tally').textContent='Reviewed and counted: '+r+'. Stay '+n.stay+', exit '+n.exit+', unclear '+n.unclear+'. Waiting for review: '+p+'. '+(r<20?'Under 20 reviewed tags is too few to set a leave rate. Keep the assumption until the count is higher.':'Compare the exit share, '+Math.round(n.exit/r*100)+'%, with the screened leave rate in the assumptions.');
+}
+$('entries').addEventListener('input',function(ev){var t=ev.target,i=t.getAttribute('data-i'),k=t.getAttribute('data-k');if(i==null||!k)return;entries[+i][k]=t.value;updEntry(+i);renderTally();save()});
+$('entries').addEventListener('change',function(ev){var t=ev.target,i=t.getAttribute('data-i'),k=t.getAttribute('data-k');if(i==null||!k)return;entries[+i][k]=t.value;updEntry(+i);renderTally();save()});
+$('entries').addEventListener('click',function(ev){var r=ev.target.getAttribute('data-rm');if(r==null)return;entries.splice(+r,1);renderEntries();save()});
+$('addEntry').addEventListener('click',function(){entries.push({src:'First-call transcript',text:'',tag:'unclear',quote:'',rev:'',date:''});renderEntries();save()});
+
+/* storage */
+function save(){try{var v={};F.forEach(function(f){v[f[1]]=$(f[1]).value});localStorage.setItem(KEY,JSON.stringify({v:v,e:entries}))}catch(err){}}
+function load(){try{var s=localStorage.getItem(KEY);if(!s)return false;var d=JSON.parse(s);if(!d||!d.v)return false;F.forEach(function(f){if(d.v[f[1]]!=null)$(f[1]).value=d.v[f[1]]});if(Array.isArray(d.e))entries=d.e;return true}catch(err){return false}}
+
+function render(){var I=read();renderFrame(I);renderCases(I);renderCheck(I);renderShort(I);renderAI(I);renderLedger(I)}
+document.addEventListener('input',function(ev){if(ev.target.getAttribute&&ev.target.getAttribute('data-f')){render();save()}});
+document.querySelectorAll('input[name=lcase]').forEach(function(r){r.addEventListener('change',function(){renderLedger(read())})});
+$('lh').addEventListener('change',function(){renderLedger(read())});
+$('reset').addEventListener('click',function(){setDefaults();entries=clone(DEF_ENTRIES);renderEntries();render();save()});
+$('clear').addEventListener('click',function(){F.forEach(function(f){$(f[1]).value=''});entries=[];renderEntries();render();save()});
+
+setDefaults();load();renderEntries();render();
+})();
+</script>
+</body>
+</html>

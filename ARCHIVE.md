@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 59 days recorded.
+Every daily team and the asset it made, newest first. 60 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-04](days/2026-12-04/) | Cost Per Seller Who Stays | Brand strategist · Weaver · Roll-up operator · The Outsider | Has a dark mode that follows the system setting. | [asset](days/2026-12-04/artifact-1.html) |
 | [2026-12-03](days/2026-12-03/) | Two Plates | Chef · Locksmith · Real estate developer · The Null | Meaning never depends on color alone. | [asset](days/2026-12-03/artifact-1.html) |
 | [2026-12-02](days/2026-12-02/) | What They Ask First | Documentary director · Exhibition designer · Owner preparing to sell · Daedalus | Every empty state says what to do next. | [asset](days/2026-12-02/artifact-1.html) |
 | [2026-12-01](days/2026-12-01/) | Close Before the Clock | Sign painter · Creative coder · Independent sponsor · Penelope | Every result appears in a full sentence as well as a number. | [asset](days/2026-12-01/artifact-1.html) |
