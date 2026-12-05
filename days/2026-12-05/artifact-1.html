@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay-In Sheet</title>
+<style>
+:root{--kraft:#d6c09a;--board:#f1e7d3;--ink:#1c1a17;--red:#b42318;--mute:#574d41;--rule:#b9a682}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kraft);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.strip{background:var(--ink);color:var(--board);padding:.55rem 1rem;font-size:.85rem;letter-spacing:.02em}
+.strip span{display:block;max-width:64rem;margin:0 auto}
+main{max-width:64rem;margin:0 auto;padding:1rem}
+h1{font-size:2.25rem;line-height:1.05;text-transform:uppercase;letter-spacing:.08em;margin:.5rem 0 1rem;font-weight:800}
+.grid{display:grid;grid-template-columns:17.5rem 1fr;gap:1rem;align-items:start}
+@media (max-width:46rem){.grid{grid-template-columns:1fr}h1{font-size:1.75rem}}
+.box{background:var(--board);border:2px dashed var(--ink);padding:1rem}
+label{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin:.45rem 0;font-weight:600}
+input[type=text]{width:7.5rem;font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;padding:.3rem .45rem;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+input.wide{width:100%;text-align:left;margin-top:.25rem}
+.pct{display:flex;align-items:center;gap:.25rem}
+.pct input{width:5rem}
+label.stack{display:block}
+details{margin-top:.9rem;border-top:2px solid var(--ink);padding-top:.5rem}
+summary{cursor:pointer;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.btns{display:flex;gap:.5rem;margin-top:.9rem}
+button{font:inherit;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:.45rem .8rem;border:2px solid var(--ink);background:var(--board);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.35rem .45rem;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;border-bottom:2px solid var(--ink)}
+thead th:nth-child(2){color:var(--red)}
+tbody th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600;white-space:nowrap}
+tr.grp th{font-size:1rem;letter-spacing:.12em;font-weight:800;padding-top:1.1rem;border-bottom:2px solid var(--ink)}
+tr.drv td{font-size:.78rem;color:var(--mute)}
+tr.w td{font-size:1.4rem;font-weight:800;color:var(--red);line-height:1.15}
+tr.w small{display:block;font-size:.7rem;font-weight:400;color:var(--mute)}
+tr.x td{font-size:1.05rem;font-weight:600}
+tr.c td{font-size:1.1rem}
+tr.v td{text-align:left;font-weight:700;font-size:.9rem;border-bottom:none;padding:.5rem .6rem}
+tr.v.no td{background:var(--red);color:#fff}
+tr.v.ok td{border-left:6px solid var(--ink);background:#e6d8bd}
+@media (max-width:30rem){tr.w td{font-size:1.1rem}th,td{padding:.3rem .25rem}}
+.rev{font-size:.85rem;margin:1rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.rev input{width:11rem;text-align:left}
+.f{font-size:.78rem;color:var(--mute);margin:.6rem 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:64rem;margin:0 auto;padding:.5rem 1rem 2rem;font-size:.75rem;color:var(--mute)}
+@media print{
+ body{background:#fff}
+ .strip{background:#fff;color:#000;border-bottom:2px solid #000}
+ .box{border-style:solid;background:#fff}
+ .btns,summary{display:none}
+ tr.v.no td{background:#fff;color:#000;border:2px solid #000}
+ tr.v.ok td{background:#fff}
+ .grid{grid-template-columns:15rem 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="strip"><span id="strip"></span></header>
+<main>
+<h1>Stay-In Sheet</h1>
+<div class="grid">
+<section class="box" aria-label="Inputs">
+ <label>Gain if closed <input type="text" id="g" inputmode="decimal"></label>
+ <label>Odds <span class="pct"><input type="text" id="o" inputmode="decimal">%</span></label>
+ <label>Standard diligence <input type="text" id="s" inputmode="decimal"></label>
+ <label>AI pass <input type="text" id="a" inputmode="decimal"></label>
+ <label>Signed review <input type="text" id="r" inputmode="decimal"></label>
+ <label>Slip carry <input type="text" id="c" inputmode="decimal"></label>
+ <label>Loss limit <input type="text" id="l" inputmode="decimal"></label>
+ <details>
+  <summary>Banker</summary>
+  <label class="stack">Lead <input type="text" id="lead" class="wide"></label>
+  <label>Deal <input type="text" id="d" inputmode="decimal"></label>
+  <label>Week <input type="text" id="w" inputmode="numeric"></label>
+  <label><span><input type="checkbox" id="cap"> Seller cap</span> <input type="text" id="ca" inputmode="decimal"></label>
+ </details>
+ <div class="btns"><button type="button" id="ex">Example</button><button type="button" id="cl">Clear</button></div>
+</section>
+<section class="box" aria-label="Results">
+ <table>
+  <thead><tr><th scope="col"></th><th scope="col">Bad</th><th scope="col">Base</th><th scope="col">Good</th></tr></thead>
+  <tbody id="out"></tbody>
+ </table>
+ <p class="rev">AI first pass reviewed and signed by <input type="text" id="rv"></p>
+ <p class="f" id="formula"></p>
+ <p class="f">Not advice. Local rules set carry.</p>
+</section>
+</div>
+</main>
+<footer>
+ <p>Packaging designer: word cap. Window dresser: worst first. Investment banker: header, cap toggle. Mary Anning: bad case, last run.</p>
+ <p>OuterHaven Advisory</p>
+</footer>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var D={g:'8M',o:'40',s:'900k',a:'150k',r:'250k',c:'300k',l:'1M',rv:'M. Okafor, CPA',
+ lead:'Dana Reyes · dreyes@example.com · IOI 14 Nov · LOI 12 Dec · Confirmatory 30 Jan',
+ d:'40M',w:'9',ca:'500k',cap:'0',ls:'-1100000',la:'-650000'};
+var F=['g','o','s','a','r','c','l','rv','lead','d','w','ca'];
+var MONEY=['g','o','s','a','r','c','l'];
+var prev={s:NaN,a:NaN};
+var KEY='stayin-sheet';
+
+function parse(v){
+ if(v==null)return NaN;
+ v=String(v).trim().toLowerCase().replace(/[$,\s%]/g,'');
+ if(!v)return NaN;
+ var m=v.match(/^(-?\d*\.?\d+)([km]?)$/);
+ if(!m)return NaN;
+ return +m[1]*(m[2]==='m'?1e6:m[2]==='k'?1e3:1);
+}
+function trim(s){return s.indexOf('.')>-1?s.replace(/0+$/,'').replace(/\.$/,''):s;}
+function fmt(n,plus){
+ if(!isFinite(n))return '—';
+ var a=Math.abs(n),s;
+ if(a>=1e6)s=trim((a/1e6).toFixed(a>=1e7?1:2))+'M';
+ else if(a>=1e3)s=Math.round(a/1e3)+'k';
+ else s=String(Math.round(a));
+ var sign=n<0&&Math.round(a)>0?'−':(plus&&n>0?'+':'');
+ return sign+'$'+s;
+}
+function pct(p){return trim((p*100).toFixed(1))+'%';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function readHash(){
+ var h=location.hash.replace(/^#/,''),o={};
+ if(!h)return null;
+ h.split('&').forEach(function(p){var i=p.indexOf('=');if(i>0){try{o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1));}catch(e){}}});
+ return o;
+}
+function fill(src){
+ F.forEach(function(k){$(k).value=src[k]!=null?src[k]:'';});
+ $('cap').checked=src.cap==='1';
+}
+
+function compute(){
+ var gain=parse($('g').value),o=parse($('o').value)/100,s=parse($('s').value),
+  a=parse($('a').value),r=parse($('r').value),carry=parse($('c').value),limit=parse($('l').value);
+ var capOn=$('cap').checked,capAmt=parse($('ca').value);
+ var cap=capOn&&isFinite(capAmt)?capAmt:Infinity;
+
+ var parts=[];
+ if($('lead').value.trim())parts.push($('lead').value.trim());
+ var deal=parse($('d').value);if(isFinite(deal))parts.push(fmt(deal));
+ var wk=parseInt($('w').value,10);if(isFinite(wk))parts.push('Week '+wk);
+ if(cap!==Infinity)parts.push('Cap '+fmt(cap));
+ $('strip').textContent=parts.join(' · ');
+
+ $('formula').textContent=cap!==Infinity
+  ?'Expected = odds × (gain − cost) − (1 − odds) × min(cost, cap) · Worst = −min(cost, cap) · Bad: odds ÷2, +carry · Good: odds ×1.5'
+  :'Expected = odds × gain − cost · Worst = −cost · Bad: odds ÷2, +carry · Good: odds ×1.5';
+
+ var ok=[gain,o,s,a,r,carry,limit].every(isFinite)&&gain>0&&o>0&&o<=1&&s>=0&&a>=0&&r>=0&&carry>=0&&limit>=0;
+ var paths=[{k:'s',name:'Standard',cost:s},{k:'a',name:'AI-first',cost:a+r}];
+
+ function ev(p,c){var loss=Math.min(c,cap);return {loss:loss,exp:p*(gain-c)-(1-p)*loss};}
+ function holdsBad(pIn,cost){var e=ev(pIn/2,cost+carry);return e.exp>=0&&e.loss<=limit;}
+
+ var cur={s:NaN,a:NaN};
+ if(ok){
+  paths.forEach(function(P){
+   var pg=Math.min(o*1.5,0.95);
+   P.cases=[{p:o/2,c:P.cost+carry},{p:o,c:P.cost},{p:pg,c:P.cost}].map(function(x){
+    var e=ev(x.p,x.c);return {p:x.p,c:x.c,worst:-e.loss,exp:e.exp,capped:e.loss<=limit};
+   });
+   P.holds=holdsBad(o,P.cost);
+   P.badLoss=-P.cases[0].worst;
+   cur[P.k]=P.cases[0].worst;
+   if(P.holds){
+    var lo=0,hi=o;
+    for(var i=0;i<50;i++){var m=(lo+hi)/2;if(holdsBad(m,P.cost))hi=m;else lo=m;}
+    P.floor=hi;
+   }
+   if(!holdsBad(o,0))P.maxSpend=0;
+   else{
+    var lo2=0,hi2=gain+1;
+    for(var j=0;j<60;j++){var m2=(lo2+hi2)/2;if(holdsBad(o,m2))lo2=m2;else hi2=m2;}
+    P.maxSpend=lo2;
+   }
+  });
+  if(paths.some(function(P){return !P.holds;}))paths.sort(function(x,y){return x.badLoss-y.badLoss;});
+ }
+
+ var h='';
+ paths.forEach(function(P){
+  h+='<tr class="grp"><th colspan="4" scope="rowgroup">'+P.name+'</th></tr>';
+  if(!ok){
+   h+='<tr class="w"><th scope="row">Worst</th><td>—</td><td>—</td><td>—</td></tr>'+
+      '<tr class="x"><th scope="row">Expected</th><td>—</td><td>—</td><td>—</td></tr>'+
+      '<tr class="c"><th scope="row">Capped</th><td>—</td><td>—</td><td>—</td></tr>';
+   return;
+  }
+  h+='<tr class="drv"><th></th>'+P.cases.map(function(x){return '<td>'+pct(x.p)+' · '+fmt(x.c)+'</td>';}).join('')+'</tr>';
+  h+='<tr class="w"><th scope="row">Worst</th>'+P.cases.map(function(x,i){
+   var was=(i===0&&isFinite(prev[P.k]))?'<small>was '+fmt(prev[P.k])+'</small>':'';
+   return '<td>'+fmt(x.worst)+was+'</td>';}).join('')+'</tr>';
+  h+='<tr class="x"><th scope="row">Expected</th>'+P.cases.map(function(x){return '<td>'+fmt(x.exp,true)+'</td>';}).join('')+'</tr>';
+  h+='<tr class="c"><th scope="row">Capped</th>'+P.cases.map(function(x){
+   return '<td aria-label="'+(x.capped?'yes':'no')+'">'+(x.capped?'✓':'✗')+'</td>';}).join('')+'</tr>';
+  h+=P.holds
+   ?'<tr class="v ok"><td colspan="4">Bad case holds to '+pct(P.floor)+' odds or '+fmt(P.maxSpend)+' spend</td></tr>'
+   :'<tr class="v no"><td colspan="4">Bad case breaks. Safer: '+fmt(P.maxSpend)+' spend</td></tr>';
+ });
+ $('out').innerHTML=h;
+
+ var q=F.map(function(k){return k+'='+encodeURIComponent($(k).value);});
+ q.push('cap='+(capOn?'1':'0'));
+ var ls=isFinite(cur.s)?cur.s:prev.s,la=isFinite(cur.a)?cur.a:prev.a;
+ if(isFinite(ls))q.push('ls='+Math.round(ls));
+ if(isFinite(la))q.push('la='+Math.round(la));
+ var qs=q.join('&');
+ try{history.replaceState(null,'','#'+qs);}catch(e){try{location.hash=qs;}catch(e2){}}
+ try{localStorage.setItem(KEY,JSON.stringify({ls:ls,la:la}));}catch(e){}
+}
+
+function init(){
+ var h=readHash();
+ if(h&&h.g!==undefined){
+  fill(h);
+  prev.s=parse(h.ls);prev.a=parse(h.la);
+ }else{
+  fill(D);
+  var stored=null;
+  try{stored=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){stored=null;}
+  if(stored&&isFinite(stored.ls)&&isFinite(stored.la)){prev.s=stored.ls;prev.a=stored.la;}
+  else{prev.s=parse(D.ls);prev.a=parse(D.la);}
+ }
+ compute();
+}
+
+document.addEventListener('input',function(e){if(e.target&&e.target.tagName==='INPUT')compute();});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='cap')compute();});
+$('ex').addEventListener('click',function(){fill(D);prev.s=parse(D.ls);prev.a=parse(D.la);compute();});
+$('cl').addEventListener('click',function(){MONEY.forEach(function(k){$(k).value='';});compute();$('g').focus();});
+init();
+})();
+</script>
+</body>
+</html>

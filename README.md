@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-04: Cost Per Seller Who Stays
+### 2026-12-05: Stay-In Sheet
 
-<a href="days/2026-12-04/"><img src="days/2026-12-04/team.png" alt="Team for 2026-12-04: Brand strategist · Weaver · Roll-up operator · The Outsider" width="100%"></a>
+<a href="days/2026-12-05/"><img src="days/2026-12-05/team.png" alt="Team for 2026-12-05: Packaging designer · Window dresser · Investment banker · Mary Anning" width="100%"></a>
 
-**Task:** Hire or automate calculator: a role's salary, ramp time, and workload against a tool's cost give the cheaper path at 6, 12, and 24 months.
+**Task:** Downside check: a plan's cost, likely gain, and odds give the worst case, the expected result, and whether the loss is capped.
 
-**Decision:** The page compares three ways to source add-ons over 6, 12, and 24 months and divides each path's full cost, integration included, by the number of sellers still in place at month 24.
+**Decision:** The page lets a bidder in a banker's sale process enter cost to finish, gain if it closes, and odds, then shows worst case, expected result, and whether the loss is capped, for the standard diligence path and an AI-first path side by side.
 
-<a href="days/2026-12-04/"><img src="days/2026-12-04/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-05/"><img src="days/2026-12-05/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-04/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-05/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/artifact-1.png" alt="Stay-In Sheet" width="160"></a> | Stay-In Sheet | Packaging designer · Window dresser · Investment banker · Mary Anning |
 | [2026-12-04](days/2026-12-04/) | <a href="days/2026-12-04/"><img src="days/2026-12-04/artifact-1.png" alt="Cost Per Seller Who Stays" width="160"></a> | Cost Per Seller Who Stays | Brand strategist · Weaver · Roll-up operator · The Outsider |
 | [2026-12-03](days/2026-12-03/) | <a href="days/2026-12-03/"><img src="days/2026-12-03/artifact-1.png" alt="Two Plates" width="160"></a> | Two Plates | Chef · Locksmith · Real estate developer · The Null |
 | [2026-12-02](days/2026-12-02/) | <a href="days/2026-12-02/"><img src="days/2026-12-02/artifact-1.png" alt="What They Ask First" width="160"></a> | What They Ask First | Documentary director · Exhibition designer · Owner preparing to sell · Daedalus |
 | [2026-12-01](days/2026-12-01/) | <a href="days/2026-12-01/"><img src="days/2026-12-01/artifact-1.png" alt="Close Before the Clock" width="160"></a> | Close Before the Clock | Sign painter · Creative coder · Independent sponsor · Penelope |
 | [2026-11-29](days/2026-11-29/) | <a href="days/2026-11-29/"><img src="days/2026-11-29/artifact-1.png" alt="Denial Code First" width="160"></a> | Denial Code First | Furniture maker · Printmaker · Revenue cycle manager · Ada Lovelace |
 | [2026-11-28](days/2026-11-28/) | <a href="days/2026-11-28/"><img src="days/2026-11-28/artifact-1.png" alt="The Pass Pile" width="160"></a> | The Pass Pile | Game designer · Industrial designer · Family office CIO · Benjamin Franklin |
-| [2026-11-27](days/2026-11-27/) | <a href="days/2026-11-27/"><img src="days/2026-11-27/artifact-1.png" alt="The Red List" width="160"></a> | The Red List | Data journalist · Animator · Clinic owner · Don Quixote |
 
-[All 60 days](ARCHIVE.md)
+[All 61 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
