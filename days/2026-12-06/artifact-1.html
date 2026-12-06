@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger of Hands: reconciliation self-audit</title>
+<style>
+:root{--linen:#f3eee3;--paper:#fbf8f1;--ink:#1e1b17;--rule:#cfc4ac;--muted:#5a5246;--seal:#9e2b1c;--thread:#24476b;--ok:#2f5d3a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--linen);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,legend,.serif{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:2.25rem;line-height:1.1;margin:.25rem 0 .5rem;font-weight:normal;letter-spacing:.01em}
+h2{font-size:1.4rem;font-weight:normal;margin:0 0 .5rem;border-bottom:3px double var(--ink);padding-bottom:.25rem}
+h3{font-size:1.1rem;font-weight:normal;margin:1.25rem 0 .4rem}
+p{margin:.4rem 0}
+.wrap{max-width:62rem;margin:0 auto;padding:1rem}
+.sheet{background:var(--paper);border:1px solid var(--rule);padding:1rem 1.25rem;margin:1rem 0}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--muted);margin:0}
+.lede{max-width:44rem}
+.store{display:inline-block;border-left:4px solid var(--thread);padding:.2rem .6rem;background:#eef1f4;font-weight:600}
+.store.blocked{border-color:var(--seal);background:#f6e7e3}
+.skip{position:absolute;left:-9999px;top:.5rem;background:var(--ink);color:#fff;padding:.5rem .8rem;z-index:10}
+.skip:focus{left:.5rem}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+a{color:var(--thread)}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+button,.btn{font:inherit;min-height:2.5rem;padding:.4rem .9rem;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+button.primary{background:var(--ink);color:var(--paper)}
+button.warn{border-color:var(--seal);color:var(--seal)}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #9c917c;border-radius:2px;padding:.3rem .45rem;min-height:2.25rem}
+textarea{width:100%;resize:vertical}
+input[type=number]{width:6.5rem}
+input[type=radio],input[type=checkbox]{min-height:auto;width:1.1rem;height:1.1rem;accent-color:var(--ink);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.75rem 1rem}
+.f{display:flex;flex-direction:column;gap:.15rem;font-size:.9rem}
+.f span{color:var(--muted)}
+.help{font-size:.88rem;color:var(--muted)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset.group{border-top:3px double var(--ink);margin-top:1.5rem;padding-top:.25rem}
+fieldset.group>legend{font-size:1.3rem;padding:0 .4rem 0 0}
+.row{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem .6rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.no{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);padding-top:.1rem}
+.title{font-weight:600;margin:0}
+.light{font-size:.85rem;color:var(--muted);margin:0 0 .35rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--thread);color:var(--thread);padding:0 .35rem;margin-left:.35rem;vertical-align:.1rem}
+.ctrls{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.3rem 0}
+.state{display:flex;gap:.25rem;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--rule);background:#fff;padding:.3rem .6rem;min-height:2.25rem;font-size:.9rem;cursor:pointer}
+.chip:has(input:checked){border-color:var(--ink);background:#ece6d8}
+.chk{display:inline-flex;align-items:center;gap:.4rem;min-height:2.25rem;font-size:.9rem}
+.seal{display:inline-block;color:var(--seal);border:1.5px solid var(--seal);padding:.05rem .45rem;font-size:.85rem;font-weight:600;margin:.25rem 0}
+.seal[hidden]{display:none}
+details{margin-top:.35rem}
+summary{cursor:pointer;font-size:.9rem;color:var(--thread);min-height:2rem;display:list-item}
+.trail{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem .8rem;padding:.4rem 0}
+.trail input{width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+td.n,th.n{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
+.bad{background:#f6ebe7}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin:.5rem 0}
+.stat{border:1px solid var(--rule);background:#fff;padding:.6rem .8rem}
+.stat b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:600}
+.stat span{font-size:.85rem;color:var(--muted)}
+.verdict{border-left:5px solid var(--ok);padding:.5rem .8rem;background:#edf2ec;font-weight:600}
+.verdict.fail{border-color:var(--seal);background:#f6e7e3}
+.formula{font-size:.85rem;color:var(--muted);padding-left:1.1rem}
+.formula li{margin:.15rem 0}
+.case-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.case-in fieldset{border:1px solid var(--rule);padding:.5rem .75rem;background:#fff}
+.case-in legend{font-size:1rem;padding:0 .3rem}
+.case-in .ctrls{margin:0}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:.75rem}
+.print-only{display:none}
+@media (max-width:560px){h1{font-size:1.8rem}.row{grid-template-columns:1fr}.no{padding:0}.sheet{padding:.8rem}}
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff;font-size:8.5pt;line-height:1.3}
+  .no-print,.skip{display:none!important}
+  .print-only{display:block}
+  .wrap{max-width:none;padding:0}
+  .sheet{border:0;padding:0;margin:0;background:#fff}
+  h1{font-size:15pt;margin:0}
+  h2{font-size:11pt;margin:.2rem 0}
+  h3{font-size:9.5pt;margin:.45rem 0 .15rem}
+  table{font-size:7.3pt}
+  th,td{padding:1px 3px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:4px}
+  .stat{padding:3px 5px}
+  .stat b{font-size:11pt}
+  .verdict{padding:3px 6px}
+  .formula{font-size:6.8pt;columns:2;margin:0}
+  footer{font-size:6.8pt;margin-top:.3rem;padding-top:.2rem}
+  .tw{overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#summary">Skip to summary</a>
+<div class="wrap">
+
+<header class="sheet">
+  <p class="kicker">Reconciliation self-audit</p>
+  <h1>Ledger of Hands</h1>
+  <p class="lede">Mark each month-end item, then the hand that does it. The sheet shows where senior hands do work a lighter hand could do, and what those hours cost each month.</p>
+  <p class="store" id="storeLine">Stored only in this browser. Nothing is sent.</p>
+  <div class="tools no-print">
+    <button type="button" class="primary" id="btnPrint">Print summary</button>
+    <button type="button" id="btnExample">Load worked example</button>
+    <button type="button" class="warn" id="btnClear">Clear all data</button>
+  </div>
+  <p class="help no-print">Keys: Tab moves between fields. Arrow keys pick a status. Space ticks a box. Enter opens a trail.</p>
+</header>
+
+<section class="sheet no-print" aria-labelledby="qH">
+  <h2 id="qH">Two questions</h2>
+  <div class="grid">
+    <label class="f"><span>Client entities reconciled each month</span><input type="number" min="0" step="1" data-k="entities"></label>
+    <label class="f"><span>Months a senior has carried this work</span><input type="number" min="0" step="1" data-k="months"></label>
+  </div>
+  <p class="help">Below 10 entities a month, the sheet sets any vendor offer aside and shows the checklist alone.</p>
+</section>
+
+<section class="sheet no-print" aria-labelledby="rH">
+  <h2 id="rH">Rates</h2>
+  <p class="help">Rates differ by firm and region. Enter your own. Amounts are in your currency.</p>
+  <div class="grid">
+    <label class="f"><span>Advisory rate per hour</span><input type="number" min="0" step="1" data-k="adv"></label>
+    <label class="f"><span>Senior cost rate per hour</span><input type="number" min="0" step="1" data-k="cost"></label>
+    <label class="f"><span>Setup fee quoted (usual path)</span><input type="number" min="0" step="100" data-k="fee"></label>
+    <label class="f"><span>Share of saved hours quoted, %</span><input type="number" min="0" max="100" step="1" data-k="share"></label>
+    <label class="f"><span>Cap on total share paid</span><input type="number" min="0" step="100" data-k="cap"></label>
+    <label class="f"><span>Months to compare</span><input type="number" min="1" step="1" data-k="horizon"></label>
+    <label class="f"><span>Minimum senior hours freed a month</span><input type="number" min="0" step="1" data-k="min"></label>
+  </div>
+</section>
+
+<section class="sheet no-print" aria-labelledby="cH">
+  <h2 id="cH">The checklist</h2>
+  <p class="help">Hands, heaviest to lightest: partner, manager, senior, junior, software. A red seal appears where a senior hand does work a lighter hand could do. Items tagged "software can match" need a named reviewer.</p>
+  <div id="groups"></div>
+</section>
+
+<section class="sheet no-print" aria-labelledby="kH">
+  <h2 id="kH">Three cases for software matching</h2>
+  <p class="help">Volume scales the matchable hours. Match rate is the share of lines the software clears. A person reviews the rest.</p>
+  <div class="case-in" id="caseIn"></div>
+</section>
+
+<section class="sheet" id="summary" tabindex="-1" aria-labelledby="sH">
+  <p class="print-only kicker">Ledger of Hands: reconciliation self-audit</p>
+  <h2 id="sH">Summary sheet</h2>
+  <div id="out"></div>
+</section>
+
+<footer>
+  <p>Credits. Upholsterer: the bare frame, five groups, three states, browser-only storage, one printed page. Calligrapher: the hands field and the advisory-rate line. Accounting firm partner: the trail fields, a named reviewer on every matched item, and the cap. Time: the human-always flag and the after-matching column.</p>
+  <p>This sheet does not replace your firm's quality procedures or local rules. Published by VoxxyAI.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var KEY='recon-audit-v1';
+var HANDS=['software','junior','senior','manager','partner'];
+var GROUPS=[
+ {name:'Bank',items:[
+  ['b1','Statements received for every bank account','junior',0,0],
+  ['b2','Bank lines matched to the ledger','software',1,0],
+  ['b3','Unmatched items aged and explained','senior',0,1],
+  ['b4','Bank reconciliation reviewed and signed','manager',0,1]]},
+ {name:'Intercompany',items:[
+  ['i1','Balances agreed on both sides','software',1,0],
+  ['i2','Differences investigated and cleared','senior',0,1],
+  ['i3','Eliminations posted with support','senior',0,0],
+  ['i4','FX rates sourced and recorded','junior',0,0]]},
+ {name:'Payroll',items:[
+  ['p1','Payroll register tied to the ledger','junior',0,0],
+  ['p2','Payroll tax liabilities tied to filings (rules vary by jurisdiction)','senior',0,0],
+  ['p3','Unpaid wages accrued','junior',0,0],
+  ['p4','Starters and leavers checked against HR records','junior',0,0]]},
+ {name:'AR and AP',items:[
+  ['a1','Sub-ledgers tied to control accounts','software',1,0],
+  ['a2','Aged debt reviewed for doubtful items','senior',0,1],
+  ['a3','Supplier statements reconciled','junior',0,0],
+  ['a4','Cut-off checked at period end','senior',0,0]]},
+ {name:'Review and sign-off',items:[
+  ['r1','Preparer and reviewer named on each file','junior',0,0],
+  ['r2','Evidence stored where peer review can find it','junior',0,0],
+  ['r3','Client data limited to the engagement team','manager',0,1],
+  ['r4','Partner sign-off dated','partner',0,1]]}
+];
+var ALL=[],gi,ii;
+GROUPS.forEach(function(g,a){g.items.forEach(function(x,b){ALL.push({id:x[0],text:x[1],light:x[2],ai:!!x[3],hum:!!x[4],no:(a+1)+'.'+(b+1),group:g.name});});});
+var BYID={};ALL.forEach(function(it){BYID[it.id]=it;});
+
+function I(s,h,hrs,prep,rev,date,ev,note){return {s:s,h:h,hrs:hrs,prep:prep||'',rev:rev||'',date:date||'',ev:ev||'',note:note||''};}
+var EX={entities:24,months:18,adv:220,cost:95,fee:12000,share:25,cap:12000,horizon:24,min:8,
+ cases:{bad:{vol:100,match:40},base:{vol:100,match:80},good:{vol:120,match:90}},
+ items:{
+  b1:I('done','junior',2,'J. Okafor','M. Lind','2026-11-04','Recon/2026-11/Bank'),
+  b2:I('partial','manager',22,'M. Lind','','2026-11-06','Recon/2026-11/Bank','Three accounts still matched by hand from PDF statements.'),
+  b3:I('done','senior',4,'S. Ahmed','M. Lind','2026-11-07','Recon/2026-11/Bank'),
+  b4:I('done','manager',2,'M. Lind','A. Brandt','2026-11-08','Recon/2026-11/Bank'),
+  i1:I('partial','senior',8,'S. Ahmed','','2026-11-07','Recon/2026-11/IC','Two entities agree balances by email.'),
+  i2:I('done','senior',3,'S. Ahmed','M. Lind','2026-11-08','Recon/2026-11/IC'),
+  i3:I('done','senior',2,'S. Ahmed','M. Lind','2026-11-09','Recon/2026-11/IC'),
+  i4:I('done','senior',1,'S. Ahmed','M. Lind','2026-11-03','Recon/2026-11/IC','Senior pulls rates each month.'),
+  p1:I('done','senior',3,'S. Ahmed','M. Lind','2026-11-05','Recon/2026-11/Payroll'),
+  p2:I('done','senior',2,'S. Ahmed','M. Lind','2026-11-10','Recon/2026-11/Payroll'),
+  p3:I('notdone','junior',1,'J. Okafor','','','','Not accrued for two smaller clients.'),
+  p4:I('done','junior',1,'J. Okafor','S. Ahmed','2026-11-05','Recon/2026-11/Payroll'),
+  a1:I('partial','manager',10,'M. Lind','R. Patel','2026-11-09','Recon/2026-11/ARAP'),
+  a2:I('done','senior',2,'S. Ahmed','M. Lind','2026-11-10','Recon/2026-11/ARAP'),
+  a3:I('partial','junior',3,'J. Okafor','S. Ahmed','2026-11-10','Recon/2026-11/ARAP','Four suppliers send no statement.'),
+  a4:I('done','senior',1,'S. Ahmed','M. Lind','2026-11-02','Recon/2026-11/ARAP'),
+  r1:I('partial','junior',1,'J. Okafor','M. Lind','2026-11-11','Recon/2026-11/Index','Reviewer missing on intercompany files.'),
+  r2:I('partial','manager',2,'M. Lind','A. Brandt','2026-11-11','Shared drive','Evidence split across shared drive and email.'),
+  r3:I('done','manager',1,'M. Lind','A. Brandt','2026-11-01','Access log'),
+  r4:I('done','partner',1,'A. Brandt','','2026-11-12','Recon/2026-11/Signoff')
+ }};
+ALL.forEach(function(it){EX.items[it.id].hum=it.hum;});
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function blank(){var s=clone(EX);s.entities='';s.months='';ALL.forEach(function(it){s.items[it.id]={s:'',h:'',hrs:'',hum:it.hum,prep:'',rev:'',date:'',ev:'',note:''};});return s;}
+function merge(p){var s=clone(EX);for(var k in p){if(k!=='items'&&k!=='cases')s[k]=p[k];}
+ if(p.cases)['bad','base','good'].forEach(function(c){if(p.cases[c])s.cases[c]=p.cases[c];});
+ ALL.forEach(function(it){if(p.items&&p.items[it.id])s.items[it.id]=p.items[it.id];});return s;}
+
+var storeOK=true;
+function load(){try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&p.items)return merge(p);}}catch(e){storeOK=false;}return clone(EX);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storeOK=false;}setStore();}
+function clearStore(){try{localStorage.removeItem(KEY);}catch(e){storeOK=false;}}
+function setStore(){var el=document.getElementById('storeLine');
+ if(storeOK){el.textContent='Stored only in this browser. Nothing is sent.';el.className='store';}
+ else{el.textContent='Storage is blocked in this browser. The page still works, but entries clear when you close it. Nothing is sent.';el.className='store blocked';}}
+
+var S=load();
+
+function mk(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function build(){
+ var root=document.getElementById('groups');
+ GROUPS.forEach(function(g,a){
+  var fs=mk('fieldset',{'class':'group'});fs.appendChild(mk('legend',{text:(a+1)+'. '+g.name}));
+  g.items.forEach(function(x){var it=BYID[x[0]];var id=it.id;
+   var row=mk('div',{'class':'row',id:'row-'+id});
+   row.appendChild(mk('span',{'class':'no',text:it.no}));
+   var b=mk('div');
+   var t=mk('p',{'class':'title'});t.appendChild(document.createTextNode(it.text));
+   if(it.ai)t.appendChild(mk('span',{'class':'tag',text:'Software can match'}));
+   b.appendChild(t);
+   b.appendChild(mk('p',{'class':'light',text:'Lightest hand that can do it: '+it.light}));
+   var c=mk('div',{'class':'ctrls'});
+   var st=mk('fieldset',{'class':'state'});st.appendChild(mk('legend',{'class':'sr',text:'Status of item '+it.no}));
+   [['done','Done'],['partial','Partial'],['notdone','Not done']].forEach(function(o){
+    var l=mk('label',{'class':'chip'});var r=mk('input',{type:'radio',name:'s-'+id,value:o[0],'data-item':id,'data-f':'s'});
+    l.appendChild(r);l.appendChild(document.createTextNode(o[1]));st.appendChild(l);});
+   c.appendChild(st);
+   var lh=mk('label',{'class':'f'});lh.appendChild(mk('span',{text:'Hand doing it'}));
+   var sel=mk('select',{'data-item':id,'data-f':'h'});sel.appendChild(mk('option',{value:'',text:'Choose'}));
+   HANDS.slice().reverse().forEach(function(h){sel.appendChild(mk('option',{value:h,text:h}));});
+   lh.appendChild(sel);c.appendChild(lh);
+   var lr=mk('label',{'class':'f'});lr.appendChild(mk('span',{text:'Hours a month'}));
+   lr.appendChild(mk('input',{type:'number',min:'0',step:'0.5','data-item':id,'data-f':'hrs'}));c.appendChild(lr);
+   var lc=mk('label',{'class':'chk'});lc.appendChild(mk('input',{type:'checkbox','data-item':id,'data-f':'hum'}));
+   lc.appendChild(document.createTextNode('Human always'));c.appendChild(lc);
+   b.appendChild(c);
+   b.appendChild(mk('p',{'class':'seal',id:'seal-'+id,hidden:''}));
+   var ln=mk('label',{'class':'f'});ln.appendChild(mk('span',{text:'Note'}));
+   ln.appendChild(mk('textarea',{rows:'1','data-item':id,'data-f':'note'}));b.appendChild(ln);
+   var d=mk('details');d.appendChild(mk('summary',{text:'Trail: preparer, reviewer, date, evidence'}));
+   var tr=mk('div',{'class':'trail'});
+   [['prep','Preparer','text'],['rev','Reviewer','text'],['date','Date','date'],['ev','Evidence location','text']].forEach(function(o){
+    var l=mk('label',{'class':'f'});l.appendChild(mk('span',{text:o[1]}));
+    l.appendChild(mk('input',{type:o[2],'data-item':id,'data-f':o[0]}));tr.appendChild(l);});
+   d.appendChild(tr);b.appendChild(d);
+   row.appendChild(b);fs.appendChild(row);});
+  root.appendChild(fs);});
+ var ci=document.getElementById('caseIn');
+ [['bad','Bad case'],['base','Base case'],['good','Good case']].forEach(function(o){
+  var fs=mk('fieldset');fs.appendChild(mk('legend',{text:o[1]}));
+  var c=mk('div',{'class':'ctrls'});
+  [['vol','Volume, % of today'],['match','Match rate, %']].forEach(function(p){
+   var l=mk('label',{'class':'f'});l.appendChild(mk('span',{text:p[1]}));
+   l.appendChild(mk('input',{type:'number',min:'0',max:p[0]==='match'?'100':'500',step:'5','data-case':o[0],'data-f':p[0]}));c.appendChild(l);});
+  fs.appendChild(c);ci.appendChild(fs);});
+}
+
+function sync(){
+ document.querySelectorAll('[data-k]').forEach(function(e){e.value=S[e.getAttribute('data-k')];});
+ document.querySelectorAll('[data-case]').forEach(function(e){e.value=S.cases[e.getAttribute('data-case')][e.getAttribute('data-f')];});
+ document.querySelectorAll('[data-item]').forEach(function(e){var d=S.items[e.getAttribute('data-item')],f=e.getAttribute('data-f');
+  if(e.type==='radio')e.checked=(d.s===e.value);else if(e.type==='checkbox')e.checked=!!d[f];else e.value=d[f]==null?'':d[f];});
+}
+
+function n(v){var x=parseFloat(v);return isFinite(x)?x:0;}
+function f0(x){return Math.round(x).toLocaleString('en-GB');}
+function f1(x){var r=Math.round(x*10)/10;return r.toLocaleString('en-GB',{maximumFractionDigits:1});}
+function pct(x){return f0(x*100)+'%';}
+
+function compute(){
+ var adv=n(S.adv),cost=n(S.cost),fee=n(S.fee),share=n(S.share)/100,cap=n(S.cap),H=Math.max(1,n(S.horizon)),min=n(S.min),months=n(S.months),ent=n(S.entities);
+ var offer=ent>=10;
+ var seniorLight=0,M=0,gaps=[],unmarked=0,remain=0,humList=[];
+ ALL.forEach(function(it){var d=S.items[it.id];var r=HANDS.indexOf(d.h),lr=HANDS.indexOf(it.light);var hrs=n(d.hrs);
+  var heavy=r>=2&&r>lr;if(heavy)seniorLight+=hrs;
+  if(it.ai&&d.h&&d.h!=='software')M+=hrs;
+  if(d.hum)humList.push(it.text.replace(/ \(.*\)$/,'').toLowerCase());
+  var why=[];if(d.s==='partial')why.push('Partial');if(d.s==='notdone')why.push('Not done');if(!d.s)unmarked++;
+  if(heavy)why.push(d.h+' on '+it.light+' work');
+  if(it.ai&&!String(d.rev||'').trim())why.push('No named reviewer');
+  var seal=document.getElementById('seal-'+it.id);
+  if(heavy){seal.hidden=false;seal.textContent='Senior hand on lighter work: '+d.h+' doing '+it.light+' work, '+f1(hrs)+' h a month';}else{seal.hidden=true;seal.textContent='';}
+  if(why.length){if(!it.ai)remain++;gaps.push({it:it,d:d,why:why});}
+ });
+ var cases={};['bad','base','good'].forEach(function(c){var v=Math.max(0,n(S.cases[c].vol)/100),m=Math.min(1,Math.max(0,n(S.cases[c].match)/100));
+  var mh=M*v,rev=mh*(1-m),saved=mh*m,sp=saved*cost*share;
+  cases[c]={v:v,m:m,mh:mh,rev:rev,saved:saved,without:mh*cost,share:sp,withShare:rev*cost+(offer?sp:0),withFee:rev*cost+(offer?fee/H:0),advv:saved*adv,
+   toCap:sp>0?Math.ceil(cap/sp):Infinity,capped:Math.min(sp*H,cap),uncapped:sp*H};});
+ var bad=cases.bad,base=cases.base;
+ var html='';
+ html+='<p class="help">Printed '+new Date().toISOString().slice(0,10)+'. Entities a month: '+esc(S.entities||'not set')+'. Months carried: '+esc(S.months||'not set')+'. Rates: advisory '+f0(adv)+', senior cost '+f0(cost)+' per hour.</p>';
+ html+='<div class="stats"><div class="stat"><span>Senior hours on lighter work</span><b>'+f1(seniorLight)+' h/month</b><span>cost '+f0(seniorLight*cost)+' a month at the cost rate</span></div>'
+  +'<div class="stat"><span>Carried so far</span><b>'+f0(seniorLight*months)+' h</b><span>'+f1(seniorLight)+' h × '+f0(months)+' months</span></div>'
+  +'<div class="stat"><span>Could move to advisory</span><b>'+f0(seniorLight*adv)+'/month</b><span>'+f1(seniorLight)+' h × '+f0(adv)+' advisory rate</span></div></div>';
+ html+='<h3>Gaps ('+gaps.length+(unmarked?', plus '+unmarked+' items not marked':'')+')</h3>';
+ if(gaps.length){html+='<div class="tw" tabindex="0" role="region" aria-label="Gaps table"><table><thead><tr><th>Item</th><th>Why</th><th>Hand</th><th class="n">h/mo</th><th>Preparer / reviewer</th><th>After matching</th><th>Note</th></tr></thead><tbody>';
+  gaps.forEach(function(g){var after=g.it.ai?'Goes to software. Review stays.':(g.d.hum?'Remains. Human always.':'Remains.');
+   html+='<tr><td>'+g.it.no+' '+esc(g.it.text)+'</td><td>'+esc(g.why.join('; '))+'</td><td>'+esc(g.d.h||'–')+'</td><td class="n">'+f1(n(g.d.hrs))+'</td><td>'+esc(g.d.prep||'–')+' / '+esc(g.d.rev||'none')+'</td><td>'+after+'</td><td>'+esc(g.d.note)+'</td></tr>';});
+  html+='</tbody></table></div><p class="help">Gaps that remain once matching is done by software: '+remain+' of '+gaps.length+'.</p>';}
+ else html+='<p>No gaps among marked items.</p>';
+
+ html+='<h3>Software matching on '+f1(M)+' matchable hours a month</h3>';
+ if(M<=0){html+='<p class="verdict fail">No matchable hours are marked yet. Mark hours and a person as the hand on bank, intercompany, or sub-ledger matching to see the cases.</p>';}
+ else{
+  var row=function(label,fn,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th>'+label+'</th>'+['bad','base','good'].map(function(c){return '<td class="n">'+fn(cases[c])+'</td>';}).join('')+'</tr>';};
+  html+='<div class="tw" tabindex="0" role="region" aria-label="Three cases"><table><thead><tr><th></th><th class="n">Bad</th><th class="n">Base</th><th class="n">Good</th></tr></thead><tbody>'
+   +row('Volume, % of today',function(c){return pct(c.v);})
+   +row('Match rate',function(c){return pct(c.m);})
+   +row('Matchable hours',function(c){return f1(c.mh);})
+   +row('Review hours (a person)',function(c){return f1(c.rev);})
+   +row('Senior hours freed',function(c){return f1(c.saved);})
+   +row('Monthly cost without AI',function(c){return f0(c.without);})
+   +(offer?row('Monthly cost with AI, share path',function(c){return f0(c.withShare);})+row('Monthly cost with AI, fee path',function(c){return f0(c.withFee);})
+     :row('Monthly cost with AI, review only',function(c){return f0(c.withShare);}))
+   +row('Advisory capacity freed a month',function(c){return f0(c.advv);})
+   +'</tbody></table></div>';
+  var half=M*0.5*base.m;
+  html+='<p class="help">Half the volume at the base match rate frees '+f1(half)+' h a month.</p>';
+  if(bad.saved>=min){var bm=min/(M*bad.v),bv=min/(M*bad.m);
+   html+='<p class="verdict">The plan survives the bad case. It still frees '+f1(bad.saved)+' senior hours a month against a '+f1(min)+'-hour minimum. Before it breaks, the bad-case match rate could fall to '+(isFinite(bm)?pct(Math.min(1,bm)):'–')+', or the volume to '+(isFinite(bv)?pct(bv):'–')+' of today.</p>';}
+  else{var need=bad.v>0?min/(M*bad.v):Infinity;
+   html+='<p class="verdict fail">Safer setting first: run the checklist alone and keep matching manual. The bad case frees '+f1(bad.saved)+' h a month, under the '+f1(min)+'-hour minimum. At this volume the match rate needs to reach '+(isFinite(need)&&need<=1?pct(need):'more than 100%, so more volume is needed')+' before software matching holds.</p>';}
+  html+='<p class="help">A person still reviews: every line the software leaves unmatched, '+esc(humList.join(', ')||'the exceptions')+'. A named reviewer signs each matched item.</p>';
+
+  html+='<h3>Usual path or shortcut: setup fee against a capped share, over '+f0(H)+' months</h3>';
+  if(!offer){html+='<p>Below 10 entities a month the offer is set aside. The checklist stands alone.</p>';}
+  else{
+   html+='<div class="tw" tabindex="0" role="region" aria-label="Fee against share"><table><thead><tr><th></th><th class="n">Bad</th><th class="n">Base</th><th class="n">Good</th></tr></thead><tbody>'
+    +row('Hours freed (same inputs)',function(c){return f1(c.saved);})
+    +row('Fee path: paid up front',function(){return f0(fee);})
+    +row('Share path: per month',function(c){return f0(c.share);})
+    +row('Month the share reaches the cap',function(c){return isFinite(c.toCap)?'month '+c.toCap:'never';})
+    +row('Share paid over '+f0(H)+' months, capped',function(c){return f0(c.capped);})
+    +row('Same, without a cap',function(c){return f0(c.uncapped);})
+    +row('Lower total',function(c){return c.capped<fee?'share':(c.capped>fee?'fee':'equal');})
+    +'</tbody></table></div>';
+   html+='<p class="help">Fee path bad case: the full '+f0(fee)+' is paid even when only '+f1(bad.saved)+' h are freed. Share path bad case: '+f0(bad.share)+' a month, '+f0(bad.capped)+' over '+f0(H)+' months. With the cap, the share never totals more than '+f0(cap)+'.</p>';}
+ }
+ html+='<h3>Formulas</h3><ul class="formula">'
+  +'<li>Senior hours on lighter work = hours where the hand is senior or heavier and heavier than the lightest hand.</li>'
+  +'<li>Carried = senior hours on lighter work × months carried. Advisory value = hours × advisory rate.</li>'
+  +'<li>Matchable hours M = hours on matching items done by a person. Case matchable = M × volume.</li>'
+  +'<li>Review hours = M × volume × (1 − match rate). Hours freed = M × volume × match rate.</li>'
+  +'<li>Cost without AI = M × volume × cost rate. With AI = review hours × cost rate + share, or + fee ÷ months compared.</li>'
+  +'<li>Share = hours freed × cost rate × share %. Capped total = min(share × months, cap).</li>'
+  +'<li>Holds when bad-case hours freed ≥ minimum. Break match rate = minimum ÷ (M × volume).</li></ul>';
+ document.getElementById('out').innerHTML=html;
+}
+
+function onEdit(e){var t=e.target;
+ if(t.hasAttribute('data-item')){var d=S.items[t.getAttribute('data-item')],f=t.getAttribute('data-f');
+  if(t.type==='checkbox')d[f]=t.checked;else if(t.type==='radio'){if(t.checked)d.s=t.value;}else d[f]=t.value;}
+ else if(t.hasAttribute('data-k'))S[t.getAttribute('data-k')]=t.value;
+ else if(t.hasAttribute('data-case'))S.cases[t.getAttribute('data-case')][t.getAttribute('data-f')]=t.value;
+ else return;
+ save();compute();}
+document.addEventListener('input',onEdit);
+document.addEventListener('change',onEdit);
+
+document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+document.getElementById('btnExample').addEventListener('click',function(){S=clone(EX);save();sync();compute();});
+document.getElementById('btnClear').addEventListener('click',function(){
+ if(window.confirm('Clear every entry on this page and in this browser\'s storage? This cannot be undone.')){clearStore();S=blank();sync();compute();setStore();}});
+
+build();sync();compute();setStore();
+})();
+</script>
+</body>
+</html>
