@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-06: Ledger of Hands
+### 2026-12-08: Last Month in Dollars
 
-<a href="days/2026-12-06/"><img src="days/2026-12-06/team.png" alt="Team for 2026-12-06: Upholsterer · Calligrapher · Accounting firm partner · Time" width="100%"></a>
+<a href="days/2026-12-08/"><img src="days/2026-12-08/team.png" alt="Team for 2026-12-08: Perfumer · Glassblower · Home services owner · Glass fox" width="100%"></a>
 
-**Task:** Self-audit checklist: a grouped checklist with notes per item gives a printable summary of gaps, saved in the browser.
+**Task:** Response time simulator: enquiries per hour and reply delays give the share answered within five minutes, one hour, and one day.
 
-**Decision:** The page is a keyboard-only reconciliation self-audit, stored in the browser, that records who does each item, prints a one-page sheet of gaps and the senior hours they cost per month, and sets the fee path beside a capped share path, bo...
+**Decision:** The page takes enquiries per hour and reply delays across day, evening, and overnight, returns the share answered within 5 minutes, 1 hour, and 1 day, and shows last month's lost jobs in dollars and the 12-month total.
 
-<a href="days/2026-12-06/"><img src="days/2026-12-06/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-08/"><img src="days/2026-12-08/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-06/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-08/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-08](days/2026-12-08/) | <a href="days/2026-12-08/"><img src="days/2026-12-08/artifact-1.png" alt="Last Month in Dollars" width="160"></a> | Last Month in Dollars | Perfumer · Glassblower · Home services owner · Glass fox |
 | [2026-12-06](days/2026-12-06/) | <a href="days/2026-12-06/"><img src="days/2026-12-06/artifact-1.png" alt="Ledger of Hands" width="160"></a> | Ledger of Hands | Upholsterer · Calligrapher · Accounting firm partner · Time |
 | [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/artifact-1.png" alt="Stay-In Sheet" width="160"></a> | Stay-In Sheet | Packaging designer · Window dresser · Investment banker · Mary Anning |
 | [2026-12-04](days/2026-12-04/) | <a href="days/2026-12-04/"><img src="days/2026-12-04/artifact-1.png" alt="Cost Per Seller Who Stays" width="160"></a> | Cost Per Seller Who Stays | Brand strategist · Weaver · Roll-up operator · The Outsider |
 | [2026-12-03](days/2026-12-03/) | <a href="days/2026-12-03/"><img src="days/2026-12-03/artifact-1.png" alt="Two Plates" width="160"></a> | Two Plates | Chef · Locksmith · Real estate developer · The Null |
 | [2026-12-02](days/2026-12-02/) | <a href="days/2026-12-02/"><img src="days/2026-12-02/artifact-1.png" alt="What They Ask First" width="160"></a> | What They Ask First | Documentary director · Exhibition designer · Owner preparing to sell · Daedalus |
 | [2026-12-01](days/2026-12-01/) | <a href="days/2026-12-01/"><img src="days/2026-12-01/artifact-1.png" alt="Close Before the Clock" width="160"></a> | Close Before the Clock | Sign painter · Creative coder · Independent sponsor · Penelope |
-| [2026-11-29](days/2026-11-29/) | <a href="days/2026-11-29/"><img src="days/2026-11-29/artifact-1.png" alt="Denial Code First" width="160"></a> | Denial Code First | Furniture maker · Printmaker · Revenue cycle manager · Ada Lovelace |
 
-[All 62 days](ARCHIVE.md)
+[All 63 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
