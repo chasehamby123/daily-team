@@ -4,6 +4,7 @@ One report per week, written each Sunday from the repository and the day records
 
 | Week | Days | Pages | Changes | Summary |
 |---|---|---|---|---|
+| [2026-12-07](2026-12-07.md) | 0 | 0 | 0 | ok |
 | [2026-11-30](2026-11-30.md) | 0 | 0 | 0 | ok |
 | [2026-11-23](2026-11-23.md) | 0 | 0 | 0 | ok |
 | [2026-11-16](2026-11-16.md) | 0 | 0 | 0 | ok |
