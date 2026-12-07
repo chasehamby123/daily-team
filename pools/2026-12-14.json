@@ -1,0 +1,185 @@
+{
+  "start": "2026-12-14",
+  "base": "2026-10-07",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "added": {
+    "roles": [
+      {
+        "text": "Cooper",
+        "credit": ""
+      },
+      {
+        "text": "Saddler",
+        "credit": ""
+      },
+      {
+        "text": "Milliner",
+        "credit": ""
+      },
+      {
+        "text": "Jeweller",
+        "credit": ""
+      },
+      {
+        "text": "Woodturner",
+        "credit": ""
+      },
+      {
+        "text": "Mosaic artist",
+        "credit": ""
+      },
+      {
+        "text": "Boatbuilder",
+        "credit": ""
+      },
+      {
+        "text": "Stage manager",
+        "credit": ""
+      }
+    ],
+    "methods": [
+      {
+        "text": "Estimate the answer by hand before building, then compare the two.",
+        "credit": ""
+      },
+      {
+        "text": "Read the brief aloud and mark every word you would have to guess at.",
+        "credit": ""
+      },
+      {
+        "text": "Draw the worst version on purpose, then list what made it bad.",
+        "credit": ""
+      },
+      {
+        "text": "Give every number on the page a source, or remove it.",
+        "credit": ""
+      },
+      {
+        "text": "Stop each session mid-step so the next one starts easily.",
+        "credit": ""
+      },
+      {
+        "text": "Build it twice with different tools and keep the better parts of each.",
+        "credit": ""
+      },
+      {
+        "text": "Write the three questions a skeptic will ask and answer each on the page.",
+        "credit": ""
+      },
+      {
+        "text": "Hand it over with no explanation and note the first thing that is misread.",
+        "credit": ""
+      }
+    ],
+    "constraints": [
+      {
+        "text": "Every input shows its allowed range next to it.",
+        "credit": ""
+      },
+      {
+        "text": "Readable with all styles turned off.",
+        "credit": ""
+      }
+    ],
+    "tasks": [
+      {
+        "text": "Churn cost calculator: customers, monthly churn rate, and value per customer give the revenue lost per year and what a one-point drop would save.",
+        "credit": ""
+      },
+      {
+        "text": "Price change tester: current price, volume, and an expected change in demand give revenue and margin at five price points.",
+        "credit": ""
+      },
+      {
+        "text": "Error cost counter: cases per month, error rate, and cost to fix each give the monthly cost of mistakes and the saving at a lower rate.",
+        "credit": ""
+      },
+      {
+        "text": "Handover gap finder: each step of a process with its owner gives the points where work changes hands and the time lost at each.",
+        "credit": ""
+      },
+      {
+        "text": "Tool overlap list: the buyer's current tools with cost and main uses give a table of shared uses and the yearly spend on them.",
+        "credit": ""
+      },
+      {
+        "text": "Requirements ranker: the buyer's needs, each marked must, should, or could, give a printable ranked list to share with any provider.",
+        "credit": ""
+      }
+    ],
+    "guests": [
+      {
+        "text": "historical | Archimedes | Find the one point where a small push moves the whole. | died c. 212 BC",
+        "credit": ""
+      },
+      {
+        "text": "literary | Phileas Fogg | Plan to the minute and keep slack for the unplanned. | Jules Verne, died 1905",
+        "credit": ""
+      }
+    ],
+    "temperaments": [
+      {
+        "text": "Repeats the other side's point back before replying.",
+        "credit": ""
+      },
+      {
+        "text": "Asks what it would take to change their mind.",
+        "credit": ""
+      },
+      {
+        "text": "Goes quiet, then returns with a written list.",
+        "credit": ""
+      },
+      {
+        "text": "Splits every claim into parts and votes on each.",
+        "credit": ""
+      }
+    ]
+  },
+  "retired": {
+    "guests": [
+      "historical | Euclid | State a few assumptions, then build everything from them. | died c. 270 BC",
+      "historical | Ibn al-Haytham | Trust nothing until an experiment shows it. | died c. 1040"
+    ],
+    "temperaments": [
+      "Impatient; cuts people off mid-sentence.",
+      "Hoards evidence before saying anything.",
+      "Agrees fast, then quietly does it their own way.",
+      "Argues the opposite side to test an idea."
+    ],
+    "roles": [
+      "Industrial designer",
+      "Furniture maker",
+      "Set designer",
+      "Lighting designer",
+      "Costume designer",
+      "Game designer",
+      "Puppeteer",
+      "Choreographer"
+    ],
+    "methods": [
+      "Design the error and empty states first.",
+      "List the assumptions in the brief and check each one.",
+      "Make it work in black and white before adding color.",
+      "Prototype in the final material.",
+      "Take the conventions of a genre and break exactly one.",
+      "Storyboard every change of state.",
+      "Write the copy before the layout.",
+      "Scope the work to what fits in one day."
+    ],
+    "constraints": [
+      "Under 100 words of fixed text on the page.",
+      "Three colors at most."
+    ],
+    "tasks": [
+      "Cost-of-inaction calculator: the buyer's current volumes and rates give what the problem costs per month and per year, with each step of the sum shown.",
+      "Readiness scorecard: twelve yes-or-no questions give a score out of 100, the three weakest areas, and one next step for each.",
+      "Benchmark checker: the buyer's own figures sit next to typical ranges they can edit, with each gap marked ahead, level, or behind.",
+      "Leak finder: a funnel of stages with counts gives the stage that loses the most and what fixing half of that loss would be worth.",
+      "Time-back calculator: weekly hours on manual tasks and an hourly cost give the hours and money an automated step would return.",
+      "Before-and-after map: today's process as a list of steps becomes a side-by-side view marking the steps that could be removed or automated."
+    ]
+  },
+  "suggestions": []
+}
