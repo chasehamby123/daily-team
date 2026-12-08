@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 63 days recorded.
+Every daily team and the asset it made, newest first. 64 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-09](days/2026-12-09/) | Three Panels | Comic artist · Museum curator · Private equity principal · Archivist from 2300 | Prints clearly on a black-and-white printer. | [asset](days/2026-12-09/artifact-1.html) |
 | [2026-12-08](days/2026-12-08/) | Last Month in Dollars | Perfumer · Glassblower · Home services owner · Glass fox | Under 30 KB in total. | [asset](days/2026-12-08/artifact-1.html) |
 | [2026-12-06](days/2026-12-06/) | Ledger of Hands | Upholsterer · Calligrapher · Accounting firm partner · Time | Usable with the keyboard alone. | [asset](days/2026-12-06/artifact-1.html) |
 | [2026-12-05](days/2026-12-05/) | Stay-In Sheet | Packaging designer · Window dresser · Investment banker · Mary Anning | Under 100 words of fixed text on the page. | [asset](days/2026-12-05/artifact-1.html) |

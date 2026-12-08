@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Panels: a teaser read in three acts</title>
+<style>
+:root{--ink:#000;--paper:#fff;--rule:1px solid #000;--heavy:3px solid #000}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+h1,h2,h3{margin:0;line-height:1.1}
+.top{border-bottom:6px solid #000;padding-bottom:10px;margin-bottom:14px}
+.kicker{margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(36px,8vw,64px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.sub{margin:6px 0 0;max-width:62ch}
+h2{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin:26px 0 8px;border-top:var(--heavy);padding-top:8px}
+h3{font-size:16px;font-weight:800;margin:14px 0 6px}
+.help{font-size:14px;margin:4px 0 10px;max-width:70ch}
+label{display:block;font-size:13px;font-weight:700}
+label span.h{display:block;font-weight:400;font-size:12px}
+input,select,textarea,button{font:inherit;color:#000;background:#fff;border:var(--rule);border-radius:0}
+input,select{width:100%;padding:6px;margin-top:3px;font-size:16px}
+textarea{width:100%;min-height:110px;padding:6px;font-size:14px}
+button{padding:8px 12px;border:2px solid #000;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #000;outline-offset:2px}
+.qbox{border:var(--heavy);padding:10px 12px;margin-bottom:14px}
+.qbox h2{border:0;margin:0 0 8px;padding:0;font-size:15px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.panel{border:var(--heavy);padding:8px;min-width:0}
+.act{display:inline-block;border:2px solid #000;padding:1px 6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.panel h3{margin:6px 0 4px;font-size:clamp(14px,3.2vw,20px);font-weight:900;text-transform:uppercase}
+.cap{border:var(--rule);padding:4px 6px;font-size:12px;margin:0 0 8px;min-height:3.6em}
+.big{font-size:clamp(22px,6vw,44px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.unit{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.barwrap{height:12mm;border-bottom:var(--rule);margin-bottom:6px;display:flex;align-items:flex-end}
+.bar{height:0;border-top:12mm solid #000;width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.panel dl{margin:0;font-size:12px}
+.panel dl div{display:flex;justify-content:space-between;gap:4px;border-top:var(--rule);padding:2px 0;flex-wrap:wrap}
+.panel dt{font-weight:400}
+.panel dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+.verdict{border:var(--heavy);border-top-width:6px;padding:10px 12px;margin-top:10px}
+.verdict p{margin:4px 0}
+.verdict .lead{font-size:18px;font-weight:900}
+.frame{font-size:14px;margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border:var(--rule);padding:4px 6px;text-align:left;vertical-align:top}
+th{font-weight:800}
+td.n,th.n{text-align:right}
+tr.rej td{text-decoration:line-through}
+tr.rej td.mark{text-decoration:none}
+.tablewrap{overflow-x:auto}
+.card{border:var(--rule);padding:8px;margin-bottom:8px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px}
+.card .wide{grid-column:span 2}
+.card .full{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{border:var(--rule);padding:1px 6px;font-size:12px;font-weight:700}
+.tag.draft{border:2px dashed #000}
+.note{font-size:13px;border-left:var(--heavy);padding-left:8px;margin:8px 0}
+.formulas ol{padding-left:20px;margin:6px 0}
+.formulas li{margin-bottom:8px}
+.formulas .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.credits{font-size:12px;border-top:var(--heavy);margin-top:24px;padding-top:8px}
+.credits p{margin:3px 0}
+.printonly{display:none}
+@media (max-width:640px){
+ .wrap{padding:10px}
+ .qgrid,.grid3{grid-template-columns:1fr 1fr}
+ .strip{gap:4px}
+ .panel{padding:5px;border-width:2px}
+ .cap{font-size:11px}
+ .panel dl{font-size:11px}
+ .barwrap{height:8mm}.bar{border-top-width:8mm}
+ .card{grid-template-columns:1fr 1fr}
+ .card .wide{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@page{margin:12mm}
+@media print{
+ body{font-size:9pt}
+ .wrap{max-width:none;padding:0}
+ .noprint{display:none!important}
+ .printonly{display:block}
+ *{color:#000!important;background:#fff!important;box-shadow:none!important}
+ h1{font-size:26pt}
+ h2{font-size:11pt;margin:8px 0 4px;padding-top:4px;border-top-width:2px}
+ .top{margin-bottom:6px;border-bottom-width:4px}
+ .sub{font-size:9pt}
+ .big{font-size:20pt}
+ .cap{font-size:8pt;min-height:0}
+ .panel dl,table{font-size:8pt}
+ .barwrap{height:7mm}.bar{border-top:7mm solid #000!important}
+ .verdict{padding:5px 8px;margin-top:6px}
+ .verdict .lead{font-size:11pt}
+ .frame,.note{font-size:8pt}
+ th,td{padding:2px 4px;border:1pt solid #000}
+ .panel,.verdict{border-width:2pt}
+ .formulas{break-before:page;page-break-before:always}
+ .strip,.verdict,table{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+ <p class="kicker">Teaser screen. One sheet. Black ink.</p>
+ <h1>Three Panels</h1>
+ <p class="sub">The teaser's earnings in three acts. Act 1: as presented. Act 2: defensible. Act 3: the bad case. Read left to right. The black bar under each act is its EBITDA.</p>
+</header>
+
+<section class="qbox noprint" aria-label="Two questions">
+ <h2>Two questions</h2>
+ <div class="qgrid">
+  <label>Teasers you screen a month<input data-k="q1" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label>Typical deal size, enterprise value, million<input data-k="q2" type="number" min="0" step="0.1" inputmode="decimal"></label>
+ </div>
+</section>
+
+<p class="printonly note" id="inputsLine"></p>
+
+<section aria-label="The strip">
+ <div class="strip">
+  <article class="panel">
+   <div class="act">Act 1 · Good case</div>
+   <h3>As presented</h3>
+   <p class="cap" id="c1"></p>
+   <div class="big" id="e1"></div><div class="unit">million EBITDA</div>
+   <div class="barwrap"><div class="bar" id="b1"></div></div>
+   <dl id="d1"></dl>
+  </article>
+  <article class="panel">
+   <div class="act">Act 2 · Base case</div>
+   <h3>Defensible</h3>
+   <p class="cap" id="c2"></p>
+   <div class="big" id="e2"></div><div class="unit">million EBITDA</div>
+   <div class="barwrap"><div class="bar" id="b2"></div></div>
+   <dl id="d2"></dl>
+  </article>
+  <article class="panel">
+   <div class="act">Act 3 · Bad case</div>
+   <h3>Stripped</h3>
+   <p class="cap" id="c3"></p>
+   <div class="big" id="e3"></div><div class="unit">million EBITDA</div>
+   <div class="barwrap"><div class="bar" id="b3"></div></div>
+   <dl id="d3"></dl>
+  </article>
+ </div>
+ <div class="verdict" id="verdict" aria-live="polite"></div>
+ <p class="frame" id="frame"></p>
+</section>
+
+<section class="printonly">
+ <h2>Add-backs, one row each</h2>
+ <div id="ledger"></div>
+</section>
+
+<section class="noprint" aria-label="The teaser's numbers">
+ <h2>The teaser's numbers</h2>
+ <div class="grid3">
+  <label>Reported EBITDA before add-backs, million<input data-k="rep" type="number" step="0.01" inputmode="decimal"></label>
+  <label>Multiple, times EBITDA<input data-k="mult" type="number" step="0.1" min="0" inputmode="decimal"></label>
+  <label>Your offer, million<span class="h">Blank means the asking price.</span><input data-k="offer" type="number" step="0.1" min="0" inputmode="decimal"></label>
+  <label>Overpay you can absorb, percent of offer<input data-k="tol" type="number" step="1" min="0" max="99" inputmode="decimal"></label>
+  <label>Act 3: share of add-backs that fail, percent<input data-k="dis" type="number" step="1" min="0" max="100" inputmode="decimal"></label>
+  <label>Act 3: months the deal slips<input data-k="slip" type="number" step="1" min="0" inputmode="numeric"></label>
+ </div>
+
+ <h3>Add-backs, one row each</h3>
+ <p class="help">Teasers put these in a footnote. Here each one gets a row: what it is, who calculated it, what proof was shown. An accepted or half row counts in Act 2 only once a reviewer name and date are entered. Rejected rows print struck through with ×. Half rows print with ½. Up to 10 rows.</p>
+ <div id="rows"></div>
+ <div>
+  <button type="button" id="addRow">Add a row</button>
+  <button type="button" id="clearAll">Clear the teaser</button>
+  <button type="button" id="loadEx">Load worked example</button>
+  <button type="button" id="printBtn">Print the sheet</button>
+ </div>
+
+ <h3>Draft rows from teaser text</h3>
+ <p class="help">Paste the teaser's adjustment notes, or the list your AI tool produced. This page runs offline. It drafts rows by matching amounts (0.45m, 350k, 1.2 million) next to words such as non-recurring, one-off, owner, pro forma, settlement, related party. It misses things. Every drafted row reads "Draft, unreviewed" until a person signs it.</p>
+ <textarea id="paste" placeholder="Adjusted EBITDA includes: owner salary normalisation 0.45m; one-off legal settlement 350k; pro forma savings from planned headcount reduction 0.4m"></textarea>
+ <button type="button" id="draftBtn">Draft rows from text</button>
+ <p class="note" id="draftMsg">No draft made yet.</p>
+</section>
+
+<section aria-label="Diligence fee">
+ <h2>Diligence fee: usual path and shortcut</h2>
+ <p class="help">Same teaser, two ways to pay. Usual: a full quality-of-earnings report before LOI. Shortcut: a reviewed pre-screen now, the full report after exclusivity, paid as a success fee at close.</p>
+ <div class="grid3 noprint">
+  <label>Usual: report before LOI, thousand<input data-k="qoe" type="number" step="1" min="0" inputmode="decimal"></label>
+  <label>Shortcut: pre-screen now, thousand<input data-k="pre" type="number" step="1" min="0" inputmode="decimal"></label>
+  <label>Shortcut: full report at close, thousand<input data-k="full" type="number" step="1" min="0" inputmode="decimal"></label>
+ </div>
+ <div class="tablewrap" id="feeTable"></div>
+ <p class="note">The shortcut's bad case assumes the full report is owed only at close. Whether that holds depends on your engagement letter and local rules. Enter the figures your contract gives.</p>
+</section>
+
+<section aria-label="Screening time">
+ <h2>Screening time: by hand and with an AI draft</h2>
+ <div class="grid3 noprint">
+  <label>Analyst minutes per teaser, by hand<input data-k="an" type="number" step="1" min="0" inputmode="decimal"></label>
+  <label>AI draft minutes per teaser<input data-k="ai" type="number" step="1" min="0" inputmode="decimal"></label>
+  <label>Reviewer minutes per teaser<input data-k="rev" type="number" step="1" min="0" inputmode="decimal"></label>
+  <label>Base case: drafts redone by hand, percent<input data-k="rb" type="number" step="1" min="0" max="100" inputmode="decimal"></label>
+  <label>Bad case: drafts redone by hand, percent<input data-k="rx" type="number" step="1" min="0" max="100" inputmode="decimal"></label>
+  <label>Analyst cost per hour, your currency<input data-k="rate" type="number" step="1" min="0" inputmode="decimal"></label>
+ </div>
+ <div class="tablewrap" id="aiTable"></div>
+ <p class="note"><strong>A person still does these steps.</strong> Reads every drafted row against the teaser. Sets accept, half, or reject. Signs each kept row with a name and a date. Chooses the share of add-backs that fail in Act 3. Decides the offer. The AI only drafts rows.</p>
+</section>
+
+<p class="printonly note"><strong>Formulas: reverse side.</strong></p>
+
+<section class="formulas" aria-label="Formulas">
+ <h2>Formulas, in words</h2>
+ <p class="help">Each line shows the rule and the figures it used. A stranger with a pencil can redo every number on the front.</p>
+ <ol id="formulas"></ol>
+</section>
+
+<footer class="credits">
+ <p><strong>Credits.</strong> Comic artist: the three acts and the solid black bar. Museum curator: one row per add-back with its source and proof, the upside case cut, and the fee comparison in its place. Private equity principal (buyer): the two questions, and a named reviewer and date on every kept add-back. Archivist from 2300: the ruled tables, units in words, the formulas on the reverse side, and the cost check.</p>
+ <p>Published by OuterHaven Advisory.</p>
+ <p>This sheet does arithmetic on figures you enter. It is not investment, accounting, tax, or legal advice. Which adjustments are allowable depends on your accounting standards and local rules. Set each row's treatment yourself.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+ var KEY='threePanels.v1';
+ var EX={q1:'25',q2:'48',rep:'4.2',mult:'8',offer:'',tol:'10',dis:'50',slip:'6',qoe:'350',pre:'40',full:'350',an:'45',ai:'4',rev:'10',rb:'10',rx:'40',rate:'90',rows:[
+  {d:'Owner salary above market rate',a:'0.45',by:'Seller CFO',pr:'Payroll summary, no market benchmark',s:'half',rv:'M. Lindqvist',dt:'2026-12-08'},
+  {d:'Legal settlement, one-off',a:'0.35',by:'Sell-side banker',pr:'Court order and payment record',s:'accept',rv:'M. Lindqvist',dt:'2026-12-08'},
+  {d:'Pro forma savings from planned headcount cut',a:'0.40',by:'Sell-side banker',pr:'Plan slide only',s:'half',rv:'M. Lindqvist',dt:'2026-12-08'},
+  {d:'ERP system implementation',a:'0.25',by:'Seller CFO',pr:'Vendor invoices',s:'accept',rv:'M. Lindqvist',dt:'2026-12-08'},
+  {d:'Related-party rent above market',a:'0.20',by:'Seller CFO',pr:'Lease and broker letter',s:'accept',rv:'M. Lindqvist',dt:'2026-12-08'},
+  {d:'Run-rate of contract signed after year end',a:'0.15',by:'Sell-side banker',pr:'None shown',s:'reject',rv:'',dt:''}
+ ]};
+ function clone(o){return JSON.parse(JSON.stringify(o));}
+ var S=null;
+ try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);}}catch(e){S=null;}
+ if(!S||!S.rows||typeof S!=='object'){S=clone(EX);}
+ for(var key in EX){if(!(key in S)){S[key]=clone(EX)[key];}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+ function $(id){return document.getElementById(id);}
+ function num(v){var n=parseFloat(v);return isFinite(n)?n:0;}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function fx(x,d){if(!isFinite(x))return '–';if(Math.abs(x)<Math.pow(10,-d)/2)x=0;return x.toFixed(d);}
+ function md(x){return Math.abs(x)>=10?1:2;}
+ function m(x){return fx(x,md(x))+' million';}
+ function mn(x){return fx(x,md(x));}
+ function th(x){return Math.round(x).toLocaleString('en-US')+' thousand';}
+ function cur(x){return Math.round(x).toLocaleString('en-US');}
+ function pct(x){if(!isFinite(x))return '–';var p=x*100;return (Math.abs(p)<10&&Math.round(p)!==p?p.toFixed(1):Math.round(p))+'%';}
+ function reviewed(r){return String(r.rv||'').trim()!==''&&String(r.dt||'')!=='';}
+
+ function calc(){
+  var c={};
+  c.rep=num(S.rep);c.mult=num(S.mult);c.tol=num(S.tol)/100;c.dis=Math.min(Math.max(num(S.dis),0),100)/100;c.slip=num(S.slip);
+  c.tot=0;c.kept=0;c.nA=0;c.nH=0;c.nR=0;c.nU=0;
+  S.rows.forEach(function(r){
+   var a=num(r.a);c.tot+=a;r._k=0;
+   if(r.s==='reject'){c.nR++;return;}
+   if(!reviewed(r)){if(a!==0)c.nU++;return;}
+   if(r.s==='accept'){r._k=a;c.nA++;}else{r._k=a/2;c.nH++;}
+   c.kept+=r._k;
+  });
+  c.adj=c.rep+c.tot;c.base=c.rep+c.kept;c.badAlt=c.rep+c.tot*(1-c.dis);c.bad=Math.min(c.base,c.badAlt);
+  c.ask=c.adj*c.mult;
+  c.offerSet=String(S.offer).trim()!==''&&num(S.offer)>0;
+  c.P=c.offerSet?num(S.offer):c.ask;
+  c.v=[c.adj*c.mult,c.base*c.mult,c.bad*c.mult];
+  c.o=c.v.map(function(v){return c.P-v;});
+  c.lim=c.P*c.tol;
+  c.survive=c.o[2]<=c.lim+1e-9;
+  c.baseOk=c.o[1]<=c.lim+1e-9;
+  c.Pstar=c.tol<1?c.v[2]/(1-c.tol):Infinity;
+  c.need=c.mult>0?c.P*(1-c.tol)/c.mult:Infinity;
+  c.Dmax=(c.tot>0&&c.base>=c.need)?Math.min(Math.max((c.adj-c.need)/c.tot,0),1):null;
+  c.q1=num(S.q1);c.q2=num(S.q2);
+  c.Q=num(S.qoe);c.Sp=num(S.pre);c.F=num(S.full);
+  c.an=num(S.an);c.ai=num(S.ai);c.rev=num(S.rev);
+  c.red=[0,num(S.rb)/100,num(S.rx)/100];
+  c.rate=num(S.rate);
+  c.withAI=c.red.map(function(r){return c.ai+c.rev+r*c.an;});
+  c.yearT=c.q1*12;
+  return c;
+ }
+
+ function dl(rows){return rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('');}
+
+ function render(){
+  var c=calc();
+  var mx=Math.max(c.adj,c.base,c.bad,0.0001);
+  var e=[c.adj,c.base,c.bad];
+  var caps=[
+   'All '+m(c.tot)+' of add-backs counted, as the banker drew it.',
+   c.nA+' accepted, '+c.nH+' at half, '+(c.nR+c.nU)+' out ('+c.nU+' unreviewed). '+mn(c.kept)+' of '+m(c.tot)+' kept.',
+   pct(c.dis)+' of all add-backs fail. Deal slips '+c.slip+' months. Price stays.'
+  ];
+  for(var i=0;i<3;i++){
+   $('c'+(i+1)).textContent=caps[i];
+   $('e'+(i+1)).textContent=mn(e[i]);
+   $('b'+(i+1)).style.width=(c.adj>0?Math.max(0,e[i]/mx*100):0)+'%';
+   var ov=c.o[i];
+   $('d'+(i+1)).innerHTML=dl([
+    ['Value at '+fx(c.mult,1)+'x',m(c.v[i])],
+    ['Your offer',m(c.P)],
+    [ov>=0?'Overpay':'Below value',m(Math.abs(ov))+(c.P>0?' ('+pct(Math.abs(ov)/c.P)+')':'')],
+    ['Bar vs Act 1',c.adj>0?pct(e[i]/c.adj):'–']
+   ]);
+  }
+  var V=$('verdict'),h='';
+  if(c.adj<=0||c.mult<=0){
+   h='<p class="lead">Enter reported EBITDA and a multiple to run the strip.</p>';
+  }else if(c.survive){
+   h='<p class="lead">The plan survives the bad case.</p>'+
+     '<p>Act 3 overpay is '+m(Math.max(c.o[2],0))+', '+pct(Math.max(c.o[2],0)/c.P)+' of your '+m(c.P)+' offer. Your limit is '+pct(c.tol)+'.</p>'+
+     '<p><strong>Room before it breaks:</strong> raise the offer to '+m(c.Pstar)+' ('+fx(c.Pstar/c.adj,2)+'x the teaser\'s adjusted EBITDA), or let up to '+(c.Dmax==null?'–':pct(c.Dmax))+' of add-backs fail at the current offer.</p>';
+  }else{
+   h='<p class="lead">Safer setting: offer '+m(Math.max(c.Pstar,0))+' or less. That is '+fx(Math.max(c.Pstar,0)/c.adj,2)+'x the teaser\'s adjusted EBITDA.</p>'+
+     '<p>At '+m(c.P)+' the plan does not survive the bad case. Act 3 overpay is '+m(c.o[2])+', '+pct(c.o[2]/c.P)+' of the offer, over your '+pct(c.tol)+' limit.</p>'+
+     (c.Dmax!=null?'<p>At '+m(c.P)+' it holds only if no more than '+pct(c.Dmax)+' of add-backs fail. You set '+pct(c.dis)+'.</p>':'<p>At '+m(c.P)+' Act 2 already breaks the limit. The offer has to come down before any add-back fails.</p>');
+  }
+  V.innerHTML=h;
+  var fr='Over 12 months at '+c.q1+' teasers a month you read '+c.yearT+' teasers.';
+  if(c.q2>0&&c.adj>0)fr+=' The Act 3 overpay of '+m(Math.max(c.o[2],0))+' equals '+pct(Math.max(c.o[2],0)/c.q2)+' of your typical '+m(c.q2)+' deal.';
+  $('frame').textContent=fr;
+  $('inputsLine').textContent='Inputs. Teasers a month: '+c.q1+'. Typical deal: '+m(c.q2)+'. Reported EBITDA: '+m(c.rep)+'. Add-backs: '+m(c.tot)+' in '+S.rows.length+' rows. Multiple: '+fx(c.mult,1)+'x. Asking price: '+m(c.ask)+'. Your offer: '+m(c.P)+'. Overpay limit: '+pct(c.tol)+'. Act 3: '+pct(c.dis)+' of add-backs fail, '+c.slip+' month slip.';
+
+  // ledger
+  var L='<div class="tablewrap"><table><thead><tr><th>#</th><th>Add-back</th><th>Calculated by</th><th>Proof shown</th><th>Mark</th><th>Reviewer, date</th><th class="n">Teaser, million</th><th class="n">Act 2, million</th></tr></thead><tbody>';
+  S.rows.forEach(function(r,i){
+   var mk=r.s==='reject'?'×':(r.s==='half'?'½':'Accept');
+   var rvw=r.s==='reject'?'':(reviewed(r)?esc(r.rv)+', '+esc(r.dt):'Draft, unreviewed');
+   L+='<tr class="'+(r.s==='reject'?'rej':'')+'"><td>'+(i+1)+'</td><td>'+esc(r.d)+'</td><td>'+esc(r.by)+'</td><td>'+esc(r.pr)+'</td><td class="mark">'+mk+'</td><td>'+rvw+'</td><td class="n">'+mn(num(r.a))+'</td><td class="n">'+mn(r._k)+'</td></tr>';
+  });
+  L+='<tr><th colspan="6">Total add-backs</th><th class="n">'+mn(c.tot)+'</th><th class="n">'+mn(c.kept)+'</th></tr></tbody></table></div>';
+  $('ledger').innerHTML=L;
+
+  // row tags
+  S.rows.forEach(function(r,i){
+   var t=document.querySelector('[data-tag="'+i+'"]'),k=document.querySelector('[data-kept="'+i+'"]');
+   if(t){
+    if(r.s==='reject'){t.textContent='Rejected. Counts as zero.';t.className='tag';}
+    else if(reviewed(r)){t.textContent='Reviewed: '+r.rv+', '+r.dt;t.className='tag';}
+    else{t.textContent='Draft, unreviewed. Counts as zero in Act 2.';t.className='tag draft';}
+   }
+   if(k)k.textContent='Kept in Act 2: '+m(r._k);
+  });
+
+  // fees
+  var drv=['Deal closes on time.','Add-back problem found. You walk before LOI.','Slips '+c.slip+' months, then dies after LOI.'];
+  var us=[c.Q,c.Q,c.Q],sh=[c.Sp+c.F,c.Sp,c.Sp];
+  var lbl=['What happens','Usual: report before LOI','Shortcut: pre-screen, full report at close','Shortcut minus usual'];
+  var T='<table><thead><tr><th></th><th>Act 1 · Good</th><th>Act 2 · Base</th><th>Act 3 · Bad</th></tr></thead><tbody>';
+  T+='<tr><th>'+lbl[0]+'</th>'+drv.map(function(d){return '<td>'+d+'</td>';}).join('')+'</tr>';
+  T+='<tr><th>'+lbl[1]+'</th>'+us.map(function(x,i){return '<td class="n">'+th(x)+(i===2?' lost':(i===1?' spent':' paid'))+'</td>';}).join('')+'</tr>';
+  T+='<tr><th>'+lbl[2]+'</th>'+sh.map(function(x,i){return '<td class="n">'+th(x)+(i===2?' lost':(i===1?' spent':' paid'))+'</td>';}).join('')+'</tr>';
+  T+='<tr><th>'+lbl[3]+'</th>'+sh.map(function(x,i){var d=x-us[i];return '<td class="n">'+(d>0?'+':'')+th(d)+'</td>';}).join('')+'</tr>';
+  T+='</tbody></table>';
+  $('feeTable').innerHTML=T;
+
+  // AI
+  var ad=['Drafts need no redo.','Redo '+pct(c.red[1])+' of drafts by hand.','Redo '+pct(c.red[2])+' of drafts by hand.'];
+  var hNo=c.yearT*c.an/60;
+  var A='<table><thead><tr><th></th><th>Act 1 · Good</th><th>Act 2 · Base</th><th>Act 3 · Bad</th></tr></thead><tbody>';
+  A+='<tr><th>What happens</th>'+ad.map(function(d){return '<td>'+d+'</td>';}).join('')+'</tr>';
+  A+='<tr><th>Minutes per teaser, by hand</th>'+[0,1,2].map(function(){return '<td class="n">'+fx(c.an,1)+'</td>';}).join('')+'</tr>';
+  A+='<tr><th>Minutes per teaser, AI draft plus review</th>'+c.withAI.map(function(x){return '<td class="n">'+fx(x,1)+'</td>';}).join('')+'</tr>';
+  A+='<tr><th>Hours a year, by hand</th>'+[0,1,2].map(function(){return '<td class="n">'+fx(hNo,1)+' hours</td>';}).join('')+'</tr>';
+  A+='<tr><th>Hours a year, with AI draft</th>'+c.withAI.map(function(x){return '<td class="n">'+fx(c.yearT*x/60,1)+' hours</td>';}).join('')+'</tr>';
+  A+='<tr><th>Cost a year, by hand</th>'+[0,1,2].map(function(){return '<td class="n">'+cur(hNo*c.rate)+'</td>';}).join('')+'</tr>';
+  A+='<tr><th>Cost a year, with AI draft</th>'+c.withAI.map(function(x){return '<td class="n">'+cur(c.yearT*x/60*c.rate)+'</td>';}).join('')+'</tr>';
+  A+='<tr><th>Hours back a year</th>'+c.withAI.map(function(x){return '<td class="n">'+fx(hNo-c.yearT*x/60,1)+' hours</td>';}).join('')+'</tr>';
+  A+='</tbody></table>';
+  $('aiTable').innerHTML=A;
+
+  // formulas
+  var F=[
+   ['Act 1 adjusted EBITDA = reported EBITDA + every add-back the teaser lists.',mn(c.adj)+' = '+mn(c.rep)+' + '+mn(c.tot)],
+   ['Act 2 defensible EBITDA = reported EBITDA + reviewed accepted add-backs in full + reviewed half add-backs at one half. Rejected and unreviewed rows count as zero.',mn(c.base)+' = '+mn(c.rep)+' + '+mn(c.kept)],
+   ['Act 3 bad-case EBITDA = the lower of Act 2 and (reported EBITDA + all add-backs × (1 − share that fails)).',mn(c.bad)+' = lower of '+mn(c.base)+' and '+mn(c.rep)+' + '+mn(c.tot)+' × (1 − '+fx(c.dis,2)+') = '+mn(c.badAlt)],
+   ['Value = EBITDA × multiple. Asking price = Act 1 value.','Act 1: '+mn(c.v[0])+'. Act 2: '+mn(c.v[1])+'. Act 3: '+mn(c.v[2])+'. Multiple '+fx(c.mult,2)+'.'],
+   ['Overpay = your offer − value.','Act 3: '+mn(c.P)+' − '+mn(c.v[2])+' = '+mn(c.o[2])],
+   ['The plan survives when Act 3 overpay ≤ offer × limit.',mn(c.o[2])+' against '+mn(c.P)+' × '+fx(c.tol,2)+' = '+mn(c.lim)+'. '+(c.survive?'Survives.':'Breaks.')],
+   ['Highest offer that survives = Act 3 value ÷ (1 − limit).',mn(c.v[2])+' ÷ (1 − '+fx(c.tol,2)+') = '+mn(c.Pstar)],
+   ['Add-back failure the offer can take = (Act 1 EBITDA − offer × (1 − limit) ÷ multiple) ÷ total add-backs. Valid only when Act 2 EBITDA is at or above offer × (1 − limit) ÷ multiple.','('+mn(c.adj)+' − '+mn(c.need)+') ÷ '+mn(c.tot)+' = '+(c.Dmax==null?'not reachable':pct(c.Dmax))],
+   ['Usual fee = report before LOI, paid in every case. Shortcut fee = pre-screen, plus the full report only when the deal closes.','Usual: '+th(c.Q)+'. Shortcut closes: '+th(c.Sp)+' + '+th(c.F)+'. Shortcut dies: '+th(c.Sp)+'.'],
+   ['Minutes per teaser with AI = draft minutes + review minutes + share redone × analyst minutes.','Base: '+fx(c.ai,1)+' + '+fx(c.rev,1)+' + '+fx(c.red[1],2)+' × '+fx(c.an,1)+' = '+fx(c.withAI[1],1)+'. Bad: '+fx(c.withAI[2],1)+'.'],
+   ['Hours a year = teasers a month × 12 × minutes per teaser ÷ 60. Cost a year = hours × cost per hour.','By hand: '+c.q1+' × 12 × '+fx(c.an,1)+' ÷ 60 = '+fx(hNo,1)+' hours × '+cur(c.rate)+' = '+cur(hNo*c.rate)+'.']
+  ];
+  $('formulas').innerHTML=F.map(function(f){return '<li><strong>'+esc(f[0])+'</strong><br><span class="num">'+esc(f[1])+'</span></li>';}).join('');
+  save();
+ }
+
+ function field(i,f,label,val,type,cls){
+  var inp=type==='select'
+   ?'<select data-i="'+i+'" data-f="'+f+'"><option value="accept"'+(val==='accept'?' selected':'')+'>Accept</option><option value="half"'+(val==='half'?' selected':'')+'>Half (½)</option><option value="reject"'+(val==='reject'?' selected':'')+'>Reject (×)</option></select>'
+   :'<input data-i="'+i+'" data-f="'+f+'" type="'+type+'"'+(type==='number'?' step="0.01" inputmode="decimal"':'')+' value="'+esc(val)+'">';
+  return '<label class="'+(cls||'')+'">'+label+inp+'</label>';
+ }
+ function renderRows(){
+  var h='';
+  S.rows.forEach(function(r,i){
+   h+='<div class="card">'+
+    field(i,'d','Add-back '+(i+1)+': what it is',r.d,'text','wide')+
+    field(i,'a','Amount, million',r.a,'number')+
+    field(i,'s','Treatment',r.s,'select')+
+    field(i,'by','Calculated by',r.by,'text')+
+    field(i,'pr','Proof shown',r.pr,'text')+
+    field(i,'rv','Reviewer name',r.rv,'text')+
+    field(i,'dt','Review date',r.dt,'date')+
+    '<div class="full"><span class="tag" data-tag="'+i+'"></span><span data-kept="'+i+'"></span><button type="button" data-rm="'+i+'">Remove row</button></div></div>';
+  });
+  if(!S.rows.length)h='<p class="note">No add-back rows. Add one, or draft rows from teaser text.</p>';
+  $('rows').innerHTML=h;
+ }
+
+ function bindTop(){
+  var els=document.querySelectorAll('[data-k]');
+  for(var i=0;i<els.length;i++){
+   var el=els[i];el.value=S[el.getAttribute('data-k')];
+   el.addEventListener('input',function(ev){S[ev.target.getAttribute('data-k')]=ev.target.value;render();});
+  }
+ }
+ function setTop(){var els=document.querySelectorAll('[data-k]');for(var i=0;i<els.length;i++){els[i].value=S[els[i].getAttribute('data-k')];}}
+
+ $('rows').addEventListener('input',onRow);
+ $('rows').addEventListener('change',onRow);
+ function onRow(ev){var t=ev.target,i=t.getAttribute('data-i');if(i==null)return;S.rows[+i][t.getAttribute('data-f')]=t.value;render();}
+ $('rows').addEventListener('click',function(ev){var rm=ev.target.getAttribute('data-rm');if(rm==null)return;S.rows.splice(+rm,1);renderRows();render();});
+ $('addRow').addEventListener('click',function(){if(S.rows.length>=10){$('draftMsg').textContent='Ten rows is the limit for one sheet.';return;}S.rows.push({d:'',a:'',by:'',pr:'',s:'half',rv:'',dt:''});renderRows();render();});
+ $('clearAll').addEventListener('click',function(){S.rows=[];S.rep='';S.offer='';renderRows();setTop();render();});
+ $('loadEx').addEventListener('click',function(){S=clone(EX);renderRows();setTop();render();$('draftMsg').textContent='Worked example loaded.';});
+ $('printBtn').addEventListener('click',function(){window.print();});
+
+ $('draftBtn').addEventListener('click',function(){
+  var t0=(window.performance&&performance.now)?performance.now():Date.now();
+  var text=$('paste').value||'';
+  var parts=text.split(/\n|;|•|\u2022/);
+  var amt=/(\d[\d,]*(?:\.\d+)?)\s*(million|mn|m|thousand|k)\b/i;
+  var kw=/add.?back|non.?recurring|one.?off|one.?time|owner|pro.?forma|normali[sz]|adjust|exceptional|related.?party|run.?rate|severance|restructur|settlement|discretionary/i;
+  var n=0,full=false;
+  parts.forEach(function(p){
+   p=p.trim();if(!p||!kw.test(p))return;
+   var mt=p.match(amt);if(!mt)return;
+   if(S.rows.length>=10){full=true;return;}
+   var s=mt[1].replace(/,(?=\d{3}(\D|$))/g,'').replace(',','.');
+   var v=parseFloat(s);if(!isFinite(v))return;
+   if(/^(k|thousand)$/i.test(mt[2]))v=v/1000;
+   S.rows.push({d:p.length>80?p.slice(0,77)+'...':p,a:String(Math.round(v*1000)/1000),by:'Teaser text',pr:'Not checked',s:'half',rv:'',dt:''});n++;
+  });
+  var t1=(window.performance&&performance.now)?performance.now():Date.now();
+  renderRows();render();
+  $('draftMsg').textContent=(n?'Drafted '+n+' row'+(n===1?'':'s')+' in '+((t1-t0)/1000).toFixed(3)+' seconds. Manual baseline: '+fx(num(S.an),0)+' minutes per teaser. Each row stays "Draft, unreviewed" until a reviewer name and date are entered.':'No rows found. Each line needs an amount such as 0.45m or 350k and an adjustment word.')+(full?' Some lines were skipped: ten rows is the limit.':'');
+ });
+
+ bindTop();renderRows();render();
+})();
+</script>
+</body>
+</html>
