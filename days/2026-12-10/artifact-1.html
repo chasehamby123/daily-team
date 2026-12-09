@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Handover File</title>
+<style>
+:root{--paper:#f5f0e6;--card:#fffdf8;--ink:#1e1c19;--soft:#5b554b;--brass:#8a5a14;--line:#d9cfbd;--ok:#2d6a3a;--bad:#9a2b1c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 8px}
+.kicker{margin:0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
+h1{font-size:28px;line-height:1.2;margin:6px 0 12px}
+h2{font-size:22px;line-height:1.25;margin:0 0 4px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:15px}
+.start{background:var(--ink);color:var(--paper);border-radius:12px;padding:14px 16px;margin:12px 0}
+.start b{font-size:30px;display:block;line-height:1.1}
+.qs{display:grid;gap:10px;margin:12px 0}
+label.q{display:block;font-size:16px;font-weight:600}
+input[type=number]{display:block;width:100%;height:52px;margin-top:4px;padding:0 12px;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+section{padding:24px 0 8px;scroll-margin-top:8px}
+.ghead{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.prog{font-size:15px;color:var(--soft);white-space:nowrap}
+ul.items{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;background:var(--card);border-top:1px solid var(--line);cursor:pointer}
+li:first-child .row{border-top:0}
+.row input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--ok)}
+.row .txt{flex:1}
+.row .d{font-size:14px;color:var(--soft);white-space:nowrap}
+.row input:checked~.txt{color:var(--soft)}
+.row input:checked~.d{color:var(--ok);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle{display:flex;align-items:center;gap:12px;min-height:56px;font-weight:600}
+.toggle input{width:26px;height:26px;margin:0;accent-color:var(--brass)}
+.headline{font-size:19px;font-weight:700;margin:4px 0 0}
+.verdict{border-left:4px solid var(--ok);padding:6px 10px;margin:8px 0 10px;font-size:16px}
+.verdict.no{border-color:var(--bad)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.case{border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;padding:8px 6px;font-size:14px;line-height:1.3;background:#fff}
+.case.bad{border-top-color:var(--bad)}
+.case.good{border-top-color:var(--ok)}
+.case .k{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.case .in{color:var(--soft);margin:4px 0}
+.case .big{font-size:17px;font-weight:700;margin:4px 0 2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+pre.f{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);border-radius:8px;padding:10px;margin:0}
+.btns{display:grid;gap:10px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;padding:0 14px}
+.btn.main{background:var(--brass);border-color:var(--brass);color:#fff}
+#table svg{width:100%;max-width:320px;display:block;margin:8px auto}
+.pp{transition:opacity .4s}
+.hide{opacity:0}
+#endline{font-size:22px;font-weight:700;text-align:center;margin:4px 0 12px}
+footer{max-width:560px;margin:24px auto 0;padding:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer p{margin:0 0 8px}
+.bar{position:fixed;left:0;right:0;bottom:0;min-height:72px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom)) 16px;z-index:5}
+.bar .info{flex:1;font-size:16px;font-weight:600;line-height:1.3}
+.bar button{min-height:56px;min-width:132px;background:var(--brass);color:#fff;border:0;border-radius:10px;font:inherit;font-size:16px;font-weight:700;padding:0 12px;cursor:pointer}
+#status{min-height:20px;font-size:15px;color:var(--ok)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.bar,.noprint{display:none!important}body{background:#fff;padding:0;font-size:13px}.panel,.case,ul.items{break-inside:avoid}.row{min-height:0}.start{background:#fff;color:#000;border:1px solid #000}section{padding-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">The Handover File</p>
+<h1>What the next person needs to keep your doors open.</h1>
+<p id="lede">32 documents in four groups. Tick what you already have. Plan for months, not a weekend.</p>
+<div class="start" aria-live="polite">
+<span>Today the business runs without you for</span>
+<b id="startDays">3 days</b>
+<span id="startNote">Most owners start here. Each tick adds days.</span>
+</div>
+<div class="qs">
+<label class="q">How many people work for you?
+<input id="qStaff" type="number" inputmode="numeric" min="0" step="1"></label>
+<label class="q">How long have you been trading? (years)
+<input id="qYears" type="number" inputmode="numeric" min="0" step="1"></label>
+</div>
+<p class="soft" id="storeNote"></p>
+</header>
+
+<div id="g0"></div>
+<div id="g1"></div>
+
+<section id="routes" data-name="Two ways to hand it on">
+<h2>Two ways to hand it on</h2>
+<p>An outside buyer pays on the day. Your staff pay over time, from profit. Same figures for both. The example uses a firm with 120,000 profit a year. Tax and contract rules depend on where you trade. Enter your own figures.</p>
+<div class="panel">
+<div class="grid2">
+<label class="q">Profit a year<input id="cProfit" type="number" inputmode="numeric" min="0"></label>
+<label class="q">Price<input id="cPrice" type="number" inputmode="numeric" min="0"></label>
+<label class="q">Staff route: years to pay<input id="cTerm" type="number" inputmode="decimal" min="1"></label>
+<label class="q">Bad case: profit drop %<input id="cDrop" type="number" inputmode="numeric" min="0" max="95"></label>
+<label class="q">Chance a deal falls through %<input id="cFail" type="number" inputmode="numeric" min="0" max="100"></label>
+<label class="q">Prep fee, manual<input id="cFeeM" type="number" inputmode="numeric" min="0"></label>
+<label class="q">Prep fee, AI reads first<input id="cFeeA" type="number" inputmode="numeric" min="0"></label>
+</div>
+<label class="toggle"><input id="cAI" type="checkbox"> AI reads the contracts first</label>
+<label class="toggle"><input id="cBad" type="checkbox"> Show the profit drop in the headline</label>
+<p class="headline" id="headline"></p>
+</div>
+
+<div class="panel">
+<h3>Outside sale</h3>
+<div class="verdict" id="vOut"></div>
+<div class="cases" id="casesOut"></div>
+</div>
+
+<div class="panel">
+<h3>Staff buy it over time</h3>
+<div class="verdict" id="vStaff"></div>
+<div class="cases" id="casesStaff"></div>
+</div>
+
+<div class="panel">
+<h3>Contract review: with and without AI</h3>
+<p class="soft" id="aiNote"></p>
+<table>
+<thead><tr><th></th><th>Base: deal completes</th><th>Bad: deal falls through</th></tr></thead>
+<tbody id="aiBody"></tbody>
+</table>
+<p class="soft" style="margin-top:10px">A person still reviews: your accountant reads every flagged clause and signs off. You confirm who holds each customer. A solicitor checks what a clause means where you trade. If AI misses a clause, that review is the catch.</p>
+</div>
+
+<div class="panel">
+<h3>Formulas</h3>
+<pre class="f" id="formulas"></pre>
+</div>
+<p class="noprint"><button class="btn" id="clearFig" type="button" style="width:100%">Clear figures</button></p>
+</section>
+
+<div id="g2"></div>
+<div id="g3"></div>
+
+<section id="done" data-name="Send it on">
+<h2>Send it on</h2>
+<div id="table" aria-hidden="true">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<rect x="48" y="44" width="110" height="34" rx="4" fill="#c9b48e" stroke="#1e1c19" stroke-width="1.5"/>
+<rect x="14" y="48" width="22" height="26" rx="3" fill="none" stroke="#8a5a14" stroke-width="2.5"/>
+<circle id="owner" class="pp" cx="25" cy="61" r="8" fill="#1e1c19"/>
+<g fill="none" stroke="#1e1c19" stroke-width="1.5">
+<rect x="68" y="16" width="20" height="18" rx="3"/><rect x="118" y="16" width="20" height="18" rx="3"/>
+<rect x="68" y="88" width="20" height="18" rx="3"/><rect x="118" y="88" width="20" height="18" rx="3"/>
+</g>
+<g fill="#2d6a3a">
+<circle id="p0" class="pp hide" cx="78" cy="25" r="7"/><circle id="p1" class="pp hide" cx="128" cy="25" r="7"/>
+<circle id="p2" class="pp hide" cx="78" cy="97" r="7"/><circle id="p3" class="pp hide" cx="128" cy="97" r="7"/>
+</g>
+</svg>
+</div>
+<p id="endline">Each finished group fills a seat.</p>
+<p>Send the list to your accountant as plain text. It reads on a phone. Nothing is stored anywhere but this device.</p>
+<div class="btns noprint">
+<a class="btn main" id="mail" href="mailto:">Send to my accountant</a>
+<button class="btn" id="copy" type="button">Copy as text</button>
+<button class="btn" id="print" type="button">Print</button>
+<button class="btn" id="clearTicks" type="button">Clear ticks</button>
+</div>
+<p id="status" aria-live="polite"></p>
+</section>
+</main>
+
+<footer>
+<p>Front-end engineer: the copy, written first, the four groups, 56px rows and the bottom bar. Creative coder: the table and the empty chair at the end. Retiring owner: people first, the two questions, the send-to-accountant button and the words kept off the page. Clockwork beetle: the days counter, the staff route beside the outside sale, and the bad case on both.</p>
+<p>This is a planning aid. It is not legal, tax or financial advice. Figures depend on local rules. Check them with your accountant.</p>
+<p>Published by OuterHaven Advisory.</p>
+</footer>
+
+<div class="bar noprint">
+<div class="info"><div id="barName">Start</div><div id="barDays">Runs without you: 3 days</div></div>
+<button id="next" type="button">Next</button>
+</div>
+
+<script>
+(function(){
+var BASE_DAYS=3,LIMIT=10,CAP=0.7,KEY='handover-v1';
+var G=[
+{name:'The people',intro:'Start here. Your staff are why the place works.',items:[
+['Staff list with roles and start dates',6],
+['Every employment contract, signed copy',5],
+['Notice terms that change on a sale',7],
+['Who holds each big customer',12],
+['Who knows the old machines, and how',10],
+['Pay, pension and holiday owed per person',4],
+['Who can run the place for a week',14],
+['Written handover notes for your own tasks',15]]},
+{name:'The money',intro:'What a buyer\u2019s accountant asks for first.',items:[
+['Three years of accounts',3],
+['This year\u2019s management figures',4],
+['Debts, loans and personal guarantees',6],
+['Tax filings and anything still open',3],
+['Customer list with what each spends',5],
+['Bank access for a second signatory',9],
+['Monthly bills and when they fall due',7],
+['Stock count and how it is valued',3]]},
+{name:'The name',intro:'What keeps the name on the door worth something.',items:[
+['Who owns the trading name',2],
+['Website, domain and logins',4],
+['Trade marks or registrations, if any',2],
+['Reviews and complaints from the last year',2],
+['Customer terms and price list',4],
+['Licences and permits the trade needs',5],
+['Insurance policies and renewal dates',4],
+['The story of the firm on one page',1]]},
+{name:'The keys',intro:'What lets someone else open up on Monday.',items:[
+['Lease or deeds for the premises',5],
+['Clauses that bite if the owner changes',6],
+['Key supplier contacts written down',8],
+['Supplier contracts and their end dates',4],
+['Equipment list with service records',6],
+['Alarm codes, keys and who holds them',5],
+['Passwords in a shared store, not your head',5],
+['Who to ring when something breaks',7]]}
+];
+var DEF={t:{},q:{staff:14,years:31},c:{profit:120000,price:400000,term:5,drop:30,fail:33,feeM:15000,feeA:4000,ai:true,bad:false}};
+var S=JSON.parse(JSON.stringify(DEF)),stored=true;
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.t)S.t=o.t;if(o&&o.q)S.q=o.q;if(o&&o.c)S.c=o.c;}}catch(e){stored=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){stored=false;note()}}
+function note(){document.getElementById('storeNote').textContent=stored?'Ticks and figures stay on this device only.':'Storage is blocked here. The page works, but ticks will not be kept after you close it.'}
+function $(id){return document.getElementById(id)}
+function fmt(n){return Math.round(n).toLocaleString('en-GB')}
+function f1(n){return (Math.round(n*10)/10).toLocaleString('en-GB')}
+function pct(x){return Math.round(x*100)+'%'}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* render groups */
+var secs=[];
+G.forEach(function(g,gi){
+var h='<section id="s'+gi+'" data-name="'+g.name+'"><div class="ghead"><h2>'+g.name+'</h2><span class="prog" id="pr'+gi+'"></span></div><p class="soft" id="in'+gi+'">'+g.intro+'</p><ul class="items">';
+g.items.forEach(function(it,ii){var id=gi+'-'+ii;
+h+='<li><label class="row"><input type="checkbox" data-id="'+id+'" data-days="'+it[1]+'"'+(S.t[id]?' checked':'')+'><span class="txt">'+esc(it[0])+'</span><span class="d">+'+it[1]+' days</span></label></li>';});
+$('g'+gi).innerHTML=h+'</ul></section>';
+});
+['s0','s1','routes','s2','s3','done'].forEach(function(id){secs.push($(id))});
+
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.id){if(t.checked)S.t[t.dataset.id]=1;else delete S.t[t.dataset.id];save();ticks();}});
+
+function days(){var d=BASE_DAYS;document.querySelectorAll('input[data-id]').forEach(function(c){if(c.checked)d+=+c.dataset.days});return d}
+function ticks(){
+var d=days(),all=0;
+$('startDays').textContent=d+(d===1?' day':' days');
+$('startNote').textContent=d===BASE_DAYS?'Most owners start here. Each tick adds days.':'Up from '+BASE_DAYS+' days. Each tick adds more.';
+$('barDays').textContent='Runs without you: '+d+' days';
+G.forEach(function(g,gi){var n=0;g.items.forEach(function(it,ii){if(S.t[gi+'-'+ii])n++});
+$('pr'+gi).textContent=n+' of '+g.items.length;$('p'+gi).classList.toggle('hide',n<g.items.length);if(n===g.items.length)all++;});
+$('owner').classList.toggle('hide',all===4);
+$('endline').textContent=all===4?'The next person can sit here.':all+' of 4 groups done. Each finished group fills a seat.';
+links();
+}
+
+/* questions */
+function qs(){
+var st=parseInt($('qStaff').value,10),yr=parseInt($('qYears').value,10);
+S.q={staff:isNaN(st)?'':st,years:isNaN(yr)?'':yr};
+var a=[];if(!isNaN(st))a.push(st+(st===1?' person.':' people.'));if(!isNaN(yr))a.push(yr+(yr===1?' year.':' years.'));
+$('lede').textContent=(a.length?a.join(' ')+' ':'')+'32 documents in four groups. Tick what you already have. Plan for months, not a weekend.';
+$('in0').textContent='Start here. Your staff are why the place works.'+(!isNaN(st)&&st>0?' That is '+st+' contracts to read.':'');
+$('aiNote').textContent='AI reads '+(!isNaN(st)&&st>0?st+' staff contracts':'the staff contracts')+', the lease and supplier contracts, and flags every clause that changes when the owner changes. Manual prep is about 40 hours. With AI it is about 8 hours of review.';
+save();links();
+}
+$('qStaff').value=S.q.staff;$('qYears').value=S.q.years;
+['qStaff','qYears'].forEach(function(id){$(id).addEventListener('input',qs)});
+
+/* calculator */
+var F=['profit','price','term','drop','fail','feeM','feeA'],FI={profit:'cProfit',price:'cPrice',term:'cTerm',drop:'cDrop',fail:'cFail',feeM:'cFeeM',feeA:'cFeeA'};
+F.forEach(function(k){$(FI[k]).value=S.c[k];$(FI[k]).addEventListener('input',calc)});
+$('cAI').checked=S.c.ai;$('cBad').checked=S.c.bad;
+$('cAI').addEventListener('change',calc);$('cBad').addEventListener('change',calc);
+
+function cs(cls,k,inp,big,sub){return '<div class="case '+cls+'"><div class="k">'+k+'</div><div class="in">'+inp+'</div><div class="big">'+big+'</div><div>'+sub+'</div></div>'}
+var R=null;
+function calc(){
+F.forEach(function(k){var v=parseFloat($(FI[k]).value);S.c[k]=isNaN(v)?'':v});
+S.c.ai=$('cAI').checked;S.c.bad=$('cBad').checked;save();
+var c=S.c,P=c.price,Pr=c.profit,T=c.term,d=(c.drop||0)/100,q=(c.fail||0)/100,Fm=c.feeM||0,Fa=c.feeA||0,Fe=c.ai?Fa:Fm;
+if(!(P>0&&Pr>0&&T>0)||d>=1){R=null;
+['headline','vOut','vStaff','casesOut','casesStaff','aiBody'].forEach(function(id){$(id).innerHTML=''});
+$('headline').textContent='Enter profit, price and years to pay to see both routes.';$('formulas').textContent=formulas();links();return;}
+var pay=P/T,share=pay/Pr,payB=pay*(1-d),yB=T/(1-d),payG=pay*1.1,yG=T/1.1,wt=P*(1-q)-Fe;
+var oneIn=q>0?Math.round(1/q):0;
+R={P:P,Pr:Pr,T:T,d:d,q:q,Fe:Fe,pay:pay,payB:payB,yB:yB,share:share};
+/* headline */
+$('headline').textContent=c.bad?
+'Profit down '+pct(d)+': outside sale pays '+fmt(P-Fe)+' on the day if it completes'+(q>0?', and about one deal in '+oneIn+' falls through':'')+'. Staff route pays '+fmt(payB)+' a year for '+f1(yB)+' years.':
+'Outside sale pays '+fmt(P-Fe)+' on the day if it completes. Staff route pays '+fmt(pay)+' a year for '+f1(T)+' years.';
+/* outside */
+var vo=$('vOut');
+if(c.ai){var n=Fe>0?Math.floor(Fm/Fe):0;vo.className='verdict';
+vo.textContent='Holds in the bad case. A failed deal costs '+fmt(Fe)+' and you still own the business. You could lose '+n+' deal'+(n===1?'':'s')+' before the fees reach one manual prep of '+fmt(Fm)+'. Weighted by the chance of failure: '+fmt(wt)+'.';}
+else{vo.className='verdict no';
+vo.textContent='Safer setting first: let AI read the contracts, so a failed deal loses about '+fmt(Fa)+'. As set, a failed deal loses '+fmt(Fm)+' and you still own the business. Weighted by the chance of failure: '+fmt(wt)+'.';}
+$('casesOut').innerHTML=
+cs('bad','Bad','Deal falls through. Fee '+fmt(Fe)+'.','0 received',fmt(Fe)+' lost. Start again.')+
+cs('base','Base','Completes at '+fmt(P)+'.',fmt(P-Fe),'on the day, after fees.')+
+cs('good','Good','Second buyer. Price +10%: '+fmt(P*1.1)+'.',fmt(P*1.1-Fe),'on the day, after fees.');
+/* staff */
+var vs=$('vStaff');
+if(share>CAP){var Ts=Math.ceil(P/(CAP*Pr));vs.className='verdict no';
+vs.textContent='Safer setting first: '+Ts+' years at '+fmt(P/Ts)+' a year. Does not hold at these figures. Over '+f1(T)+' years the payments take '+pct(share)+' of profit, which leaves too little to run the place.';}
+else if(yB>LIMIT){var Tm=Math.floor(LIMIT*(1-d));vs.className='verdict no';
+if(Tm<1)vs.textContent='Safer setting first: the outside sale. With profit down '+pct(d)+', payments run past '+LIMIT+' years on any term.';
+else if(P/Tm/Pr<=CAP)vs.textContent='Safer setting first: '+Tm+' years at '+fmt(P/Tm)+' a year. The bad case then ends by '+f1(Tm/(1-d))+' years. As set, it runs to '+f1(yB)+' years.';
+else vs.textContent='Safer setting first: a price near '+fmt(CAP*Pr*Tm)+' over '+Tm+' years. As set, the bad case runs to '+f1(yB)+' years.';}
+else{vs.className='verdict';
+vs.textContent='Holds in the bad case. Payments keep coming at '+fmt(payB)+' a year. The term stretches from '+f1(T)+' to '+f1(yB)+' years. It holds until profit falls by '+pct(1-T/LIMIT)+'. Past that, payments run beyond '+LIMIT+' years.';}
+$('casesStaff').innerHTML=
+cs('bad','Bad','Profit −'+pct(d)+': '+fmt(Pr*(1-d))+'.',fmt(payB)+' a year',f1(yB)+' years to be paid.')+
+cs('base','Base','Profit '+fmt(Pr)+'. '+f1(T)+' years.',fmt(pay)+' a year',f1(T)+' years to be paid.')+
+cs('good','Good','Profit +10%: '+fmt(Pr*1.1)+'.',fmt(payG)+' a year',f1(yG)+' years to be paid.');
+$('casesStaff').insertAdjacentHTML('afterend','');
+/* ai table */
+$('aiBody').innerHTML=
+'<tr><td>Manual prep, about 40 hours</td><td>'+fmt(Fm)+' paid from the sale</td><td>'+fmt(Fm)+' lost</td></tr>'+
+'<tr><td>AI reads first, about 8 hours of review</td><td>'+fmt(Fa)+' paid from the sale</td><td>'+fmt(Fa)+' lost</td></tr>'+
+'<tr><td><b>Difference</b></td><td><b>'+fmt(Fm-Fa)+'</b></td><td><b>'+fmt(Fm-Fa)+'</b></td></tr>';
+$('formulas').textContent=formulas();
+links();
+}
+function formulas(){return [
+'Outside, completes   = price − prep fee',
+'Outside, falls through = 0 received, prep fee lost',
+'Weighted             = price × (1 − chance) − prep fee',
+'Staff payment a year = price ÷ years × (case profit ÷ profit)',
+'Years to be paid     = price ÷ payment a year',
+'Share of profit      = payment ÷ profit, kept at or under 70%',
+'Holds until profit falls by = 1 − years ÷ '+LIMIT,
+'Failed deals before fees reach one manual prep = manual fee ÷ AI fee, rounded down',
+'Bad case: profit drop as entered. Good case: profit or price +10%.'].join('\n')}
+
+$('clearFig').addEventListener('click',function(){F.forEach(function(k){$(FI[k]).value=''});calc()});
+
+/* text export */
+function text(){
+var L=['THE HANDOVER FILE'];
+var a=[];if(S.q.staff!=='')a.push(S.q.staff+' people');if(S.q.years!=='')a.push(S.q.years+' years trading');if(a.length)L.push(a.join(', '));
+L.push('Runs without the owner today: '+days()+' days','');
+G.forEach(function(g,gi){var n=0,rows=[];g.items.forEach(function(it,ii){var on=S.t[gi+'-'+ii];if(on)n++;rows.push((on?'[x] ':'[ ] ')+it[0])});
+L.push(g.name.toUpperCase()+' ('+n+' of 8)');L=L.concat(rows);L.push('')});
+if(R){L.push('TWO ROUTES (profit '+fmt(R.Pr)+', price '+fmt(R.P)+')',
+'Outside sale: '+fmt(R.P-R.Fe)+' on the day. If it falls through: '+fmt(R.Fe)+' lost.',
+'Staff route: '+fmt(R.pay)+' a year for '+f1(R.T)+' years. Profit down '+pct(R.d)+': '+fmt(R.payB)+' a year for '+f1(R.yB)+' years.',
+'Prep fee used: '+fmt(R.Fe)+(S.c.ai?' (AI reads contracts, you review and sign off)':' (manual)'),'');}
+L.push('Figures depend on local tax and contract rules. Please check them.');
+return L.join('\n');
+}
+function links(){try{$('mail').href='mailto:?subject='+encodeURIComponent('Handover file')+'&body='+encodeURIComponent(text())}catch(e){}}
+$('copy').addEventListener('click',function(){var t=text(),ok=function(){$('status').textContent='Copied.'};
+try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);return}}catch(e){}fb();
+function fb(){try{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');document.body.removeChild(x);ok()}catch(e){$('status').textContent='Copy is blocked here. Use Print or Send.'}}});
+$('print').addEventListener('click',function(){window.print()});
+$('clearTicks').addEventListener('click',function(){S.t={};document.querySelectorAll('input[data-id]').forEach(function(c){c.checked=false});save();ticks();$('status').textContent='Ticks cleared.'});
+
+/* bottom bar */
+var cur=-1;
+function where(){var y=window.innerHeight*0.35,i=-1;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=y)i=k});
+if(i===cur)return;cur=i;$('barName').textContent=i<0?'Start':secs[i].dataset.name;
+$('next').textContent=i>=secs.length-1?'To top':'Next: '+secs[i+1].dataset.name.replace('Two ways to hand it on','Two ways');}
+var tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;where()})},{passive:true});
+$('next').addEventListener('click',function(){var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,b=rm?'auto':'smooth';
+if(cur>=secs.length-1)window.scrollTo({top:0,behavior:b});else secs[cur+1].scrollIntoView({behavior:b,block:'start'});});
+
+note();qs();calc();ticks();where();
+})();
+</script>
+</body>
+</html>
