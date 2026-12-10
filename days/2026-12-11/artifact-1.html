@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry Fit: investor meeting prep sheet</title>
+<style>
+:root{
+  --paper:#f4efe5;--card:#fffdf8;--ink:#2a241d;--soft:#6b5f50;--oak:#8f6130;
+  --line:#d6c8b0;--red:#b3261e;--green:#3e6a44;--amber:#9a6a12;--shade:#efe6d6;
+}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 40px}
+.serif{font-family:ui-serif,Georgia,"Times New Roman",serif}
+.num,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+h1{font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:2.4rem;line-height:1.05;margin:0}
+h2{font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:1.3rem;margin:0 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 8px}
+.sub{color:var(--soft);margin-top:6px;max-width:640px}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.mark{display:inline-block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--oak);font-weight:600;margin-bottom:4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;margin:12px 0;position:relative}
+section.joint{border-left:6px solid var(--oak)}
+.step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--oak);color:var(--oak);font-weight:700;margin-right:8px;font-size:.85rem;vertical-align:middle}
+.strip{background:var(--ink);color:#f7f1e6;border-radius:4px;padding:12px 14px;margin:10px 0}
+.strip strong{color:#ffd9a0}
+.strip .f{color:#c9bca6;font-size:.78rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px}
+label small{display:block;font-weight:400;color:var(--soft)}
+input,textarea{width:100%;font:inherit;padding:7px 8px;border:1px solid #b9a98e;border-radius:3px;background:#fff;color:var(--ink)}
+input[type=number]{font-family:ui-monospace,Menlo,Consolas,monospace}
+input:focus,textarea:focus,button:focus{outline:2px solid var(--oak);outline-offset:1px}
+textarea{font-size:.85rem;min-height:70px;resize:vertical}
+.qual{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.88rem;padding:7px 12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:3px;cursor:pointer}
+button.main{background:var(--ink);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;color:var(--soft);margin-top:6px}
+.note{font-size:.82rem;color:var(--soft)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.chk{border:1px solid var(--line);padding:8px 10px;border-radius:3px}
+.chk b{display:block;font-size:.95rem}
+.pass{border-left:5px solid var(--green)}
+.fail{border-left:5px solid var(--red)}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pass .tag{color:var(--green)}.fail .tag{color:var(--red)}
+.verdict{font-family:ui-serif,Georgia,serif;font-size:1.35rem;margin:10px 0 4px}
+.verdict.no{color:var(--red)}.verdict.yes{color:var(--green)}
+svg{width:100%;height:auto;display:block}
+.sheet{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+ol.agenda{margin:0;padding-left:20px}
+ol.agenda li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace}
+thead th{border-bottom:2px solid var(--ink);font-size:.78rem}
+.scroll{overflow-x:auto}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.case{border:1px solid var(--line);border-radius:3px;padding:8px}
+.case h3{font-size:.9rem}
+.case.bad{background:#fbefec}.case.good{background:#eef3ec}
+.case dl{margin:0;font-size:.8rem}
+.case dt{color:var(--soft)}
+.case dd{margin:0 0 4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.case .in{border-bottom:1px dashed var(--line);padding-bottom:4px;margin-bottom:4px}
+.hold{margin-top:10px;padding:8px 10px;border-radius:3px;font-size:.92rem}
+.hold.ok{background:#e7efe4;border:1px solid #b9cdb3}
+.hold.no{background:#f6e3df;border:1px solid #dfb5ad}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:600}
+.credits{font-size:.78rem;color:var(--soft);margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+footer{font-size:.78rem;color:var(--soft);margin-top:8px}
+.hint{font-size:.8rem;color:var(--red)}
+.muted{opacity:.45}
+@media (max-width:620px){
+  h1{font-size:1.9rem}
+  .sheet,.checks{grid-template-columns:1fr}
+  .grid5{grid-template-columns:repeat(3,1fr)}
+  .case{padding:6px}.case dl{font-size:.72rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .strip,.chk,.case{transition:background-color .2s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  html{font-size:9.5px}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .noprint,details,.btns{display:none!important}
+  section{border:1px solid #999;margin:5px 0;padding:6px;break-inside:avoid}
+  .strip{background:#fff;color:#000;border:1px solid #000}
+  .strip strong{color:#000}
+  .case.bad,.case.good{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="mark">Investor meeting prep sheet</span>
+  <h1>Dry Fit</h1>
+  <p class="sub">Fit the joints before the glue. Two checks run first: their cheques against your minimum, and their record in your strategy. Fail either, and you send the deck. Pass both, and you get a four-line agenda and six numbers to bring.</p>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<section class="joint noprint" id="s1">
+  <h2><span class="step">1</span>Three inputs</h2>
+  <div class="grid">
+    <div><label for="target">Fund target (€m)</label><input id="target" type="number" step="1" min="0"></div>
+    <div><label for="min">Minimum cheque (€m)</label><input id="min" type="number" step="0.5" min="0"></div>
+    <div><label for="inv">Investor name</label><input id="inv" type="text"></div>
+  </div>
+  <div class="qual">
+    <div class="grid">
+      <div><label for="monthsIn">Months into the raise</label><input id="monthsIn" type="number" step="1" min="0"></div>
+      <div><label for="hoursSoFar">Partner hours spent so far</label><input id="hoursSoFar" type="number" step="10" min="0"></div>
+    </div>
+  </div>
+  <div class="btns">
+    <button type="button" id="exPass">Worked example: pension fund</button>
+    <button type="button" id="exFail">Worked example: Swiss family office</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+</section>
+
+<section class="joint noprint" id="s2">
+  <h2><span class="step">2</span>Their last five cheques</h2>
+  <p class="note">An AI tool reads public filings and board minutes and returns the last five commitments with source links. A person checks each figure. Copy the prompt, paste the answer here.</p>
+  <textarea id="prompt" readonly aria-label="Lookup prompt"></textarea>
+  <div class="btns" style="margin-top:6px"><button type="button" id="copy">Copy prompt</button><span class="note" id="copied"></span></div>
+  <div class="grid5" style="margin-top:10px">
+    <div><label for="c1">Cheque 1 (€m)</label><input id="c1" type="number" step="0.5" min="0"></div>
+    <div><label for="c2">Cheque 2</label><input id="c2" type="number" step="0.5" min="0"></div>
+    <div><label for="c3">Cheque 3</label><input id="c3" type="number" step="0.5" min="0"></div>
+    <div><label for="c4">Cheque 4</label><input id="c4" type="number" step="0.5" min="0"></div>
+    <div><label for="c5">Cheque 5</label><input id="c5" type="number" step="0.5" min="0"></div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div><label for="strat">Commitments to your strategy<small>Last 3 years</small></label><input id="strat" type="number" step="1" min="0"></div>
+    <div><label for="src">Sources<small>Links or documents read</small></label><input id="src" type="text"></div>
+    <div><label for="ir">IR sign-off<small>Name of the person who checked</small></label><input id="ir" type="text" placeholder="Required to print"></div>
+  </div>
+</section>
+
+<section class="joint" id="s3">
+  <h2><span class="step">3</span>The dry fit</h2>
+  <div id="chequeLine"></div>
+  <div class="checks" id="checks"></div>
+  <div id="verdict"></div>
+  <div class="f">Check 1: median(last five cheques) ≥ minimum cheque. Check 2: commitments to your strategy in the last 3 years ≥ 1.</div>
+</section>
+
+<section class="joint" id="s4">
+  <h2><span class="step">4</span>The sheet</h2>
+  <div class="sheet" id="sheet"></div>
+  <div class="btns">
+    <button type="button" class="main" id="print" disabled>Print one page</button>
+    <span class="hint" id="printHint">Add the IR sign-off name to print.</span>
+  </div>
+</section>
+
+<section id="s5">
+  <h2>The raise in three cases</h2>
+  <p class="note">The filter runs for the whole raise, month after month. These cases show what it does to partner hours and to first close.</p>
+  <div class="cases" id="cases"></div>
+  <div id="hold"></div>
+  <div class="f">Commitments = round(first meetings × conversion). Capital = commitments × average cheque. Partner hours without filter = first meetings × hours per meeting. With filter = first meetings × (1 − share filtered out) × hours per meeting. Fee time lost = target × fee rate × months slipped ÷ 12.</div>
+</section>
+
+<section id="s6">
+  <h2>Usual path and anchor shortcut</h2>
+  <p class="note">Same inputs. One anchor LP commits early in exchange for a share of the GP's carry.</p>
+  <div class="scroll"><table id="anchorTbl"></table></div>
+  <p id="anchorNote" style="margin-top:8px"></p>
+  <div class="f">Anchor meetings needed = min(pipeline, ceil((target − anchor) ÷ (conversion × average cheque))). Carry given up = target × (gross multiple − 1) × carry rate × anchor share of carry. Anchor walks at month 4: 4 months added to the bad-case slip, no carry owed.</div>
+</section>
+
+<section id="s7" class="noprint">
+  <h2>The cheque lookup, with and without AI</h2>
+  <div class="scroll"><table id="aiTbl"></table></div>
+  <p class="note" style="margin-top:8px">A person still reviews: each cheque figure against its source link, the strategy count, and the agenda wording. The IR head signs. The print button stays off until that name is entered.</p>
+  <div class="f">Without AI = investors × minutes by hand ÷ 60. With AI = investors × minutes with AI ÷ 60. Bad case: records are messy. By hand takes 1.5× as long. With AI, the share of records the tool misses is read by hand.</div>
+</section>
+
+<section class="noprint">
+  <details>
+    <summary>Raise assumptions</summary>
+    <p class="note" style="margin-top:6px">Base-case figures. The bad case halves conversion and slips the close 6 months. The good case raises conversion by a quarter and the average cheque by a tenth. First close size, fee terms, and carry come from your fund documents and local rules. Enter your own.</p>
+    <div class="grid">
+      <div><label for="meetings">First meetings in pipeline</label><input id="meetings" type="number" step="1" min="0"></div>
+      <div><label for="conv">Conversion (%)</label><input id="conv" type="number" step="0.5" min="0"></div>
+      <div><label for="avg">Average commitment (€m)</label><input id="avg" type="number" step="0.5" min="0"></div>
+      <div><label for="hrs">Partner hours per meeting<small>Meeting, travel, prep</small></label><input id="hrs" type="number" step="0.5" min="0"></div>
+      <div><label for="rate">Partner hour (€)</label><input id="rate" type="number" step="10" min="0"></div>
+      <div><label for="share">Meetings the filter removes (%)</label><input id="share" type="number" step="1" min="0" max="100"></div>
+      <div><label for="monthsLeft">Months left in the raise</label><input id="monthsLeft" type="number" step="1" min="0"></div>
+      <div><label for="firstClose">First close size (€m)</label><input id="firstClose" type="number" step="5" min="0"></div>
+      <div><label for="fee">Management fee (%)</label><input id="fee" type="number" step="0.1" min="0"></div>
+      <div><label for="offset">Fee offset (%)</label><input id="offset" type="number" step="5" min="0"></div>
+      <div><label for="prior">Prior fund net multiple (x)</label><input id="prior" type="number" step="0.1" min="0"></div>
+      <div><label for="anchor">Anchor commitment (€m)</label><input id="anchor" type="number" step="5" min="0"></div>
+      <div><label for="anchorCarry">Anchor share of GP carry (%)</label><input id="anchorCarry" type="number" step="1" min="0"></div>
+      <div><label for="carryRate">Carry rate (%)</label><input id="carryRate" type="number" step="1" min="0"></div>
+      <div><label for="gross">Gross multiple (x)</label><input id="gross" type="number" step="0.1" min="0"></div>
+      <div><label for="manualMin">Lookup by hand (min per investor)</label><input id="manualMin" type="number" step="5" min="0"></div>
+      <div><label for="aiMin">Lookup with AI and review (min)</label><input id="aiMin" type="number" step="1" min="0"></div>
+      <div><label for="miss">Records AI misses, bad case (%)</label><input id="miss" type="number" step="5" min="0" max="100"></div>
+    </div>
+  </details>
+</section>
+
+<p class="note">This page does arithmetic on figures you enter. It is not investment, legal, or tax advice.</p>
+
+<div class="credits">
+  Furniture maker: the two checks before the agenda, and the send-the-deck result. Stand-up comedian: three inputs, four agenda lines, the 30-second test. Fund manager raising capital: the Cheque Line, the priced hours at the top, the anchor row. The Trickster: the agenda opens with the investor's limits, and the bad case runs under every result. The Trickster wanted the ask in minute five. It stays last. That point is still disputed.
+</div>
+<footer>Published by OuterHaven Advisory.</footer>
+
+</div>
+<script>
+(function(){
+var KEY='dryfit-v1';
+var TEXT=['inv','src','ir'];
+var NUMS=['target','min','monthsIn','hoursSoFar','c1','c2','c3','c4','c5','strat','meetings','conv','avg','hrs','rate','share','monthsLeft','firstClose','fee','offset','prior','anchor','anchorCarry','carryRate','gross','manualMin','aiMin','miss'];
+var BASE={meetings:140,conv:16,avg:11,hrs:6,rate:400,share:60,monthsLeft:9,firstClose:100,fee:2,offset:100,prior:1.8,anchor:50,anchorCarry:10,carryRate:20,gross:2,manualMin:60,aiMin:10,miss:40};
+var EX_PASS=Object.assign({},BASE,{target:250,min:10,inv:'Example pension fund (fictional)',c1:15,c2:20,c3:12,c4:25,c5:18,strat:2,src:'Board minutes 2024 to 2026; annual report 2025',ir:'',monthsIn:5,hoursSoFar:620});
+var EX_FAIL=Object.assign({},BASE,{target:250,min:10,inv:'Swiss family office (example)',c1:3,c2:4,c3:2,c4:5,c5:3,strat:1,src:'Press notes 2023 to 2026',ir:'',monthsIn:5,hoursSoFar:620});
+
+function $(id){return document.getElementById(id);}
+function n(id){var x=parseFloat($(id).value);return isFinite(x)?x:0;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function m(x){if(!isFinite(x))return '–';var r=Math.round(x*10)/10;return '€'+(r%1===0?r.toFixed(0):r.toFixed(1))+'m';}
+function e(x){if(!isFinite(x))return '–';return '€'+Math.round(x).toLocaleString('en-GB');}
+function h(x){if(!isFinite(x))return '–';return Math.round(x).toLocaleString('en-GB')+' h';}
+function pct(x){var r=Math.round(x*10)/10;return (r%1===0?r.toFixed(0):r.toFixed(1))+'%';}
+function median(a){if(!a.length)return 0;var s=a.slice().sort(function(p,q){return p-q;});var k=Math.floor(s.length/2);return s.length%2?s[k]:(s[k-1]+s[k])/2;}
+
+function fill(o){
+  TEXT.concat(NUMS).forEach(function(k){ if($(k)) $(k).value=(o[k]===undefined?'':o[k]); });
+}
+function save(){
+  var o={};TEXT.concat(NUMS).forEach(function(k){o[k]=$(k).value;});
+  try{localStorage.setItem(KEY,JSON.stringify(o));}catch(err){}
+}
+function load(){
+  try{var s=localStorage.getItem(KEY);if(s){fill(JSON.parse(s));return true;}}catch(err){}
+  return false;
+}
+
+function render(){
+  var target=n('target'),min=n('min'),inv=$('inv').value.trim()||'this investor';
+  var monthsIn=n('monthsIn'),hoursSoFar=n('hoursSoFar');
+  var cheques=['c1','c2','c3','c4','c5'].map(n).filter(function(x){return x>0;});
+  var strat=n('strat');
+  var meetings=n('meetings'),conv=n('conv'),avg=n('avg'),hrs=n('hrs'),rate=n('rate'),share=Math.min(100,Math.max(0,n('share')))/100;
+  var monthsLeft=n('monthsLeft'),firstClose=n('firstClose'),fee=n('fee'),offset=n('offset'),prior=n('prior');
+  var anchor=n('anchor'),anchorCarry=n('anchorCarry'),carryRate=n('carryRate'),gross=n('gross');
+  var manualMin=n('manualMin'),aiMin=n('aiMin'),miss=Math.min(100,Math.max(0,n('miss')))/100;
+
+  // prompt
+  $('prompt').value='From public filings, annual reports, and pension board minutes, list the last five fund commitments made by '+inv+'. For each: amount in euros, fund name, fund strategy, date, and a source link. Then count how many commitments in the last 3 years went to my strategy: [your strategy].';
+
+  // strip
+  var perMonth=monthsIn>0?hoursSoFar/monthsIn:0;
+  var burned=hoursSoFar*share, ahead=perMonth*monthsLeft*share;
+  $('strip').innerHTML='Already spent below the '+m(min)+' line: <strong>'+h(burned)+'</strong>, '+e(burned*rate)+'.<br>At this rate, the next '+monthsLeft+' months cost <strong>'+h(ahead)+'</strong> of partner time below your line: <strong>'+e(ahead*rate)+'</strong> at '+e(rate)+' an hour.'+
+    '<div class="f">Below the line = hours so far × share filtered out ('+pct(share*100)+'). Next months = (hours so far ÷ months in) × months left × share filtered out.</div>';
+
+  // cheque line
+  var top=Math.max(min*2,(cheques.length?Math.max.apply(null,cheques):0)*1.15,1);
+  var W=600,L=24,R=576,Y=46;
+  function X(v){return L+(R-L)*Math.min(v,top)/top;}
+  var svg='<svg viewBox="0 0 600 96" role="img" aria-label="Cheque Line: last five cheques against the minimum">';
+  svg+='<rect x="'+L+'" y="'+(Y-6)+'" width="'+(R-L)+'" height="12" fill="#efe6d6" stroke="#b9a98e"/>';
+  svg+='<rect x="'+L+'" y="'+(Y-6)+'" width="'+(X(min)-L)+'" height="12" fill="#f2d9d3"/>';
+  svg+='<line x1="'+X(min)+'" y1="10" x2="'+X(min)+'" y2="82" stroke="#b3261e" stroke-width="3"/>';
+  svg+='<text x="'+(X(min)+5)+'" y="20" font-size="12" fill="#b3261e" font-family="system-ui,sans-serif">Minimum '+m(min)+'</text>';
+  cheques.forEach(function(c,i){
+    var ok=c>=min;
+    svg+='<circle cx="'+X(c)+'" cy="'+Y+'" r="8" fill="'+(ok?'#3e6a44':'#b3261e')+'" stroke="#fff" stroke-width="2"/>';
+    svg+='<text x="'+X(c)+'" y="'+(i%2?92:74)+'" font-size="11" text-anchor="middle" fill="#2a241d" font-family="ui-monospace,Menlo,monospace">'+m(c)+'</text>';
+  });
+  svg+='<text x="'+L+'" y="20" font-size="12" fill="#6b5f50" font-family="system-ui,sans-serif">€0</text>';
+  svg+='<text x="'+R+'" y="20" font-size="12" text-anchor="end" fill="#6b5f50" font-family="system-ui,sans-serif">'+m(top)+'</text></svg>';
+  $('chequeLine').innerHTML='<h3>The Cheque Line: '+esc(inv)+'</h3>'+svg;
+
+  // checks
+  var med=median(cheques);
+  var p1=cheques.length>0&&med>=min, p2=strat>=1, pass=p1&&p2;
+  $('checks').innerHTML=
+    '<div class="chk '+(p1?'pass':'fail')+'"><span class="tag">'+(p1?'Fits':'Gap')+'</span><b>Cheque size</b>Median of last '+cheques.length+' cheques: '+m(med)+'. Minimum: '+m(min)+'.</div>'+
+    '<div class="chk '+(p2?'pass':'fail')+'"><span class="tag">'+(p2?'Fits':'Gap')+'</span><b>Track record</b>'+strat+' commitment'+(strat===1?'':'s')+' to your strategy in the last 3 years.</div>';
+  var perMeeting=hrs*rate;
+  $('verdict').innerHTML=pass
+    ?'<p class="verdict yes">Both joints fit. Take the meeting.</p><p class="note">The agenda and the numbers are below.</p>'
+    :'<p class="verdict no">Send the deck. Keep the afternoon.</p><p class="note">Each meeting costs '+hrs+' partner hours, '+e(perMeeting)+'. Send the deck with a line stating the '+m(min)+' minimum. Run the check again if their next cheque clears the line.</p>';
+
+  // sheet
+  var lo=cheques.length?Math.min.apply(null,cheques):0, hi=cheques.length?Math.max.apply(null,cheques):0;
+  var agenda=pass
+    ?'<ol class="agenda">'+
+      '<li><b>Their limits first.</b> Cheques of '+m(lo)+' to '+m(hi)+' against our '+m(min)+' minimum. Allocation window, strategy caps, who signs.</li>'+
+      '<li><b>Their record.</b> '+strat+' commitment'+(strat===1?'':'s')+' to this strategy in 3 years. What they needed to see each time.</li>'+
+      '<li><b>The fund.</b> Target '+m(target)+'. Prior fund net '+prior+'x. Strategy and team in five minutes.</li>'+
+      '<li><b>Next step.</b> Amount, first close date, minimum. The ask comes last.</li></ol>'
+    :'<ol class="agenda muted"><li>No meeting. Send the deck.</li><li>State the '+m(min)+' minimum in the cover note.</li><li>Log their next commitment when it is filed.</li><li>Check again then.</li></ol>';
+  var nums='<ol class="agenda'+(pass?'':' muted')+'">'+
+    '<li>Fund target: <span class="num">'+m(target)+'</span></li>'+
+    '<li>Minimum cheque: <span class="num">'+m(min)+'</span></li>'+
+    '<li>Their median cheque: <span class="num">'+m(med)+'</span></li>'+
+    '<li>First close size: <span class="num">'+m(firstClose)+'</span></li>'+
+    '<li>Fee and fee offset: <span class="num">'+fee+'% / '+offset+'%</span></li>'+
+    '<li>Prior fund net multiple: <span class="num">'+prior+'x</span></li></ol>'+
+    '<p class="note">Fee offset and first close come from your fund documents.</p>';
+  $('sheet').innerHTML='<div><h3>Agenda: '+esc(inv)+'</h3>'+agenda+'</div><div><h3>Six numbers to bring</h3>'+nums+'</div>'+
+    '<div class="note" style="grid-column:1/-1">Sources: '+esc($('src').value||'none entered')+'. IR sign-off: '+esc($('ir').value||'pending')+'.</div>';
+
+  var signed=$('ir').value.trim().length>0;
+  $('print').disabled=!signed;
+  $('printHint').textContent=signed?'':'Add the IR sign-off name to print.';
+
+  // cases
+  var C=[
+    {k:'bad',t:'Bad',conv:conv/2,avg:avg,slip:6},
+    {k:'base',t:'Base',conv:conv,avg:avg,slip:0},
+    {k:'good',t:'Good',conv:conv*1.25,avg:avg*1.1,slip:0}
+  ];
+  var html='';
+  C.forEach(function(c){
+    c.commits=Math.round(meetings*c.conv/100);
+    c.capital=c.commits*c.avg;
+    c.usualH=meetings*hrs;
+    c.filtH=meetings*(1-share)*hrs;
+    c.saved=c.usualH-c.filtH;
+    c.feeLost=target*fee/100*c.slip/12;
+    c.close=c.capital>=firstClose;
+    html+='<div class="case '+c.k+'"><h3>'+c.t+'</h3><dl>'+
+      '<div class="in"><dt>Conversion</dt><dd>'+pct(c.conv)+'</dd><dt>Average cheque</dt><dd>'+m(c.avg)+'</dd><dt>Close slips</dt><dd>'+c.slip+' months</dd></div>'+
+      '<dt>Commitments</dt><dd>'+c.commits+'</dd>'+
+      '<dt>Capital</dt><dd>'+m(c.capital)+' of '+m(target)+'</dd>'+
+      '<dt>First close '+m(firstClose)+'</dt><dd>'+(c.close?'Reached':'Missed')+'</dd>'+
+      '<dt>Partner hours, no filter</dt><dd>'+h(c.usualH)+'</dd>'+
+      '<dt>Partner hours, filter</dt><dd>'+h(c.filtH)+'</dd>'+
+      '<dt>Saved</dt><dd>'+h(c.saved)+', '+e(c.saved*rate)+'</dd>'+
+      '<dt>Fee time lost</dt><dd>'+m(c.feeLost)+'</dd></dl></div>';
+  });
+  $('cases').innerHTML=html;
+  var bad=C[0];
+  var survives=bad.close&&bad.filtH<=bad.usualH;
+  var floor=meetings*avg>0?firstClose/(meetings*avg)*100:0;
+  if(survives){
+    $('hold').innerHTML='<div class="hold ok"><b>The plan survives the bad case.</b> Capital reaches '+m(bad.capital)+' against a '+m(firstClose)+' first close, and the filter still saves '+h(bad.saved)+'. Limit: conversion can fall to '+pct(floor)+' before first close fails. The bad case sits at '+pct(bad.conv)+'.</div>';
+  }else{
+    var needM=(bad.conv/100*avg)>0?Math.ceil(firstClose/(bad.conv/100*avg)):0;
+    $('hold').innerHTML='<div class="hold no"><b>Safer setting first:</b> plan a first close of '+m(bad.capital)+' or less, or build the pipeline to '+needM+' first meetings. <br>The plan does not survive the bad case. At '+pct(bad.conv)+' conversion, capital reaches '+m(bad.capital)+' against a '+m(firstClose)+' first close.</div>';
+  }
+
+  // anchor
+  var carry=target*Math.max(0,gross-1)*carryRate/100*anchorCarry/100;
+  function need(cv){var per=cv/100*avg;return per>0?Math.min(meetings,Math.ceil(Math.max(0,target-anchor)/per)):meetings;}
+  var uB={cap:Math.min(target,C[1].capital),mo:0,hr:C[1].filtH,fl:0,cr:0};
+  var mA=need(conv);
+  var aB={cap:Math.min(target,anchor+Math.round(mA*conv/100)*avg),mo:0,hr:mA*(1-share)*hrs,fl:0,cr:carry};
+  var uX={cap:Math.min(target,bad.capital),mo:6,hr:bad.filtH,fl:target*fee/100*6/12,cr:0};
+  var aX={cap:Math.min(target,bad.capital),mo:10,hr:bad.filtH,fl:target*fee/100*10/12,cr:0};
+  function row(lbl,f){return '<tr><td>'+lbl+'</td><td class="n">'+f(uB)+'</td><td class="n">'+f(uX)+'</td><td class="n">'+f(aB)+'</td><td class="n">'+f(aX)+'</td></tr>';}
+  $('anchorTbl').innerHTML='<thead><tr><th></th><th class="n">Usual, base</th><th class="n">Usual, bad</th><th class="n">Anchor, base</th><th class="n">Anchor, bad (walks month 4)</th></tr></thead><tbody>'+
+    row('Inputs',function(o){return o===uB||o===aB?pct(conv)+', '+m(avg):pct(conv/2)+', '+m(avg);})+
+    row('Capital',function(o){return m(o.cap);})+
+    row('First close '+m(firstClose),function(o){return o.cap>=firstClose?'Reached':'Missed';})+
+    row('Months added',function(o){return o.mo;})+
+    row('Partner hours',function(o){return h(o.hr);})+
+    row('Fee time lost',function(o){return m(o.fl);})+
+    row('Carry given up',function(o){return m(o.cr);})+'</tbody>';
+  $('anchorNote').innerHTML='Anchor base saves '+h(uB.hr-aB.hr)+' of partner time and gives up '+m(carry)+' of carry at '+gross+'x gross. If the anchor walks, the raise loses 4 more months and '+m(aX.fl-uX.fl)+' of fee time, and owes no carry. '+(Math.min(uX.cap,aX.cap)>=firstClose?'Both paths reach first close in the bad case.':'Neither path reaches first close in the bad case. Use the safer setting above.');
+
+  // AI
+  var nB=meetings*manualMin/60, aIB=meetings*aiMin/60;
+  var nX=meetings*manualMin*1.5/60, aIX=meetings*aiMin/60+meetings*miss*manualMin/60;
+  $('aiTbl').innerHTML='<thead><tr><th></th><th class="n">Base</th><th class="n">Bad</th></tr></thead><tbody>'+
+    '<tr><td>Inputs</td><td class="n">'+meetings+' investors, '+manualMin+' / '+aiMin+' min</td><td class="n">by hand ×1.5, AI misses '+pct(miss*100)+'</td></tr>'+
+    '<tr><td>Without AI</td><td class="n">'+h(nB)+', '+e(nB*rate)+'</td><td class="n">'+h(nX)+', '+e(nX*rate)+'</td></tr>'+
+    '<tr><td>With AI and review</td><td class="n">'+h(aIB)+', '+e(aIB*rate)+'</td><td class="n">'+h(aIX)+', '+e(aIX*rate)+'</td></tr>'+
+    '<tr><td>Saved per raise</td><td class="n">'+h(nB-aIB)+'</td><td class="n">'+h(nX-aIX)+'</td></tr></tbody>';
+}
+
+function update(){render();save();}
+TEXT.concat(NUMS).forEach(function(k){ $(k).addEventListener('input',update); });
+$('exPass').addEventListener('click',function(){fill(EX_PASS);update();});
+$('exFail').addEventListener('click',function(){fill(EX_FAIL);update();});
+$('clear').addEventListener('click',function(){
+  var o=Object.assign({},BASE);['target','min','monthsIn','hoursSoFar','c1','c2','c3','c4','c5','strat'].forEach(function(k){o[k]='';});
+  o.inv='';o.src='';o.ir='';fill(o);update();
+});
+$('copy').addEventListener('click',function(){
+  var t=$('prompt');
+  function done(){$('copied').textContent='Copied.';}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();try{document.execCommand('copy');done();}catch(e){}});}
+    else{t.select();document.execCommand('copy');done();}
+  }catch(err){t.select();$('copied').textContent='Selected. Copy with your keyboard.';}
+});
+$('print').addEventListener('click',function(){window.print();});
+
+if(!load()) fill(EX_PASS);
+render();
+})();
+</script>
+</body>
+</html>

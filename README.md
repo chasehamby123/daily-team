@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-10: The Handover File
+### 2026-12-11: Dry Fit
 
-<a href="days/2026-12-10/"><img src="days/2026-12-10/team.png" alt="Team for 2026-12-10: Front-end engineer · Creative coder · Retiring owner with no successor · Clockwork beetle" width="100%"></a>
+<a href="days/2026-12-11/"><img src="days/2026-12-11/team.png" alt="Team for 2026-12-11: Furniture maker · Stand-up comedian · Fund manager raising capital · The Trickster" width="100%"></a>
 
-**Task:** Document checklist: the buyer's stage gives a list of documents to prepare before a deal or rollout, grouped and ticked off in the browser.
+**Task:** Meeting prep sheet: the buyer's goal and limits give a one-page agenda and a list of numbers to bring.
 
-**Decision:** The page is a one-thumb checklist of the 32 documents a retiring owner needs before handing on the business.
+**Decision:** The page takes a fund target, a minimum cheque, and an investor name, tests the investor's last five cheques against the minimum, and only then gives a four-line agenda and six numbers to bring.
 
-<a href="days/2026-12-10/"><img src="days/2026-12-10/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-11/"><img src="days/2026-12-11/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-10/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-11/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-11](days/2026-12-11/) | <a href="days/2026-12-11/"><img src="days/2026-12-11/artifact-1.png" alt="Dry Fit" width="160"></a> | Dry Fit | Furniture maker · Stand-up comedian · Fund manager raising capital · The Trickster |
 | [2026-12-10](days/2026-12-10/) | <a href="days/2026-12-10/"><img src="days/2026-12-10/artifact-1.png" alt="The Handover File" width="160"></a> | The Handover File | Front-end engineer · Creative coder · Retiring owner with no successor · Clockwork beetle |
 | [2026-12-09](days/2026-12-09/) | <a href="days/2026-12-09/"><img src="days/2026-12-09/artifact-1.png" alt="Three Panels" width="160"></a> | Three Panels | Comic artist · Museum curator · Private equity principal · Archivist from 2300 |
 | [2026-12-08](days/2026-12-08/) | <a href="days/2026-12-08/"><img src="days/2026-12-08/artifact-1.png" alt="Last Month in Dollars" width="160"></a> | Last Month in Dollars | Perfumer · Glassblower · Home services owner · Glass fox |
 | [2026-12-06](days/2026-12-06/) | <a href="days/2026-12-06/"><img src="days/2026-12-06/artifact-1.png" alt="Ledger of Hands" width="160"></a> | Ledger of Hands | Upholsterer · Calligrapher · Accounting firm partner · Time |
 | [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/artifact-1.png" alt="Stay-In Sheet" width="160"></a> | Stay-In Sheet | Packaging designer · Window dresser · Investment banker · Mary Anning |
 | [2026-12-04](days/2026-12-04/) | <a href="days/2026-12-04/"><img src="days/2026-12-04/artifact-1.png" alt="Cost Per Seller Who Stays" width="160"></a> | Cost Per Seller Who Stays | Brand strategist · Weaver · Roll-up operator · The Outsider |
-| [2026-12-03](days/2026-12-03/) | <a href="days/2026-12-03/"><img src="days/2026-12-03/artifact-1.png" alt="Two Plates" width="160"></a> | Two Plates | Chef · Locksmith · Real estate developer · The Null |
 
-[All 65 days](ARCHIVE.md)
+[All 66 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
