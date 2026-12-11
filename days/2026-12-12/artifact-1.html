@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack First: pipeline health check for stalled deals and capital at risk</title>
+<style>
+:root{
+  --linen:#f3eee4;
+  --paper:#fbf8f2;
+  --ink:#2a2420;
+  --muted:#6b625a;
+  --rule:#d8cfc1;
+  --clay:#a4532f;
+  --ochre:#b9812f;
+  --slate:#4f5d63;
+  --kiln:#7a2e1b;
+  --ok:#3f5d45;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linen);color:var(--ink);font:15px/1.5 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:2.4rem;letter-spacing:.01em}
+h2{font-size:1.35rem;margin-bottom:6px}
+h3{font-size:1.05rem}
+p{margin:0 0 8px}
+.kicker{font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+.lede{font-size:1.05rem;max-width:62ch;margin-top:8px}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+section{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--clay);padding:16px;margin-top:16px}
+section.thread{border-left-color:var(--slate)}
+.step{font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.help{color:var(--muted);font-size:.88rem}
+header{padding:8px 0 4px}
+.never{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.never li{border-top:2px solid var(--kiln);padding:6px 0 0;font-size:.9rem}
+.never b{display:block;font:600 .7rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--kiln)}
+.defs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.defs dt{font-family:var(--serif);font-weight:600}
+.defs dd{margin:0 0 6px;font-size:.9rem}
+.fields{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px}
+.fields label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:3px}
+input[type=number],input[type=text],select{font:inherit;font-family:var(--mono);font-size:.95rem;padding:6px 8px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:2px;width:7.5em}
+input[type=text]{font-family:var(--sans);width:14em}
+input:focus,select:focus,[contenteditable]:focus{outline:2px solid var(--clay);outline-offset:1px}
+.summary{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px}
+.stat{border-top:1px solid var(--rule);padding-top:8px}
+.stat .big{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.1}
+.stat .lab{font-size:.82rem;color:var(--muted)}
+.stat.key .big{color:var(--kiln)}
+.unsigned .stat.key .big{color:#b3aaa0}
+.signnote{font-size:.85rem;color:var(--kiln);margin-top:8px}
+.frame{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule)}
+ul.list{list-style:none;margin:8px 0 0;padding:0}
+ul.list li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+ul.list .name{font-weight:600}
+ul.list .why{font-family:var(--mono);font-size:.82rem;color:var(--kiln)}
+ul.list .amt{font-family:var(--mono);text-align:right;white-space:nowrap}
+ul.list .amt small{display:block;color:var(--muted);font-size:.75rem}
+.band{background:#efe4d6;border-left-color:var(--kiln)}
+.band .why{color:var(--ink)}
+.empty{color:var(--muted);font-size:.9rem;padding:8px 0}
+.tablewrap{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:middle;white-space:nowrap}
+th{font:600 .72rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--linen)}
+th.first,td.pct{background:#f1e2d6}
+td.pct{font-family:var(--mono);font-weight:600}
+td.pct.low{color:#fff;background:var(--kiln)}
+td[contenteditable]{background:#fff;min-width:3.5em;cursor:text}
+td[contenteditable].num{text-align:right}
+td.status{font-family:var(--mono);font-size:.78rem;white-space:normal;min-width:12em}
+tr.stalled td.status{color:var(--kiln);font-weight:600}
+tr.np td.status{color:var(--kiln)}
+td select{width:auto;padding:3px 4px;font-size:.85rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:600 .85rem var(--sans);padding:7px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+button.del{padding:2px 8px;border-color:var(--rule);color:var(--muted)}
+.verdict{font-family:var(--serif);font-size:1.08rem;margin:10px 0;padding:10px 12px;border:1px solid var(--rule);background:#fff}
+.verdict.fail{border-left:4px solid var(--kiln)}
+.verdict.pass{border-left:4px solid var(--ok)}
+.cases{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:10px}
+.case{background:#fff;border:1px solid var(--rule);padding:12px}
+.case h3{display:flex;justify-content:space-between;align-items:baseline}
+.case h3 span{font:600 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.case .inputs{font-size:.82rem;color:var(--muted);margin:6px 0 8px}
+.case .inputs label{display:inline-flex;align-items:center;gap:4px;margin-right:8px}
+.case .inputs input{width:4.2em;padding:3px 5px;font-size:.85rem}
+.path{border-top:1px solid var(--rule);padding:6px 0}
+.path .pname{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.row .num{font-weight:600}
+.tag{display:inline-block;font:600 .72rem var(--sans);padding:2px 6px;border:1px solid currentColor;margin-top:6px}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--kiln)}
+table.ai td,table.ai th{white-space:normal}
+table.ai td.num{text-align:right;font-family:var(--mono)}
+.formula{font-family:var(--mono);font-size:.82rem;background:#fff;border:1px solid var(--rule);padding:10px 12px;margin:0;white-space:pre-wrap;line-height:1.6}
+footer{margin-top:20px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+footer p{margin-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:10px;margin-right:4px;vertical-align:-1px}
+@media (max-width:600px){h1{font-size:1.9rem}.stat .big{font-size:1.6rem}section{padding:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:11px}
+  section{break-inside:avoid;border-color:#999;background:#fff}
+  .btns,button,.noprint,th.dc,td.dc{display:none!important}
+  .tablewrap{overflow:visible}
+  input,select{border:none;padding:0;background:none}
+  td[contenteditable]{background:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Pipeline health check</p>
+  <h1>Stack First</h1>
+  <p class="lede">Sponsor money first, then the stack, then the clock. Type your deals below. Stalled deals, the reason each one stalled, and the unplaced capital at risk recalculate on every keystroke. No sign-up.</p>
+  <ul class="never" aria-label="What this page never does">
+    <li><b>Never 1</b>Asks for an email before the result shows.</li>
+    <li><b>Never 2</b>Calls a deal stalled without printing the reason next to it.</li>
+    <li><b>Never 3</b>Counts a headline deal size as money at risk. Only unplaced tranches count.</li>
+  </ul>
+</header>
+
+<section class="thread" aria-labelledby="h-defs">
+  <p class="step">1. Words, defined</p>
+  <h2 id="h-defs">Definitions and stage norms</h2>
+  <dl class="defs">
+    <div><dt>Stalled</dt><dd>No stage change past the stage norm, or the sponsor cheque is not in by term sheet.</dd></div>
+    <div><dt>At risk</dt><dd>The unplaced mezzanine and senior tranches on stalled deals. The hole, not the deal.</dd></div>
+    <div><dt>Not placeable</dt><dd>Sponsor equity under the floor. Kept out of the at-risk total and out of the share column. Listed in its own band.</dd></div>
+  </dl>
+  <div class="fields">
+    <label>Teaser norm, days<input type="number" min="1" data-norm="0"></label>
+    <label>NDA norm, days<input type="number" min="1" data-norm="1"></label>
+    <label>Diligence norm, days<input type="number" min="1" data-norm="2"></label>
+    <label>Term sheet norm, days<input type="number" min="1" data-norm="3"></label>
+    <label>Sponsor floor, %<input type="number" min="0" step="0.5" data-s="floor"></label>
+  </div>
+  <p class="help" id="normnote"></p>
+</section>
+
+<section aria-labelledby="h-sum" id="sumsec">
+  <p class="step">2. Result</p>
+  <h2 id="h-sum">Capital at risk</h2>
+  <div class="summary" id="summary"></div>
+  <p class="signnote" id="signnote"></p>
+  <div class="frame">
+    <div class="fields">
+      <label>Average ticket, $M<input type="number" min="0" step="0.5" data-s="ticket"></label>
+      <label>Months your oldest deal has sat unplaced<input type="number" min="0" step="1" data-s="months"></label>
+    </div>
+    <p id="framing" style="margin-top:8px"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-stalled">
+  <p class="step">3. Stalled, placeable</p>
+  <h2 id="h-stalled">Stalled deals, most overdue first</h2>
+  <p class="help">Order: days in stage divided by the stage norm. Each row prints its reason.</p>
+  <ul class="list" id="stalledList"></ul>
+</section>
+
+<section class="band" aria-labelledby="h-band">
+  <p class="step">4. Not placeable</p>
+  <h2 id="h-band">Sponsor equity under the floor</h2>
+  <p class="help">These deals are not in the at-risk total. They are listed so the sponsor can see why the calls stop.</p>
+  <ul class="list" id="bandList"></ul>
+</section>
+
+<section class="thread" aria-labelledby="h-table">
+  <p class="step">5. Your pipeline</p>
+  <h2 id="h-table">Deals by stage and age</h2>
+  <p class="help">Click any white cell and type. Amounts in $M. The spine shows sponsor, mezzanine, senior from top to bottom. Solid fill is committed. A dashed outline is a missing section.</p>
+  <div class="legend"><span><i style="background:var(--clay)"></i>Sponsor</span><span><i style="background:var(--ochre)"></i>Mezzanine</span><span><i style="background:var(--slate)"></i>Senior</span><span><i style="border:1px dashed var(--ink)"></i>Unplaced</span></div>
+  <div class="tablewrap">
+    <table id="pipe">
+      <thead><tr>
+        <th class="first">Sponsor %</th><th>Stack</th><th>Deal</th><th>Stage</th><th>Days in stage</th>
+        <th>Sponsor $M</th><th>Cheque in</th><th>Mezz $M</th><th>Mezz placed</th><th>Senior $M</th><th>Senior placed</th>
+        <th>Status and reason</th><th class="dc"><span class="noprint">Remove</span></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="btns">
+    <button type="button" id="addRow">Add a deal</button>
+    <button type="button" id="clearRows">Clear all deals</button>
+    <button type="button" id="resetEx">Reload the worked example</button>
+  </div>
+</section>
+
+<section aria-labelledby="h-cases">
+  <p class="step">6. Bad, base, good</p>
+  <h2 id="h-cases">Usual path and shortcut, same inputs</h2>
+  <p class="help">Usual path: monthly retainer, manual diligence on every deal. Shortcut: success share on placed tranches only, AI reads the term sheets. Enter your own fee terms. They vary by mandate and jurisdiction.</p>
+  <div class="fields">
+    <label>Retainer, $k per month<input type="number" min="0" step="1" data-s="ret"></label>
+    <label>Success share, % of placed<input type="number" min="0" step="0.1" data-s="fee"></label>
+    <label>Window, months<input type="number" min="1" step="1" data-s="win"></label>
+    <label>Manual diligence, $k per deal<input type="number" min="0" step="1" data-s="manual"></label>
+    <label>AI extraction, $k per deal<input type="number" min="0" step="0.5" data-s="ai"></label>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="cases" id="cases"></div>
+</section>
+
+<section class="thread" aria-labelledby="h-ai">
+  <p class="step">7. AI, and who checks it</p>
+  <h2 id="h-ai">Term sheet extraction</h2>
+  <p id="aiLine"></p>
+  <div class="tablewrap">
+    <table class="ai" id="aiTable"></table>
+  </div>
+  <p style="margin-top:10px"><b>AI does:</b> reads each term sheet and pulls tranche sizes, named holders, and dates into the stack.</p>
+  <p><b>A person still reviews:</b> the associate signs every extracted stack before it counts. The banker confirms the sponsor cheque has landed. Stage dates are entered by a person.</p>
+  <div class="fields">
+    <label>Stack signed by<input type="text" data-s="signer" autocomplete="off"></label>
+  </div>
+  <p class="help">The at-risk total stays grey until this field has a name.</p>
+</section>
+
+<section aria-labelledby="h-f">
+  <p class="step">8. Formulas</p>
+  <h2 id="h-f">How each number is made</h2>
+<pre class="formula">Deal size       = sponsor + mezzanine + senior
+Sponsor %       = sponsor / deal size x 100
+Stalled         = days in stage > stage norm
+                  OR (stage = term sheet AND sponsor cheque not in)
+Unplaced        = (mezz - mezz placed) + (senior - senior placed)
+At risk         = sum of unplaced on stalled deals with sponsor % >= floor
+Dies first      = highest days / norm.  Closes first = lowest days / norm
+Retainer fee    = retainer per month x window months
+Share fee       = success % x unplaced on stalled deals that close in window
+Dead-deal cost  = deals that die x diligence per deal (manual or AI)
+Break-even      = retainer fee / success %   (placed capital needed)
+Lowest share    = retainer fee / placed in base case</pre>
+  <p class="help" style="margin-top:8px">This is arithmetic on figures you enter. It is not investment, legal, or tax advice. Fee levels and placement rules depend on local regulation and your mandate.</p>
+</section>
+
+<footer>
+  <p><b>Credits.</b> Ceramicist: the three never-rules, the live table, the two questions. Bookbinder: the stack spine, per-stage norms, the bad case. Merchant banker (buyer): the definitions of stalled and at risk, sponsor % as the first column, the 5% floor. The Fool (guest): the not-placeable band.</p>
+  <p>Your entries stay in this browser. Nothing is sent anywhere.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var STAGES=['Teaser','NDA','Diligence','Term sheet'];
+var KEY='stackfirst-v1';
+function example(){
+  return {
+    norms:[14,30,45,75],floor:5,ticket:15,months:7,ret:25,fee:2,win:6,manual:45,ai:4,
+    signer:'J. Marsh (example)',
+    cases:{bad:{die:60,close:0},base:{die:60,close:40},good:{die:20,close:80}},
+    rows:[
+      {n:'Larch Logistics',st:1,d:74,sp:2,ch:true,mz:4,mzp:0,sr:10,srp:0},
+      {n:'Fenwick Cold Store',st:2,d:96,sp:1.5,ch:true,mz:3,mzp:0,sr:10,srp:1},
+      {n:'Brack Marine',st:3,d:140,sp:1.2,ch:false,mz:4,mzp:2,sr:12,srp:2},
+      {n:'Harrow Clinics',st:3,d:91,sp:3,ch:true,mz:5,mzp:0,sr:12,srp:4},
+      {n:'Quayside Packaging',st:3,d:60,sp:2.5,ch:false,mz:3,mzp:1,sr:14,srp:3},
+      {n:'Orchard Dental Group',st:0,d:6,sp:1.5,ch:false,mz:2,mzp:0,sr:8,srp:0},
+      {n:'Pellow Fabrication',st:0,d:11,sp:1,ch:false,mz:1.5,mzp:0,sr:6,srp:0},
+      {n:'Strand Data Centres',st:1,d:22,sp:3,ch:false,mz:4,mzp:0,sr:15,srp:0},
+      {n:'Tolley Vets',st:1,d:9,sp:0.8,ch:false,mz:1.2,mzp:0,sr:5,srp:0},
+      {n:'Ashby Cold Chain',st:2,d:31,sp:2,ch:true,mz:3,mzp:1,sr:11,srp:5},
+      {n:'Wren Software',st:2,d:40,sp:1.5,ch:true,mz:2.5,mzp:0,sr:6,srp:2},
+      {n:'Calder Water',st:3,d:28,sp:2,ch:true,mz:3,mzp:3,sr:12.8,srp:10},
+      {n:'Merrow Hotels',st:3,d:120,sp:0,ch:false,mz:6,mzp:0,sr:18,srp:4},
+      {n:'Gilt Yard Retail',st:2,d:20,sp:0.4,ch:false,mz:2,mzp:0,sr:10,srp:0}
+    ]
+  };
+}
+var state=example();
+try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.rows&&s.norms){state=Object.assign(example(),s);}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function num(v){var x=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(x)?x:0;}
+function fM(v){return '$'+(Math.round(v*10)/10).toFixed(1)+'M';}
+function fK(v){v=Math.round(v);return Math.abs(v)>=1000?'$'+(v/1000).toFixed(2)+'M':'$'+v+'k';}
+function pctS(p){return (p<10?p.toFixed(1):p.toFixed(0))+'%';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function calc(r){
+  var size=r.sp+r.mz+r.sr;
+  var pct=size>0?r.sp/size*100:0;
+  var unpl=Math.max(0,r.mz-r.mzp)+Math.max(0,r.sr-r.srp);
+  var norm=state.norms[r.st]||1;
+  var over=r.d>norm, chq=(r.st===3&&!r.ch);
+  var reasons=[];
+  if(over)reasons.push(STAGES[r.st].toLowerCase()+', day '+r.d+' of '+norm);
+  if(chq)reasons.push('sponsor cheque not in at term sheet');
+  return {size:size,pct:pct,unpl:unpl,norm:norm,stalled:over||chq,ratio:r.d/norm,
+    placeable:size>0&&pct>=state.floor,empty:size<=0,reasons:reasons};
+}
+
+function spine(r,c){
+  if(c.size<=0)return '<svg class="spine" width="24" height="10" aria-hidden="true"></svg>';
+  var parts=[[r.sp,r.ch?r.sp:0,'#a4532f','sponsor'],[r.mz,Math.min(r.mzp,r.mz),'#b9812f','mezzanine'],[r.sr,Math.min(r.srp,r.sr),'#4f5d63','senior']];
+  var y=1,s='',gaps=[];
+  parts.forEach(function(p){
+    var sz=p[0],pl=Math.max(0,p[1]);if(sz<=0)return;
+    var h=Math.max(4,sz/c.size*40),ph=h*Math.min(1,pl/sz),gap=pl<sz;
+    if(gap)gaps.push(p[3]);
+    s+='<rect x="2" y="'+y.toFixed(1)+'" width="20" height="'+h.toFixed(1)+'" fill="none" stroke="'+p[2]+'" stroke-width="1.2"'+(gap?' stroke-dasharray="2 2"':'')+'/>';
+    if(ph>0)s+='<rect x="2" y="'+(y+h-ph).toFixed(1)+'" width="20" height="'+ph.toFixed(1)+'" fill="'+p[2]+'"/>';
+    y+=h+2;
+  });
+  var H=Math.ceil(y);
+  var label=gaps.length?'Gaps in: '+gaps.join(', '):'Stack complete';
+  return '<svg class="spine" width="24" height="'+H+'" viewBox="0 0 24 '+H+'" role="img" aria-label="'+label+'">'+s+'</svg>';
+}
+
+var tbody=document.getElementById('rows');
+function cell(k,v,isNum){return '<td contenteditable="true" spellcheck="false" data-k="'+k+'"'+(isNum?' class="num" inputmode="decimal"':'')+'>'+esc(v)+'</td>';}
+function renderRows(){
+  var h='';
+  state.rows.forEach(function(r,i){
+    var opts=STAGES.map(function(s,j){return '<option value="'+j+'"'+(j===r.st?' selected':'')+'>'+s+'</option>';}).join('');
+    h+='<tr data-i="'+i+'"><td class="pct"></td><td class="sp-cell"></td>'+cell('n',r.n,false)+
+      '<td><select data-k="st" aria-label="Stage">'+opts+'</select></td>'+
+      cell('d',r.d,true)+cell('sp',r.sp,true)+
+      '<td><input type="checkbox" data-k="ch" aria-label="Sponsor cheque in"'+(r.ch?' checked':'')+'></td>'+
+      cell('mz',r.mz,true)+cell('mzp',r.mzp,true)+cell('sr',r.sr,true)+cell('srp',r.srp,true)+
+      '<td class="status"></td><td class="dc"><button type="button" class="del" aria-label="Remove '+esc(r.n)+'">&times;</button></td></tr>';
+  });
+  tbody.innerHTML=h;
+}
+
+function fillSettings(){
+  document.querySelectorAll('[data-norm]').forEach(function(el){el.value=state.norms[+el.getAttribute('data-norm')];});
+  document.querySelectorAll('[data-s]').forEach(function(el){el.value=state[el.getAttribute('data-s')];});
+}
+
+function runCase(list,cs){
+  var n=list.length;
+  var byOver=list.slice().sort(function(a,b){return b.c.ratio-a.c.ratio;});
+  var dieN=Math.min(n,Math.round(n*cs.die/100));
+  var rest=byOver.slice(dieN);
+  var closeN=Math.min(rest.length,Math.round(n*cs.close/100));
+  var closers=rest.slice().reverse().slice(0,closeN);
+  var placed=closers.reduce(function(a,x){return a+x.c.unpl;},0);
+  var retFee=state.ret*state.win;
+  var shareFee=placed*1000*state.fee/100;
+  return {n:n,dieN:dieN,closeN:closeN,slipN:n-dieN-closeN,placed:placed,retFee:retFee,shareFee:shareFee,
+    deadManual:dieN*state.manual,deadAI:dieN*state.ai,holds:shareFee>=retFee&&retFee>=0&&(shareFee>0||retFee===0)};
+}
+
+function update(){
+  var items=state.rows.map(function(r){return {r:r,c:calc(r)};});
+  // table computed cells
+  var trs=tbody.querySelectorAll('tr');
+  items.forEach(function(it,i){
+    var tr=trs[i];if(!tr)return;var c=it.c;
+    var p=tr.querySelector('.pct');
+    p.textContent=c.empty?'-':pctS(c.pct);
+    p.className='pct'+(!c.empty&&!c.placeable?' low':'');
+    tr.querySelector('.sp-cell').innerHTML=spine(it.r,c);
+    var st=tr.querySelector('.status'),cls='';
+    if(c.empty){st.textContent='empty';}
+    else if(!c.placeable){st.textContent='not placeable: sponsor '+pctS(c.pct)+(c.stalled?'; '+c.reasons.join('; '):'');cls='np';}
+    else if(c.stalled){st.textContent='stalled: '+c.reasons.join('; ');cls='stalled';}
+    else{st.textContent='on pace: day '+it.r.d+' of '+c.norm;}
+    tr.className=cls;
+  });
+
+  var placeable=items.filter(function(x){return x.c.placeable;});
+  var stalled=placeable.filter(function(x){return x.c.stalled;}).sort(function(a,b){return b.c.ratio-a.c.ratio;});
+  var band=items.filter(function(x){return !x.c.empty&&!x.c.placeable;});
+  var atRisk=stalled.reduce(function(a,x){return a+x.c.unpl;},0);
+  var stack=placeable.reduce(function(a,x){return a+x.c.size;},0);
+  var healthyUnpl=placeable.filter(function(x){return !x.c.stalled;}).reduce(function(a,x){return a+x.c.unpl;},0);
+  var bandSize=band.reduce(function(a,x){return a+x.c.size;},0);
+  var signed=String(state.signer||'').trim().length>0;
+
+  document.getElementById('normnote').textContent='Defaults: '+state.norms.map(function(v,i){return STAGES[i]+' '+v+' days';}).join(', ')+'. Floor '+state.floor+'%. Change any of them to match your desk.';
+
+  var sec=document.getElementById('sumsec');
+  sec.className=signed?'':'unsigned';
+  document.getElementById('summary').innerHTML=
+    '<div class="stat key"><div class="big num">'+fM(atRisk)+'</div><div class="lab">At risk: unplaced on '+stalled.length+' stalled placeable deal'+(stalled.length===1?'':'s')+'</div></div>'+
+    '<div class="stat"><div class="big num">'+stalled.length+' of '+placeable.length+'</div><div class="lab">Placeable deals stalled</div></div>'+
+    '<div class="stat"><div class="big num">'+fM(stack)+'</div><div class="lab">Placeable stack, headline. Not counted as risk.</div></div>'+
+    '<div class="stat"><div class="big num">'+fM(healthyUnpl)+'</div><div class="lab">Unplaced on deals still on pace</div></div>'+
+    '<div class="stat"><div class="big num">'+band.length+' / '+fM(bandSize)+'</div><div class="lab">Not placeable, held aside</div></div>';
+  document.getElementById('signnote').textContent=signed?'Stack signed by '+state.signer+'.':'Unsigned. The total is grey until a person signs the extracted stack in step 7.';
+
+  var tk=state.ticket>0?(atRisk/state.ticket).toFixed(1):'-';
+  document.getElementById('framing').textContent='At risk equals '+tk+' average tickets. Your oldest deal has sat '+state.months+' month'+(state.months===1?'':'s')+' unplaced. On the retainer path that is '+fK(state.months*state.ret)+' billed while nothing placed. On the share path it is $0 until a tranche places. This runs month on month until each stalled deal moves or dies.';
+
+  var sl=document.getElementById('stalledList');
+  sl.innerHTML=stalled.length?stalled.map(function(x){
+    return '<li>'+spine(x.r,x.c)+'<div><div class="name">'+esc(x.r.n||'Unnamed deal')+'</div><div class="why">'+esc(x.c.reasons.join('; '))+'</div><div class="help">'+STAGES[x.r.st]+', sponsor '+pctS(x.c.pct)+', deal '+fM(x.c.size)+'</div></div><div class="amt">'+fM(x.c.unpl)+'<small>unplaced</small></div></li>';
+  }).join(''):'<li class="empty" style="display:block">No placeable deal is past its stage norm.</li>';
+
+  var bl=document.getElementById('bandList');
+  bl.innerHTML=band.length?band.map(function(x){
+    return '<li>'+spine(x.r,x.c)+'<div><div class="name">'+esc(x.r.n||'Unnamed deal')+'</div><div class="why">sponsor '+pctS(x.c.pct)+', floor '+state.floor+'%</div><div class="help">'+STAGES[x.r.st]+', day '+x.r.d+'. A sponsor adds equity before anyone places the rest.</div></div><div class="amt">'+fM(x.c.unpl)+'<small>held aside</small></div></li>';
+  }).join(''):'<li class="empty" style="display:block">Every deal clears the sponsor floor.</li>';
+
+  // cases
+  var keys=['bad','base','good'],names={bad:'Bad',base:'Base',good:'Good'};
+  var res={};keys.forEach(function(k){res[k]=runCase(stalled,state.cases[k]);});
+  var bad=res.bad,base=res.base;
+  var breakEven=state.fee>0?bad.retFee/(state.fee/100)/1000:Infinity;
+  var smallest=stalled.length?Math.min.apply(null,stalled.map(function(x){return x.c.unpl;})):0;
+  var v=document.getElementById('verdict');
+  var safeFirst=!bad.holds;
+  if(!stalled.length){
+    v.className='verdict';v.textContent='No stalled placeable deals. The cases below have nothing to place.';
+  }else if(bad.holds){
+    var minFee=bad.placed>0?bad.retFee/(bad.placed*1000)*100:0;
+    v.className='verdict pass';
+    v.textContent='The shortcut survives the bad case: '+fK(bad.shareFee)+' against '+fK(bad.retFee)+' on retainer. It holds until placed capital in '+state.win+' months falls below '+fM(breakEven)+', or the success share falls below '+minFee.toFixed(2)+'% at bad-case volume.';
+  }else{
+    var need=0,acc=0,sortedSmall=stalled.map(function(x){return x.c.unpl;}).sort(function(a,b){return b-a;});
+    for(var i=0;i<sortedSmall.length&&acc<breakEven;i++){acc+=sortedSmall[i];need++;}
+    var minBase=base.placed>0?base.retFee/(base.placed*1000)*100:0;
+    v.className='verdict fail';
+    v.textContent='The shortcut does not survive the bad case. It earns '+fK(bad.shareFee)+' in '+state.win+' months against '+fK(bad.retFee)+' on retainer. Safer setting: the retainer path, shown first in each case. The shortcut breaks even at '+fM(breakEven)+' placed in the window. '+(smallest>=breakEven?'Any one stalled deal closing clears that; the smallest holds '+fM(smallest)+' unplaced.':(acc>=breakEven?'That takes at least '+need+' stalled deals closing.':'All stalled deals together do not reach it.'))+(base.placed>0?' In the base case it holds down to a '+minBase.toFixed(2)+'% share.':'');
+  }
+  document.getElementById('cases').innerHTML=keys.map(function(k){
+    var r=res[k],cs=state.cases[k];
+    var usual='<div class="path"><div class="pname">Usual path: retainer, manual diligence</div>'+
+      '<div class="row"><span>Fee in window</span><span class="num">'+fK(r.retFee)+'</span></div>'+
+      '<div class="row"><span>Sponsors sunk on dead deals</span><span class="num">'+fK(r.deadManual)+'</span></div></div>';
+    var short='<div class="path"><div class="pname">Shortcut: success share, AI extraction</div>'+
+      '<div class="row"><span>Fee in window</span><span class="num">'+fK(r.shareFee)+'</span></div>'+
+      '<div class="row"><span>Cost on dead deals</span><span class="num">'+fK(r.deadAI)+'</span></div></div>';
+    return '<div class="case"><h3>'+names[k]+' case <span class="'+(r.holds?'':'')+'">'+r.n+' stalled</span></h3>'+
+      '<div class="inputs"><label>Die %<input type="number" min="0" max="100" step="10" data-case="'+k+'.die" value="'+cs.die+'"></label>'+
+      '<label>Close %<input type="number" min="0" max="100" step="10" data-case="'+k+'.close" value="'+cs.close+'"></label>'+
+      '<div>'+r.dieN+' die, '+r.closeN+' close, '+r.slipN+' slip past '+state.win+' months.</div></div>'+
+      '<div class="row"><span>Placed in window</span><span class="num">'+fM(r.placed)+'</span></div>'+
+      (safeFirst?usual+short:short+usual)+
+      '<span class="tag '+(r.holds?'ok':'no')+'">'+(r.holds?'Shortcut holds':'Shortcut does not hold')+'</span></div>';
+  }).join('');
+
+  // AI
+  document.getElementById('aiLine').textContent='Term sheet extraction: '+fK(state.ai)+' per deal vs '+fK(state.manual)+' manual diligence. Stack signed by: '+(signed?state.signer:'[associate name]')+'.';
+  var n=placeable.length;
+  document.getElementById('aiTable').innerHTML='<thead><tr><th>Cost</th><th>Bad, without AI</th><th>Bad, with AI</th><th>Base, without AI</th><th>Base, with AI</th></tr></thead><tbody>'+
+    '<tr><td>Dead deals ('+bad.dieN+' bad, '+base.dieN+' base)</td><td class="num">'+fK(bad.deadManual)+'</td><td class="num">'+fK(bad.deadAI)+'</td><td class="num">'+fK(base.deadManual)+'</td><td class="num">'+fK(base.deadAI)+'</td></tr>'+
+    '<tr><td>Every placeable deal reviewed ('+n+')</td><td class="num">'+fK(n*state.manual)+'</td><td class="num">'+fK(n*state.ai)+'</td><td class="num">'+fK(n*state.manual)+'</td><td class="num">'+fK(n*state.ai)+'</td></tr></tbody>';
+}
+
+// events
+document.getElementById('pipe').addEventListener('input',onRow);
+document.getElementById('pipe').addEventListener('change',onRow);
+function onRow(e){
+  var el=e.target.closest('[data-k]');if(!el)return;
+  var tr=el.closest('tr');var r=state.rows[+tr.getAttribute('data-i')];if(!r)return;
+  var k=el.getAttribute('data-k');
+  if(k==='n')r.n=el.textContent.trim();
+  else if(k==='st')r.st=+el.value;
+  else if(k==='ch')r.ch=el.checked;
+  else r[k]=Math.max(0,num(el.textContent));
+  save();update();
+}
+tbody.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();e.target.blur();}});
+tbody.addEventListener('click',function(e){
+  var b=e.target.closest('.del');if(!b)return;
+  state.rows.splice(+b.closest('tr').getAttribute('data-i'),1);save();renderRows();update();
+});
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.hasAttribute('data-norm')){state.norms[+el.getAttribute('data-norm')]=Math.max(1,num(el.value));save();update();}
+  else if(el.hasAttribute('data-s')){var k=el.getAttribute('data-s');state[k]=k==='signer'?el.value:Math.max(0,num(el.value));if(k==='win'&&state.win<1)state.win=1;save();update();}
+  else if(el.hasAttribute('data-case')){
+    var p=el.getAttribute('data-case').split('.');state.cases[p[0]][p[1]]=Math.min(100,Math.max(0,num(el.value)));save();
+    var pos=el.getAttribute('data-case');update();
+    var again=document.querySelector('[data-case="'+pos+'"]');if(again){again.focus();try{var L=again.value.length;again.setSelectionRange(L,L);}catch(x){}}
+  }
+});
+document.getElementById('addRow').addEventListener('click',function(){
+  state.rows.push({n:'New deal',st:0,d:0,sp:0,ch:false,mz:0,mzp:0,sr:0,srp:0});save();renderRows();update();
+  var last=tbody.querySelector('tr:last-child [data-k="n"]');if(last)last.focus();
+});
+document.getElementById('clearRows').addEventListener('click',function(){state.rows=[];save();renderRows();update();});
+document.getElementById('resetEx').addEventListener('click',function(){state=example();save();fillSettings();renderRows();update();});
+
+fillSettings();renderRows();update();
+})();
+</script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 66 days recorded.
+Every daily team and the asset it made, newest first. 67 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-12](days/2026-12-12/) | Stack First | Ceramicist · Bookbinder · Merchant banker · The Fool | Results update as the user types, with no submit button. | [asset](days/2026-12-12/artifact-1.html) |
 | [2026-12-11](days/2026-12-11/) | Dry Fit | Furniture maker · Stand-up comedian · Fund manager raising capital · The Trickster | Learnable in 30 seconds. | [asset](days/2026-12-11/artifact-1.html) |
 | [2026-12-10](days/2026-12-10/) | The Handover File | Front-end engineer · Creative coder · Retiring owner with no successor · Clockwork beetle | Usable with one thumb on a phone. | [asset](days/2026-12-10/artifact-1.html) |
 | [2026-12-09](days/2026-12-09/) | Three Panels | Comic artist · Museum curator · Private equity principal · Archivist from 2300 | Prints clearly on a black-and-white printer. | [asset](days/2026-12-09/artifact-1.html) |
