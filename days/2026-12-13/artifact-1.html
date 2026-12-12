@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Red Bar: deal-flow leak finder</title>
+<style>
+:root{--ink:#1f1f1f;--grey:#6a6a6a;--rule:#cfcfcf;--red:#c8102e;--paper:#fff;--tint:#f4f4f2}
+*{box-sizing:border-box}
+body{margin:0;background:#e8e8e5;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:210mm;margin:16px auto;background:var(--paper);padding:26px 30px}
+.kick{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--red);font-weight:600}
+h1{font-size:28px;margin:2px 0 4px;letter-spacing:-.01em}
+.lede{margin:0 0 14px;color:var(--grey);max-width:60ch}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);margin:16px 0 6px;border-top:1px solid var(--ink);padding-top:6px;font-weight:600}
+label,.lab{font-size:12px;color:var(--grey);display:block}
+input{font:inherit;color:var(--ink);border:0;border-bottom:1px solid var(--rule);padding:3px 2px;width:100%;background:transparent;border-radius:0}
+input:focus{outline:2px solid var(--ink);outline-offset:1px}
+input.def{color:#8a8a8a}
+.tag{font-size:10px;color:#8a8a8a;margin-left:4px;white-space:nowrap}
+#mandate{font-size:17px;border-bottom:2px solid var(--ink)}
+.inrow{display:grid;grid-template-columns:1fr;gap:10px 22px;margin-top:10px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.assume{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px}
+.assume label{font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:3px 8px 3px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:11px;color:var(--grey)}
+.n{text-align:right}
+.funnel input{max-width:120px}
+.funnel td.cost{white-space:nowrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-size:13px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:5px 12px;cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus{outline:2px solid var(--red);outline-offset:1px}
+#msgs{margin-top:10px}
+.msg{font-size:13px;padding:4px 8px;border-left:3px solid var(--red);margin:3px 0;background:var(--tint)}
+.msg.info{border-left-color:var(--grey)}
+#result{margin-top:14px;border:2px solid var(--ink);padding:12px 14px}
+.big{font-size:18px;line-height:1.35;margin:0 0 10px}
+.rank{display:grid;grid-template-columns:minmax(110px,1.2fr) 2fr minmax(80px,auto);gap:3px 10px;align-items:center;font-size:13px}
+.rank .how{color:var(--grey);font-size:11px}
+.barw{background:var(--tint);height:14px}
+.bar{height:14px;background:#b9b9b9;transition:width .25s ease}
+.bar.red{background:var(--red)}
+.redrow{grid-column:1/-1;height:10px;background:var(--red);margin:2px 0 4px}
+.side{font-size:12px;color:var(--grey);margin:8px 0 0}
+.verdict{font-size:13px;margin:6px 0 0}
+.verdict b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 22px}
+.note{font-size:12px;color:var(--grey);margin:4px 0 0}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;margin:0;padding-left:16px}
+.formula li{margin:2px 0}
+footer{margin-top:16px;border-top:1px solid var(--rule);padding-top:8px;font-size:11px;color:var(--grey)}
+footer p{margin:3px 0}
+@media (min-width:760px){
+ .inrow{grid-template-columns:1.25fr 1fr}
+ .grid2{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+ main{margin:0;padding:16px}
+ h1{font-size:24px}
+ .qs,.assume{grid-template-columns:1fr}
+ .rank{grid-template-columns:1fr auto}
+ .rank .barw{grid-column:1/-1}
+ table{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ @page{size:A4;margin:9mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:8pt;line-height:1.28}
+ main{max-width:none;margin:0;padding:0}
+ h1{font-size:15pt;margin:0}
+ .kick{font-size:7pt}
+ .lede{margin:0 0 4px;font-size:8pt}
+ h2{font-size:7pt;margin:5px 0 2px;padding-top:3px}
+ label,.lab,.assume label{font-size:7pt}
+ input{font-size:8pt;padding:0 1px}
+ #mandate{font-size:10pt}
+ .inrow{grid-template-columns:1.2fr 1fr;margin-top:4px;gap:4px 14px}
+ .qs{gap:3px 10px}
+ .assume{grid-template-columns:1fr 1fr 1fr;gap:3px 10px;margin-top:4px}
+ table{font-size:7.5pt}
+ th{font-size:6.5pt}
+ th,td{padding:1px 6px 1px 0}
+ .btns,.tag{display:none}
+ #msgs{margin-top:4px}
+ .msg{font-size:7.5pt;padding:1px 6px}
+ #result{margin-top:6px;padding:6px 8px}
+ .big{font-size:10pt;margin-bottom:5px}
+ .rank{font-size:7.5pt;gap:1px 8px}
+ .rank .how{font-size:6.5pt}
+ .barw,.bar{height:8px}
+ .redrow{height:6px}
+ .side,.verdict,.note{font-size:7.5pt;margin-top:3px}
+ .grid2{grid-template-columns:1fr 1fr;gap:0 14px}
+ .formula{font-size:6.8pt}
+ footer{margin-top:5px;padding-top:3px;font-size:6.8pt}
+ footer p{margin:1px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <p class="kick">Leak finder for deal flow</p>
+ <h1>One Red Bar</h1>
+ <p class="lede">Enter your mandate, two answers and four stage counts. The page names the stage that costs you the most per year and what fixing half of that loss is worth. Correct the printout in pencil if a number changes.</p>
+</header>
+
+<section aria-label="Mandate">
+ <label for="mandate">Your mandate, in one line</label>
+ <input id="mandate" type="text" autocomplete="off" placeholder="What you buy, at what size, where, for how long">
+</section>
+
+<div class="inrow">
+ <section aria-label="Funnel">
+  <h2>Funnel</h2>
+  <table class="funnel">
+   <thead><tr><th>Stage</th><th>Count</th><th>Cost per deal lost here ($)</th></tr></thead>
+   <tbody>
+    <tr><td>1. Received</td><td><input id="n0" type="number" min="0" inputmode="numeric" aria-label="Received count"></td>
+     <td class="cost"><input id="c0" type="number" min="0" inputmode="decimal" placeholder="80" aria-label="Cost per deck rejected"><span class="tag" id="t_c0">edit this</span></td></tr>
+    <tr><td>2. Fits mandate</td><td><input id="n1" type="number" min="0" inputmode="numeric" aria-label="Fits mandate count"></td>
+     <td class="cost"><input id="c1" type="number" min="0" inputmode="decimal" placeholder="80" aria-label="Cost per fitting deal not taken to diligence"><span class="tag" id="t_c1">edit this</span></td></tr>
+    <tr><td>3. Diligence</td><td><input id="n2" type="number" min="0" inputmode="numeric" aria-label="Diligence count"></td>
+     <td class="cost"><input id="c2" type="number" min="0" inputmode="decimal" placeholder="40000" aria-label="Cost per diligence that died"><span class="tag" id="t_c2">edit this</span></td></tr>
+    <tr><td>4. Funded</td><td><input id="n3" type="number" min="0" inputmode="numeric" aria-label="Funded count"></td><td class="lab">No loss after funding</td></tr>
+   </tbody>
+  </table>
+  <p class="note">Grey costs are defaults. $80 is 0.4 hours at $200 an hour. $40,000 is a counsel and adviser bill for one diligence. Use your own rates.</p>
+ </section>
+
+ <section aria-label="Two questions and assumptions">
+  <h2>Two questions</h2>
+  <div class="qs">
+   <div><label for="cheque">1. Typical cheque size ($)</label><input id="cheque" type="number" min="0" inputmode="numeric"></div>
+   <div><label for="months">2. Months these counts cover</label><input id="months" type="number" min="1" inputmode="numeric"></div>
+  </div>
+  <h2>Assumptions</h2>
+  <div class="assume">
+   <div><label for="aiDeck">AI first read, $ per deck</label><input id="aiDeck" type="number" min="0" step="0.01" placeholder="0.30"></div>
+   <div><label for="sign">Analyst sign-off, $ per AI reject</label><input id="sign" type="number" min="0" placeholder="10"></div>
+   <div><label for="aiRoom">AI data-room read, $ per deal</label><input id="aiRoom" type="number" min="0" placeholder="600"></div>
+   <div><label for="catchR">Dead deals stopped before counsel, %</label><input id="catchR" type="number" min="0" max="100" placeholder="50"></div>
+   <div><label for="ret">Retainer screener, $ per year</label><input id="ret" type="number" min="0" placeholder="48000"></div>
+   <div><label for="share">Share of funded cheque, %</label><input id="share" type="number" min="0" step="0.1" placeholder="0.5"></div>
+  </div>
+  <div class="btns">
+   <button type="button" id="ex">Load example</button>
+   <button type="button" id="clr">Clear</button>
+   <button type="button" id="prt">Print A4</button>
+  </div>
+ </section>
+</div>
+
+<div id="msgs" role="status" aria-live="polite"></div>
+
+<section id="result" aria-live="polite"></section>
+
+<div class="grid2">
+ <section id="cases"></section>
+ <section id="ai"></section>
+ <section id="fees"></section>
+ <section>
+  <h2>Formula</h2>
+  <ol class="formula">
+   <li>lost(i) = count(i) − count(i+1)</li>
+   <li>loss(i) per year = lost(i) × cost(i) × 12 ÷ months</li>
+   <li>red bar = stage with the largest loss per year</li>
+   <li>half-fix = 0.5 × largest loss per year</li>
+   <li>AI first read = received × $/deck + rejects × sign-off</li>
+   <li>AI data room = diligence × $/read + dead × cost × (1 − stopped %)</li>
+   <li>share fee = share % × cheque × funded per year</li>
+  </ol>
+  <p class="note">Bad case: received and fits halve, diligence cost doubles. Good case: all costs fall 25%.</p>
+ </section>
+</div>
+
+<footer>
+ <p>Industrial designer: the one-sentence result and the red bar. Choreographer: the error messages, the filled example, the grey defaults. Family office CIO: the mandate line first and two questions only. Repair technician from 2140: ranking by dollars, the AI costs, the pencil-ready page.</p>
+ <p>Not investment, legal or tax advice. Fees, rates and tax treatment depend on your advisers and local rules. Enter your own figures. Inputs stay in this browser.</p>
+ <p>Published by OuterHaven Advisory.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var STG=["Received","Fits mandate","Diligence","Funded"];
+var NAME=["Screening","Fit to diligence","Diligence"];
+var DESC=["received, did not fit","fit, not taken further","diligence, did not fund"];
+var DEF={c0:80,c1:80,c2:40000,aiDeck:0.3,sign:10,aiRoom:600,catchR:50,ret:48000,share:0.5};
+var EX={mandate:"Minority stakes, $3–8M cheques, in profitable founder-led industrial firms in Northern Europe, held ten years or more.",cheque:5000000,months:12,n0:412,n1:38,n2:4,n3:2};
+Object.keys(DEF).forEach(function(k){EX[k]=DEF[k]});
+var IDS=Object.keys(EX);
+var KEY="onebar-leak-v1";
+
+function fill(o){IDS.forEach(function(k){$(k).value=(o[k]===undefined||o[k]===null)?"":o[k]})}
+function num(k){var v=String($(k).value).trim().replace(/,/g,"");return v===""?NaN:Number(v)}
+function dv(k){var v=num(k);return isNaN(v)?DEF[k]:v}
+function m(x){return (x<0?"−":"")+"$"+Math.round(Math.abs(x)).toLocaleString("en-US")}
+function fmt(x){return Math.round(x).toLocaleString("en-US")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function save(){try{var o={};IDS.forEach(function(k){o[k]=$(k).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var s=localStorage.getItem(KEY);if(!s)return false;var o=JSON.parse(s);IDS.forEach(function(k){if(k in o)$(k).value=o[k]});return true}catch(e){return false}}
+
+function calc(cnt,cost,f){
+ var lost=[0,1,2].map(function(i){return Math.max(0,cnt[i]-cnt[i+1])});
+ var L=lost.map(function(v,i){return v*cost[i]*f});
+ var t=0;L.forEach(function(v,i){if(v>L[t])t=i});
+ return{L:L,t:t,lost:lost};
+}
+
+function update(){
+ save();
+ Object.keys(DEF).forEach(function(k){
+  var el=$(k),raw=String(el.value).trim();
+  var d=raw===""||Number(raw)===DEF[k];
+  el.classList.toggle("def",d);
+  var t=$("t_"+k);if(t)t.hidden=!d;
+ });
+ var md=$("mandate").value.trim();
+ var cnt=[0,1,2,3].map(function(i){return num("n"+i)});
+ var mo=num("months"),cq=num("cheque");
+ var cost=["c0","c1","c2"].map(dv);
+ var msg=[],block=false;
+ if(!md){msg.push(["Add your mandate in one line. The page starts there.",1]);block=true}
+ else if(/opportunit/i.test(md)){msg.push(["Say what you buy. “Opportunities” says nothing.",0])}
+ if(!(mo>0)){msg.push(["Enter how many months these counts cover.",1]);block=true}
+ if(cost.some(function(v){return v<0})){msg.push(["Costs cannot be negative.",1]);block=true}
+ if(cnt.some(function(v){return isNaN(v)||v<0})){msg.push(["Enter a count for every stage. Use 0 if none.",1]);block=true}
+ else{
+  if(cnt[0]===0){msg.push(["Received is zero. There is no funnel to read.",1]);block=true}
+  for(var i=0;i<3;i++){if(cnt[i+1]>cnt[i]){msg.push(["Your counts rise between stages "+(i+1)+" and "+(i+2)+", check them.",1]);block=true}}
+  if(!block){var z=cnt.indexOf(0);if(z>0)msg.push([STG[z]+" is zero. The funnel stops there.",0])}
+ }
+ if(!(cq>0))msg.push(["Enter a cheque size to compare the two ways to pay.",0]);
+ $("msgs").innerHTML=msg.map(function(x){return '<div class="msg'+(x[1]?'':' info')+'">'+esc(x[0])+'</div>'}).join("");
+
+ if(block){
+  $("result").innerHTML='<p class="big">The bar stays off until the inputs pass.</p><p class="side">Fix the lines above, or press Load example.</p>';
+  ["cases","ai","fees"].forEach(function(id){$(id).innerHTML=""});
+  return;
+ }
+
+ var f=12/mo;
+ var B=calc(cnt,cost,f),top=B.t,topL=B.L[top];
+ var aiDeck=dv("aiDeck"),sign=dv("sign"),aiRoom=dv("aiRoom"),catchR=Math.min(100,Math.max(0,dv("catchR")))/100;
+ var ret=dv("ret"),share=dv("share")/100;
+
+ /* Result */
+ var r='<p class="lab">Mandate: '+esc(md)+'</p>';
+ if(topL<=0){
+  r+='<p class="big">No stage loses money in these counts.</p>';
+ }else{
+  r+='<p class="big"><b>'+NAME[top]+'</b> loses the most: '+m(topL)+' a year. Fixing half of it is worth <b>'+m(topL/2)+'</b> a year, '+m(topL/24)+' a month.</p>';
+  var ord=[0,1,2].sort(function(a,b){return B.L[b]-B.L[a]});
+  r+='<div class="rank">';
+  ord.forEach(function(i,k){
+   var w=topL>0?Math.max(0,B.L[i]/topL*100):0;
+   r+='<div><b>'+NAME[i]+'</b><br><span class="how">'+fmt(B.lost[i])+' '+DESC[i]+' × '+m(cost[i])+(mo!==12?' × 12/'+fmt(mo):'')+'</span></div>';
+   if(k===0){r+='<div class="barw"><div class="bar red" style="width:100%"></div></div>'}
+   else{r+='<div class="barw"><div class="bar" style="width:'+w.toFixed(1)+'%"></div></div>'}
+   r+='<div class="n">'+m(B.L[i])+'/yr</div>';
+  });
+  r+='</div>';
+  r+='<p class="side">AI first read of all '+fmt(cnt[0]*f)+' decks a year costs '+m(cnt[0]*aiDeck*f)+'. A person still signs off every reject.</p>';
+ }
+ $("result").innerHTML=r;
+
+ /* Cases */
+ var badCnt=[Math.round(cnt[0]*0.5),0,cnt[2],cnt[3]];
+ badCnt[1]=Math.min(badCnt[0],Math.max(Math.round(cnt[1]*0.5),cnt[2]));
+ if(badCnt[1]<cnt[2])badCnt[2]=badCnt[1];
+ if(badCnt[3]>badCnt[2])badCnt[3]=badCnt[2];
+ var badCost=[cost[0],cost[1],cost[2]*2];
+ var goodCost=cost.map(function(c){return c*0.75});
+ var Bd=calc(badCnt,badCost,f),G=calc(cnt,goodCost,f);
+ var cs=[["Bad",badCnt,badCost,Bd],["Base",cnt,cost,B],["Good",cnt,goodCost,G]];
+ var h='<h2>Three cases</h2><table><thead><tr><th></th>'+cs.map(function(c){return '<th class="n">'+c[0]+'</th>'}).join("")+'</tr></thead><tbody>';
+ function row(lbl,fn){h+='<tr><td>'+lbl+'</td>'+cs.map(function(c){return '<td class="n">'+fn(c)+'</td>'}).join("")+'</tr>'}
+ row("Received",function(c){return fmt(c[1][0])});
+ row("Fits mandate",function(c){return fmt(c[1][1])});
+ row("Diligence",function(c){return fmt(c[1][2])});
+ row("Funded",function(c){return fmt(c[1][3])});
+ row("Cost per deck",function(c){return m(c[2][0])});
+ row("Cost per dead diligence",function(c){return m(c[2][2])});
+ row("<b>Largest leak</b>",function(c){return c[3].L[c[3].t]>0?'<b>'+NAME[c[3].t]+'</b>':'none'});
+ row("Lost per year",function(c){return m(c[3].L[c[3].t])});
+ row("Half-fix per year",function(c){return m(c[3].L[c[3].t]/2)});
+ h+='</tbody></table>';
+ if(topL>0){
+  if(Bd.t===top&&Bd.L[Bd.t]>0){
+   h+='<p class="verdict"><b>The plan survives the bad case.</b> The red bar stays on '+NAME[top]+' and the half-fix is worth '+m(Bd.L[Bd.t]/2)+' a year.</p>';
+  }else{
+   h+='<p class="verdict"><b>Safer setting: fix '+NAME[Bd.t]+' first.</b> It leads in the bad case, where half of it is worth '+m(Bd.L[Bd.t]/2)+' a year.</p>';
+   h+='<p class="verdict">The plan does not survive the bad case. In the base case '+NAME[top]+' leads at '+m(topL)+' a year.</p>';
+  }
+  var ord2=[0,1,2].sort(function(a,b){return B.L[b]-B.L[a]}),s=ord2[1];
+  if(B.L[s]>0&&B.lost[top]>0&&cost[s]>0){
+   var floor=B.L[s]/(B.lost[top]*f),vol=B.L[top]/(cost[s]*f);
+   h+='<p class="note">How far it holds: the red bar stays on '+NAME[top]+' until its cost per lost deal falls below '+m(floor)+', or until more than '+fmt(Math.floor(vol))+' deals are lost at '+NAME[s]+' in '+fmt(mo)+' months.</p>';
+  }
+ }
+ $("cases").innerHTML=h;
+
+ /* AI */
+ function first(c){var w=c[3].lost[0]*c[2][0]*f;var a=(c[1][0]*aiDeck+c[3].lost[0]*sign)*f;return[w,a]}
+ function room(c){var w=c[3].lost[2]*c[2][2]*f;var a=(c[1][2]*aiRoom+c[3].lost[2]*c[2][2]*(1-catchR))*f;return[w,a]}
+ var fb=first(cs[1]),fd=first(cs[0]),rb=room(cs[1]),rd=room(cs[0]);
+ var a='<h2>With and without AI, per year</h2><table><thead><tr><th>Step</th><th class="n">Without AI</th><th class="n">With AI</th><th class="n">Saved</th></tr></thead><tbody>';
+ function arow(l,v){a+='<tr><td>'+l+'</td><td class="n">'+m(v[0])+'</td><td class="n">'+m(v[1])+'</td><td class="n">'+m(v[0]-v[1])+'</td></tr>'}
+ arow("First read, base",fb);arow("First read, bad",fd);
+ arow("Data room, base",rb);arow("Data room, bad",rd);
+ a+='</tbody></table>';
+ a+='<p class="note">First read: the model checks each deck against the mandate line. A person signs off every reject and reads every deck it passes.</p>';
+ var be=(B.lost[2]>0&&cost[2]>0)?(cnt[2]*aiRoom)/(B.lost[2]*cost[2]):NaN;
+ a+='<p class="note">Data room: the model flags breaks before counsel starts. The analyst checks each flag. Counsel still runs full diligence on deals that go ahead. The CIO decides.'+(isFinite(be)?' It pays for itself if it stops '+(be*100).toFixed(1)+'% of dead deals early. The table assumes '+Math.round(catchR*100)+'%.':'')+'</p>';
+ $("ai").innerHTML=a;
+
+ /* Fees */
+ var fe='<h2>Two ways to pay for screening</h2>';
+ if(cq>0){
+  var fy=cnt[3]*f,shBase=share*cq*fy,per=share*cq;
+  fe+='<table><thead><tr><th>Same inputs</th><th class="n">Retainer</th><th class="n">Share of cheque</th></tr></thead><tbody>';
+  fe+='<tr><td>Base: '+fmt(fy)+' funded a year</td><td class="n">'+m(ret)+'</td><td class="n">'+m(shBase)+'</td></tr>';
+  fe+='<tr><td>Bad: nothing funds</td><td class="n">'+m(ret)+'</td><td class="n">$0</td></tr>';
+  fe+='<tr><td>Per funded deal</td><td class="n">fixed</td><td class="n">'+m(per)+'</td></tr>';
+  fe+='</tbody></table>';
+  if(per>0){
+   var brk=ret/per;
+   fe+='<p class="note">The share costs less up to '+brk.toFixed(1)+' funded deals a year. Above that the retainer costs less. In the base case the '+(shBase<ret?'share':(shBase>ret?'retainer':'two are level and the retainer'))+' costs less'+(shBase!==ret?', by '+m(Math.abs(ret-shBase)):'')+'.</p>';
+  }
+  fe+='<p class="note">The retainer is paid whether anything funds. The share is paid on funded deals only.</p>';
+ }else{
+  fe+='<p class="note">Enter a cheque size above to compare a yearly retainer with a share of funded cheques.</p>';
+ }
+ $("fees").innerHTML=fe;
+}
+
+IDS.forEach(function(k){$(k).addEventListener("input",update)});
+$("ex").addEventListener("click",function(){fill(EX);update()});
+$("clr").addEventListener("click",function(){var o={};IDS.forEach(function(k){o[k]=""});fill(o);update();$("mandate").focus()});
+$("prt").addEventListener("click",function(){window.print()});
+
+fill(EX);
+load();
+update();
+})();
+</script>
+</body>
+</html>

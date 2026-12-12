@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-12: Stack First
+### 2026-12-13: One Red Bar, priced
 
-<a href="days/2026-12-12/"><img src="days/2026-12-12/team.png" alt="Team for 2026-12-12: Ceramicist · Bookbinder · Merchant banker · The Fool" width="100%"></a>
+<a href="days/2026-12-13/"><img src="days/2026-12-13/team.png" alt="Team for 2026-12-13: Industrial designer · Choreographer · Family office CIO · Repair technician from 2140" width="100%"></a>
 
-**Task:** Pipeline health check: deals by stage and age give a list of stalled deals and the total value at risk.
+**Task:** Leak finder: a funnel of stages with counts gives the stage that loses the most and what fixing half of that loss would be worth.
 
-**Decision:** The page takes a pipeline typed in row by row (stage, days in stage, and capital stack) and, as each key is pressed, lists stalled deals with their reason, the unplaced capital at risk, and a retainer-versus-share comparison under the sa...
+**Decision:** The page takes a one-line mandate, four stage counts and a cost per stage, ranks the stages by money lost per year, and puts a red bar on the worst stage with the value of halving that loss.
 
-<a href="days/2026-12-12/"><img src="days/2026-12-12/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-13/"><img src="days/2026-12-13/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-12/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-13/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-13](days/2026-12-13/) | <a href="days/2026-12-13/"><img src="days/2026-12-13/artifact-1.png" alt="One Red Bar, priced" width="160"></a> | One Red Bar, priced | Industrial designer · Choreographer · Family office CIO · Repair technician from 2140 |
 | [2026-12-12](days/2026-12-12/) | <a href="days/2026-12-12/"><img src="days/2026-12-12/artifact-1.png" alt="Stack First" width="160"></a> | Stack First | Ceramicist · Bookbinder · Merchant banker · The Fool |
 | [2026-12-11](days/2026-12-11/) | <a href="days/2026-12-11/"><img src="days/2026-12-11/artifact-1.png" alt="Dry Fit" width="160"></a> | Dry Fit | Furniture maker · Stand-up comedian · Fund manager raising capital · The Trickster |
 | [2026-12-10](days/2026-12-10/) | <a href="days/2026-12-10/"><img src="days/2026-12-10/artifact-1.png" alt="The Handover File" width="160"></a> | The Handover File | Front-end engineer · Creative coder · Retiring owner with no successor · Clockwork beetle |
 | [2026-12-09](days/2026-12-09/) | <a href="days/2026-12-09/"><img src="days/2026-12-09/artifact-1.png" alt="Three Panels" width="160"></a> | Three Panels | Comic artist · Museum curator · Private equity principal · Archivist from 2300 |
 | [2026-12-08](days/2026-12-08/) | <a href="days/2026-12-08/"><img src="days/2026-12-08/artifact-1.png" alt="Last Month in Dollars" width="160"></a> | Last Month in Dollars | Perfumer · Glassblower · Home services owner · Glass fox |
 | [2026-12-06](days/2026-12-06/) | <a href="days/2026-12-06/"><img src="days/2026-12-06/artifact-1.png" alt="Ledger of Hands" width="160"></a> | Ledger of Hands | Upholsterer · Calligrapher · Accounting firm partner · Time |
-| [2026-12-05](days/2026-12-05/) | <a href="days/2026-12-05/"><img src="days/2026-12-05/artifact-1.png" alt="Stay-In Sheet" width="160"></a> | Stay-In Sheet | Packaging designer · Window dresser · Investment banker · Mary Anning |
 
-[All 67 days](ARCHIVE.md)
+[All 68 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
