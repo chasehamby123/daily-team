@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dropped Stitch: fit targets lost to slow replies</title>
+<style>
+:root{
+  --stage:#1c1916;--panel:#24201c;--edge:#3a332c;
+  --wool:#ebe3d4;--dim:#9a907f;--lamp:#f0c36a;--madder:#c9502f;--indigo:#6f86a8;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stage);color:var(--wool);font:16px/1.5 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 40px}
+header h1{font:600 30px/1.15 var(--serif);margin:0 0 6px;letter-spacing:.2px}
+header p{margin:0;color:var(--dim);max-width:640px}
+.selvedge{height:6px;margin:18px 0 22px;background:repeating-linear-gradient(90deg,var(--madder) 0 8px,transparent 8px 12px,var(--wool) 12px 20px,transparent 20px 24px);opacity:.55}
+label.step{display:block;font-weight:600;margin-bottom:6px}
+label.step span{color:var(--lamp);font-family:var(--mono);margin-right:6px}
+textarea{width:100%;min-height:64px;resize:vertical;background:#15120f;color:var(--wool);border:1px solid var(--edge);border-left:4px solid var(--lamp);border-radius:4px;padding:12px;font:16px/1.4 var(--mono)}
+textarea:focus{outline:2px solid var(--lamp);outline-offset:2px}
+.help{color:var(--dim);font-size:14px;margin:6px 0 0}
+.readas{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:4px;word-break:break-word}
+.readas b{color:var(--wool);font-weight:500}
+.warn{color:var(--madder)}
+.lit{margin:26px 0 10px;padding:30px 20px 26px;text-align:center;border-radius:6px;
+  background:radial-gradient(ellipse 55% 70% at 50% 40%,rgba(240,195,106,.20),rgba(240,195,106,0) 70%)}
+.big{font:700 72px/1 var(--serif);color:var(--lamp);margin:0}
+.bigcap{font-size:18px;margin:8px 0 4px}
+.bigsub{color:var(--dim);font-size:14px;margin:0}
+.verdict{border:1px solid var(--edge);border-left:4px solid var(--indigo);background:var(--panel);padding:12px 14px;border-radius:4px;margin:14px 0}
+.verdict.fail{border-left-color:var(--madder)}
+.verdict p{margin:4px 0}
+h2{font:600 20px/1.25 var(--serif);margin:34px 0 8px}
+h2 small{font:400 13px var(--sans);color:var(--dim);margin-left:6px}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rung{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:10px}
+.rung .n{font:600 24px/1.1 var(--serif)}
+.rung .l{font-size:13px;color:var(--dim)}
+.room{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:start}
+.chairs{display:flex;flex-wrap:wrap;gap:3px;background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:10px;min-height:44px}
+.chair{width:9px;height:11px;border:1.5px solid var(--madder);border-top-width:4px;border-radius:1px}
+.chair.board{border-color:var(--lamp)}
+.roomcap{font-size:13px;color:var(--dim);margin-top:4px}
+.dimpanel{opacity:.86}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--edge);padding:7px 8px;text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left;color:var(--dim);font-weight:400}
+.tbl thead th{color:var(--wool);font-weight:600}
+.tbl .inp{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400;display:block}
+.tbl tr.key td{color:var(--wool);font-weight:600}
+.tbl tr.key td:first-child{color:var(--wool)}
+.scroll{overflow-x:auto}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.path{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:12px}
+.path h3{margin:0 0 6px;font:600 16px var(--serif)}
+.path.short{border-top:3px solid var(--indigo)}
+.path.usual{border-top:3px solid var(--dim)}
+ul.rev{margin:6px 0;padding-left:20px}
+.forward{font:17px/1.5 var(--serif);background:var(--panel);border:1px dashed var(--edge);padding:14px;border-radius:4px}
+pre.formula{font:13px/1.55 var(--mono);background:#15120f;border:1px solid var(--edge);padding:12px;border-radius:4px;white-space:pre-wrap;color:var(--wool);margin:0}
+.note{font-size:13px;color:var(--dim)}
+.credits{font-size:12px;color:var(--dim);border-top:1px solid var(--edge);margin-top:34px;padding-top:12px}
+footer{font-size:12px;color:var(--dim);margin-top:8px}
+@media (max-width:680px){
+  .big{font-size:60px}
+  .ladder{grid-template-columns:1fr 1fr}
+  .room,.paths{grid-template-columns:1fr}
+  header h1{font-size:25px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .big{transition:color .3s}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  :root{--stage:#fff;--panel:#fff;--edge:#bbb;--wool:#111;--dim:#444;--lamp:#8a5a00;--madder:#a33a1f;--indigo:#33507a}
+  body{background:#fff}
+  .lit{background:none;border:1px solid #bbb}
+  textarea{border:1px solid #999;color:#111;background:#fff;min-height:0}
+  .dimpanel{opacity:1}
+  h2,.path,.verdict,.rung{break-inside:avoid}
+  .wrap{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>The Dropped Stitch</h1>
+  <p>One slow reply to a fit teaser does not stay one loss. It runs down the whole year. This page counts the fit targets that sign with another buyer while you wait.</p>
+</header>
+<div class="selvedge" aria-hidden="true"></div>
+
+<label class="step" for="line"><span>1</span>Paste one line of pipeline numbers.</label>
+<textarea id="line" spellcheck="false" autocomplete="off">inbound 30  fit 6  reply 9d  close 12%  size 40M  months 9  board 3</textarea>
+<p class="help">Labels: inbound (teasers a month), fit (count or %), reply (median days to first reply), close (%), board (acquisitions the board wants). Two optional questions: size (typical deal) and months (how long your data runs). Any other word is dropped before parsing. The line is read in this browser and goes nowhere else.</p>
+<div class="readas" id="readas"></div>
+
+<section class="lit" aria-live="polite">
+  <p class="big" id="big">-</p>
+  <p class="bigcap">fit targets lost to another buyer each month</p>
+  <p class="bigsub" id="bigsub"></p>
+</section>
+
+<div class="verdict" id="verdict"></div>
+
+<h2>The run <small>the same leak at four sizes</small></h2>
+<div class="ladder" id="ladder"></div>
+
+<h2>The waiting room <small>one chair per fit target lost, ten years at base</small></h2>
+<div class="room">
+  <div><div class="chairs" id="chairs" aria-label="Chairs for fit targets lost over ten years"></div><div class="roomcap" id="roomcap"></div></div>
+  <div><div class="chairs" id="boardchairs" aria-label="Chairs for the board target"></div><div class="roomcap" id="boardcap"></div></div>
+</div>
+
+<div class="dimpanel">
+<h2>Three cases <small>bad, base, good, with the inputs behind each</small></h2>
+<div class="scroll"><table class="tbl" id="cases"></table></div>
+
+<h2>AI fit screen <small>with and without, per month</small></h2>
+<div class="scroll"><table class="tbl" id="ai"></table></div>
+<p class="note">Assumed: an analyst takes 6 hours to read a teaser against your core business. With an AI first read, a person spends under 1 hour reviewing it. With AI, first reply moves to 2 days in base and good cases and 4 days in the bad case, where sign-off queues.</p>
+<p><b>A person still reviews:</b></p>
+<ul class="rev">
+  <li>Fit scores reviewed and signed by your corp dev lead, by name, before any NDA goes out.</li>
+  <li>An analyst checks each AI fit reason against your written core-business thesis.</li>
+  <li>The integration lead reviews every target marked fit before first contact.</li>
+</ul>
+<p class="note">Teaser text stays in your own tools. This page only sees the numbers you paste.</p>
+
+<h2>Two ways to act on a fit you would lose <small>same inputs, each with its bad case</small></h2>
+<div class="paths">
+  <div class="path usual"><h3>Buy 100%</h3><div class="scroll"><table class="tbl" id="buy"></table></div></div>
+  <div class="path short"><h3>20% stake, 24-month option</h3><div class="scroll"><table class="tbl" id="stake"></table></div></div>
+</div>
+<p class="note">Recovered deals assume first reply moves to 2 days. Bad case: volume halved, close rate halved, one integration fails. Option price, terms, accounting, and whether a minority stake counts toward the board's target depend on your counterparty, your board, and local rules. Enter your own. This is not investment, legal, or tax advice.</p>
+
+<h2>To forward</h2>
+<p class="forward" id="forward"></p>
+<p class="note" id="qual"></p>
+
+<h2>Formula</h2>
+<pre class="formula" id="formula"></pre>
+</div>
+
+<p class="credits">Textile designer: the monthly run, the four-size ladder, and the switch from deals to fit targets after the bad case. Lighting designer: one lit number, the dim panel, the AI screen hours, and an open question on whether faster is always better. Corporate development head (buyer): the numbers-only paste read in the browser, fit weighting, named sign-off, and the 20% stake path. Gulliver: the waiting room, with the board's chairs drawn at the same scale.</p>
+<footer>Published by OuterHaven Advisory.</footer>
+</div>
+
+<script>
+(function(){
+  var LABELS=["inbound","fit","reply","close","size","months","board","decay"];
+  var NUM=/^\$?\d+(\.\d+)?(%|d|days?|k|m|mm|b)?$/;
+  var el=function(id){return document.getElementById(id);};
+
+  function parse(raw){
+    var toks=raw.toLowerCase().replace(/[,;:=|\/()]+/g," ").split(/\s+/).filter(Boolean);
+    var kept=[],dropped=0,i;
+    for(i=0;i<toks.length;i++){
+      var t=toks[i];
+      if(LABELS.indexOf(t)>-1||NUM.test(t)||t==="%"||t==="days"||t==="day") kept.push(t); else dropped++;
+    }
+    var v={};
+    for(i=0;i<kept.length;i++){
+      var lab=kept[i];
+      if(LABELS.indexOf(lab)<0)continue;
+      var n=kept[i+1];
+      if(!n||!NUM.test(n))continue;
+      var pct=/%$/.test(n)||kept[i+2]==="%";
+      var x=parseFloat(n.replace(/[^\d.]/g,""));
+      var suf=(n.match(/(k|mm|m|b)$/)||[])[1];
+      if(suf==="k")x*=1e3; else if(suf==="m"||suf==="mm")x*=1e6; else if(suf==="b")x*=1e9;
+      v[lab]={x:x,pct:pct,suf:suf};
+    }
+    return {v:v,kept:kept,dropped:dropped};
+  }
+
+  function f(n){if(!isFinite(n))return "-";var a=Math.abs(n);return a<10?n.toFixed(a<1?2:1):Math.round(n).toLocaleString("en-US");}
+  function pc(n){return Math.round(n*100)+"%";}
+  function usd(n){if(n>=1e9)return "$"+(n/1e9).toFixed(1)+"B";if(n>=1e6)return "$"+(Math.round(n/1e5)/10)+"M";return "$"+Math.round(n).toLocaleString("en-US");}
+  function L(d,k){return Math.min(1,k*Math.max(0,d-2));}
+  function calc(inb,share,d,c,k){var F=inb*share,lm=F*L(d,k);return {inb:inb,F:F,d:d,c:c,lostMo:lm,lostYr:lm*12,dealsYr:lm*12*c};}
+  function row(label,cells,cls){return "<tr"+(cls?' class="'+cls+'"':"")+"><td>"+label+"</td>"+cells.map(function(x){return "<td>"+x+"</td>";}).join("")+"</tr>";}
+
+  function render(){
+    var p=parse(el("line").value),v=p.v;
+    var ra="Read as: <b>"+(p.kept.join(" ")||"nothing yet")+"</b>";
+    if(p.dropped)ra+=' <span class="warn">Dropped '+p.dropped+" word"+(p.dropped>1?"s":"")+" that were not numbers or labels.</span>";
+    el("readas").innerHTML=ra.replace(/<b>([^<]*)<\/b>/,function(m,s){var d=document.createElement("b");d.textContent=s;return d.outerHTML;});
+
+    if(!v.inbound||!v.reply||!v.close){
+      el("big").textContent="-";
+      el("bigsub").textContent="Needs at least inbound, reply, and close.";
+      el("verdict").innerHTML="<p>Paste a line such as: inbound 30 fit 6 reply 9d close 12%</p>";
+      return;
+    }
+    var inb=v.inbound.x,d=v.reply.x;
+    var c=v.close.pct||v.close.x>1?v.close.x/100:v.close.x;
+    var share=0.2,fitNote="fit share 20% (default)";
+    if(v.fit){share=v.fit.pct?v.fit.x/100:Math.min(1,v.fit.x/inb);fitNote="fit "+f(inb*share)+" a month";}
+    var k=v.decay?(v.decay.pct||v.decay.x>=1?v.decay.x/100:v.decay.x):0.04;
+    var board=v.board?v.board.x:3;
+    var size=v.size?(v.size.suf?v.size.x:(v.size.x<1000?v.size.x*1e6:v.size.x)):null;
+    var months=v.months?v.months.x:null;
+
+    var base=calc(inb,share,d,c,k),bad=calc(inb*.5,share,d,c*.5,k),good=calc(inb*1.5,share,d,Math.min(1,c*1.5),k);
+
+    el("big").textContent=f(base.lostMo);
+    el("bigsub").textContent=f(base.F)+" fit teasers a month, median reply "+f(d)+" days, "+pc(L(d,k))+" of fits gone before you reply. About "+f(base.lostYr)+" a year against a board target of "+f(board)+".";
+
+    // survival
+    var holds=bad.lostYr>=board&&bad.lostYr>0;
+    var vh="";
+    if(holds){
+      var dBreak=2+board/(12*bad.F*k);
+      var fBreak=2*board/(12*L(d,k));
+      vh+="<p><b>The headline holds in the bad case.</b> With volume and close rate both halved, slow replies still lose "+f(bad.lostYr)+" fit targets a year, more than the board's "+f(board)+".</p>";
+      vh+="<p>It breaks if median reply falls below "+f(dBreak)+" days, or if fit teasers fall below "+f(fBreak)+" a month at today's reply time.</p>";
+    }else{
+      vh+="<p><b>Safer setting first:</b> report "+f(base.lostYr)+" fit targets lost a year at base, without comparing it to the board target.</p>";
+      vh+="<p>The headline does not hold in the bad case. Bad-case loss is "+f(bad.lostYr)+" fit targets a year, under the board's "+f(board)+". At "+f(d)+" days, reply time is not your main leak.</p>";
+    }
+    vh+="<p>"+(bad.dealsYr>=1?"Deals lost also holds in the bad case ("+f(bad.dealsYr)+" a year).":"Deals lost does not hold in the bad case ("+f(bad.dealsYr)+" a year), so the headline counts fit targets, not deals.")+"</p>";
+    el("verdict").className="verdict"+(holds?"":" fail");
+    el("verdict").innerHTML=vh;
+
+    // ladder
+    var oneFitDay=k*share;
+    el("ladder").innerHTML=[
+      [pc(oneFitDay),"chance a teaser is a fit that walks, for one day of delay past day 2"],
+      [f(base.lostMo),"fit targets lost in one month"],
+      [f(base.lostMo*10),"in ten months"],
+      [f(base.lostMo*120),"in ten years"]
+    ].map(function(r){return '<div class="rung"><div class="n">'+r[0]+'</div><div class="l">'+r[1]+"</div></div>";}).join("");
+
+    // chairs
+    var n10=Math.round(base.lostMo*120),cap=600,show=Math.min(n10,cap),h="";
+    for(var i=0;i<show;i++)h+='<span class="chair"></span>';
+    el("chairs").innerHTML=h;
+    el("roomcap").textContent=n10+" chairs: fit targets that went to another buyer over ten years at base."+(n10>cap?" Showing "+cap+".":"");
+    var bh="";for(i=0;i<Math.min(Math.round(board),60);i++)bh+='<span class="chair board"></span>';
+    el("boardchairs").innerHTML=bh;
+    el("boardcap").textContent=f(board)+" chairs: the board's target, same scale.";
+
+    // cases
+    function head(){return "<thead><tr><th></th>"+[["Bad",bad,"inbound ×0.5, close ×0.5"],["Base",base,"as pasted"],["Good",good,"inbound ×1.5, close ×1.5"]].map(function(x){return "<th>"+x[0]+'<span class="inp">'+x[2]+"</span></th>";}).join("")+"</tr></thead>";}
+    var cs=[bad,base,good];
+    el("cases").innerHTML=head()+"<tbody>"+
+      row("Inbound teasers a month",cs.map(function(x){return f(x.inb);}))+
+      row("Fit teasers a month",cs.map(function(x){return f(x.F);}))+
+      row("Median reply, days",cs.map(function(x){return f(x.d);}))+
+      row("Close rate",cs.map(function(x){return pc(x.c);}))+
+      row("Fit targets lost a month",cs.map(function(x){return f(x.lostMo);}),"key")+
+      row("Fit targets lost a year",cs.map(function(x){return f(x.lostYr);}),"key")+
+      row("Deals that slipped a year",cs.map(function(x){return f(x.dealsYr);}))+
+      "</tbody>";
+
+    // AI
+    var aiD=[4,2,2];
+    var ai=cs.map(function(x,j){var a=calc(x.inb,share,aiD[j],x.c,k);return {hm:x.inb*6,ha:x.inb*1,dm:x.d,da:aiD[j],lm:x.lostMo,la:a.lostMo};});
+    el("ai").innerHTML=head()+"<tbody>"+
+      row("Analyst hours, no AI",ai.map(function(a){return f(a.hm);}))+
+      row("Review hours, with AI",ai.map(function(a){return f(a.ha);}))+
+      row("Hours saved",ai.map(function(a){return f(a.hm-a.ha);}),"key")+
+      row("First reply, days: no AI / AI",ai.map(function(a){return f(a.dm)+" / "+f(a.da);}))+
+      row("Fit targets lost a month: no AI / AI",ai.map(function(a){return f(a.lm)+" / "+f(a.la);}),"key")+
+      "</tbody>";
+
+    // paths
+    function pathTbl(stake){
+      if(!size)return "<tbody>"+row("Add size, e.g. size 40M",["","",""])+"</tbody>";
+      var share0=stake?0.2:1;
+      return head()+"<tbody>"+
+        row("Deals recovered a year",cs.map(function(x){return f(x.dealsYr);}))+
+        row("Capital now, per deal",cs.map(function(){return usd(size*share0);}))+
+        row("Capital now, a year",cs.map(function(x){return usd(size*share0*x.dealsYr);}))+
+        row("Lost if one integration fails",cs.map(function(){return usd(size*share0);}),"key")+
+        row(stake?"Rest of the target":"Control",cs.map(function(){return stake?"option on 80% within 24 months":"full, at close";}))+
+        row("Counts toward board target",cs.map(function(){return stake?"when exercised, or if board counts stakes":"at close";}))+
+        "</tbody>";
+    }
+    el("buy").innerHTML=pathTbl(false);
+    el("stake").innerHTML=pathTbl(true);
+
+    el("forward").textContent="At a "+f(d)+"-day median first reply, we lose about "+f(base.lostMo)+" fit targets a month to other buyers, about "+f(base.lostYr)+" a year, against a board target of "+f(board)+". With volume and close rate both halved, it is still "+f(bad.lostYr)+" a year.";
+    var q;
+    if(size&&months){q=(size>=20e6&&months>=6)?"At "+usd(size)+" deals and "+f(months)+" months of data, these figures are firm enough to put in front of the board.":"Under $20M deal size or 6 months of data, treat these figures as a first read.";}
+    else q="Add size and months to the line to see how firm these figures are.";
+    el("qual").textContent=q;
+
+    el("formula").textContent=
+      "lost share      = min(1, decay × max(0, reply − 2))      decay = "+pc(k)+" a day\n"+
+      "fit a month     = inbound × fit share                    "+fitNote+"\n"+
+      "fits lost/month = fit a month × lost share               = "+f(base.F)+" × "+pc(L(d,k))+" = "+f(base.lostMo)+"\n"+
+      "fits lost/year  = fits lost/month × 12                   = "+f(base.lostYr)+"\n"+
+      "deals lost/year = fits lost/year × close                 = "+f(base.dealsYr)+"\n"+
+      "bad case        = inbound × 0.5, close × 0.5\n"+
+      "good case       = inbound × 1.5, close × 1.5\n"+
+      "holds when      bad-case fits lost/year ≥ board target\n"+
+      "AI hours        = inbound × 1, analyst hours = inbound × 6\n"+
+      "stake capital   = size × 0.2, buy capital = size × 1";
+  }
+
+  el("line").addEventListener("input",render);
+  render();
+})();
+</script>
+</body>
+</html>

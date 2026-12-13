@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 68 days recorded.
+Every daily team and the asset it made, newest first. 69 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-14](days/2026-12-14/) | The Dropped Stitch | Textile designer · Lighting designer · Corporate development head · Gulliver | The user does exactly one thing on the page. | [asset](days/2026-12-14/artifact-1.html) |
 | [2026-12-13](days/2026-12-13/) | One Red Bar, priced | Industrial designer · Choreographer · Family office CIO · Repair technician from 2140 | Prints on one A4 page. | [asset](days/2026-12-13/artifact-1.html) |
 | [2026-12-12](days/2026-12-12/) | Stack First | Ceramicist · Bookbinder · Merchant banker · The Fool | Results update as the user types, with no submit button. | [asset](days/2026-12-12/artifact-1.html) |
 | [2026-12-11](days/2026-12-11/) | Dry Fit | Furniture maker · Stand-up comedian · Fund manager raising capital · The Trickster | Learnable in 30 seconds. | [asset](days/2026-12-11/artifact-1.html) |
