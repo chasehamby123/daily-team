@@ -1,0 +1,96 @@
+{
+  "facts": {
+    "week": {
+      "start": "2026-12-14",
+      "end": "2026-12-20"
+    },
+    "repository": "chasehamby123/daily-team",
+    "changes": {
+      "commits": [],
+      "testsAtStart": 70,
+      "testsAtEnd": 70
+    },
+    "days": [
+      {
+        "date": "2026-12-14",
+        "status": "ok",
+        "task": "Missed opportunity counter",
+        "concept": "The Dropped Stitch",
+        "decision": "The page takes one pasted line of pipeline numbers and shows how many fit targets went to another buyer each month and how that adds up against the board's acquisition target.",
+        "constraint": "The user does exactly one thing on the page.",
+        "roles": [
+          "Textile designer",
+          "Lighting designer",
+          "Corporate development head"
+        ],
+        "guest": {
+          "name": "Gulliver",
+          "kind": "literary"
+        },
+        "temperaments": [
+          "Praises an idea, then takes it apart.",
+          "Tells a story from the workshop instead of arguing.",
+          "Treats every rule as a challenge.",
+          "Sides with whoever is losing."
+        ],
+        "format": "current",
+        "deadlock": false,
+        "referee": false,
+        "clashLines": 10,
+        "planProblems": [
+          "Corporate development head (buyer; outerhaven) speaks 4 times in the Clash, more than 3",
+          "session is 1223 words, more than 1200"
+        ],
+        "artifacts": [
+          {
+            "file": "artifact-1.html",
+            "lead": 1,
+            "status": "ok",
+            "problems": [],
+            "bytes": 18915
+          }
+        ]
+      }
+    ],
+    "seasons": [],
+    "github": {
+      "suggestionsOpenedThisWeekCount": 0,
+      "issuesOpenedCount": 0,
+      "issuesClosedCount": 0,
+      "issuesOpenedAndClosedCount": 0,
+      "issuesOpened": [],
+      "issuesClosed": [],
+      "prsMerged": [],
+      "openSuggestionsNow": []
+    },
+    "metrics": {
+      "days": 1,
+      "failed": 0,
+      "flagged": 1,
+      "deadlocks": 0,
+      "refereed": 0,
+      "meanClashLines": 10,
+      "artifacts": 1,
+      "meanArtifactKB": 18,
+      "guestKinds": {
+        "literary": 1
+      },
+      "commits": 0,
+      "commitsByArea": {},
+      "testsAtEnd": 70
+    },
+    "trend": {
+      "days": 1,
+      "failed": 0,
+      "flagged": 1,
+      "deadlocks": 0,
+      "refereed": 0,
+      "artifacts": 1,
+      "commits": 0,
+      "testsAtEnd": 0
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "status": "ok",
+  "problems": []
+}
