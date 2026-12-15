@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warp and Weft: a priority sorter for search fund problems</title>
+<style>
+:root{--linen:#f3eee3;--card:#faf7f0;--ink:#1e2230;--mute:#5d5a52;--warp:#2d4778;--weft:#a3432c;--grey:#b3ada1;--line:#d6cdbb;--soft:#ebe4d4;--ok:#2f6b45;--bad:#a3432c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--linen);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 22px;padding:8px 14px 7px;border-bottom:2px solid var(--warp)}
+h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:.01em}
+h1 .w{color:var(--warp)} h1 .f{color:var(--weft)}
+.tag{margin:2px 0 0;color:var(--mute);font-size:12px;max-width:430px}
+.qs{display:flex;gap:16px;flex-wrap:wrap}
+.q{display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:12px}
+.q .row{display:flex;align-items:center;gap:6px;font-weight:400}
+.note{color:var(--mute);font-size:11px;font-weight:400}
+input[type=number],input[type=text]{font:inherit;font-size:13px;padding:2px 4px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:3px;height:24px}
+#eq{width:110px}#mo{width:56px}
+button{font:inherit;font-size:12px;padding:3px 10px;border:1px solid var(--warp);background:var(--card);color:var(--warp);border-radius:3px;cursor:pointer;height:26px}
+button:hover{background:var(--soft)}
+.btns{display:flex;gap:6px;align-items:center;margin-left:auto}
+.tabs{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:330px 350px 1fr;gap:14px;padding:8px 14px}
+section{min-height:0;overflow:hidden}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 4px;font-weight:700}
+svg#g{display:block;width:100%;max-width:330px;height:auto;touch-action:none;user-select:none}
+.dot{cursor:grab;transition:transform .15s}
+.dot:focus{outline:none}
+.dot:focus circle{stroke:var(--ink);stroke-width:2.5}
+.dot circle{fill:var(--grey);stroke:#fff;stroke-width:1.5}
+.dot text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dot.pk circle{fill:var(--weft)}
+.list{margin-top:4px}
+.lr{display:grid;grid-template-columns:16px 1fr 50px 50px 38px;gap:4px;align-items:center;min-height:25px;border-bottom:1px solid var(--soft)}
+.lr.hd{font-size:10px;color:var(--mute);min-height:16px;text-transform:uppercase;letter-spacing:.04em}
+.lr input[type=number]{width:50px;height:22px;font-size:12px}
+.lr .nm{display:flex;gap:4px;align-items:center;min-width:0}
+.lr .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .nm input{width:100%;height:22px;font-size:12px}
+.lr .ed{height:20px;padding:0 5px;font-size:10px;border-color:var(--line);color:var(--mute)}
+.lr .n{font-weight:700;color:var(--mute)}
+.lr.gr{opacity:.55}
+.lr.pk .n,.lr.pk .nm span{color:var(--weft);font-weight:700}
+.lr .dl{text-align:right;font-size:12px}
+.hint{font-size:11px;color:var(--mute);margin:4px 0 0}
+.pick{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--weft);padding:8px 10px;margin-bottom:8px}
+.pk-l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.pk-n{font-size:30px;line-height:1.1;font-weight:700;color:var(--weft);margin:2px 0 4px}
+.tally{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.tally b{display:block;font-size:18px;color:var(--ink)}
+.tally span{font-size:11px;color:var(--mute)}
+.arith{font-size:11.5px;color:var(--ink);border-top:1px dashed var(--line);padding-top:4px;margin-top:4px}
+.asm{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin-bottom:8px}
+.asm label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11.5px}
+.asm input[type=number]{width:78px;height:22px;font-size:12px}
+.asm .chk{grid-column:1/-1;justify-content:flex-start}
+.fx{font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);padding:5px 7px;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--soft);vertical-align:top}
+th:first-child,td:first-child{text-align:left;color:var(--mute)}
+thead th{font-size:13px;color:var(--ink)}
+thead th.b{color:var(--bad)}
+tr.sub td{font-size:10.5px;color:var(--mute)}
+tr.grp td{background:var(--soft);color:var(--ink);font-weight:700;text-align:left;font-size:11.5px}
+td.h{color:var(--ok);font-weight:600}
+td.x{color:var(--bad);font-weight:600}
+.cap{font-size:12px;margin:0 0 4px}
+.verdict{margin-top:8px;padding:7px 10px;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+.verdict .safe{border-left:4px solid var(--ok);padding-left:8px;margin-bottom:5px}
+.verdict .state{font-weight:700}
+.review{font-size:11.5px;color:var(--mute);margin:6px 0 0}
+footer{font-size:10.5px;color:var(--mute);padding:4px 14px 6px;border-top:1px solid var(--line);line-height:1.4}
+footer b{color:var(--ink);font-weight:600}
+@media (max-width:1180px){main{grid-template-columns:300px 1fr 1.25fr;gap:10px}.pk-n{font-size:24px}}
+@media (max-width:960px){
+ header{gap:4px 12px;padding:6px 10px}
+ h1{font-size:20px}.tag{display:none}
+ .btns{margin-left:0}
+ .tabs{display:flex;gap:4px;padding:5px 10px 0}
+ .tabs button{flex:1}
+ .tabs button[aria-selected=true]{background:var(--warp);color:#fff}
+ main{display:block;padding:6px 10px}
+ section{display:none;height:100%;overflow:auto}
+ section.on{display:block}
+ svg#g{max-width:300px;margin:0 auto}
+ footer{font-size:9.5px;padding:3px 10px 4px}
+}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}*{scroll-behavior:auto}}
+@media print{
+ body{height:auto;overflow:visible;display:block;background:#fff}
+ main{display:block}
+ section{display:block!important;overflow:visible;height:auto;break-inside:avoid;margin-bottom:10px}
+ .tabs,.btns,.ed,.hint{display:none!important}
+ input{border:none;background:transparent}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1><span class="w">Warp</span> and <span class="f">Weft</span></h1>
+  <p class="tag">Six search problems. Cost runs up the warp, effort runs across the weft. The top-left crossing is the first one to tackle.</p>
+ </div>
+ <div class="qs">
+  <label class="q">1. Equity you and your investors can close with
+   <span class="row">$<input id="eq" type="number" min="0" step="50000"><span class="note" id="evNote"></span></span></label>
+  <label class="q">2. Months searched so far
+   <span class="row"><input id="mo" type="number" min="0" max="60" step="1"><span class="note" id="moNote"></span></span></label>
+ </div>
+ <div class="btns"><button id="ex" type="button">Example</button><button id="clr" type="button">Clear</button><span id="kept" class="note"></span></div>
+</header>
+<nav class="tabs" role="tablist">
+ <button type="button" role="tab" data-p="p1" aria-selected="true">Grid</button>
+ <button type="button" role="tab" data-p="p2" aria-selected="false">First pick</button>
+ <button type="button" role="tab" data-p="p3" aria-selected="false">Cases</button>
+</nav>
+<main>
+ <section id="p1" class="on">
+  <h2>Rate each problem</h2>
+  <svg id="g" viewBox="0 0 320 304" aria-label="Two-by-two grid: cost against effort">
+   <g id="bg"></g><g id="dots"></g>
+  </svg>
+  <div class="list" id="list"></div>
+  <p class="hint">Drag a dot, use the arrow keys on it, or type the numbers. Use edit to reword one label.</p>
+ </section>
+ <section id="p2">
+  <div id="pick" class="pick" aria-live="polite"></div>
+  <h2>Assumptions (yours to change)</h2>
+  <div id="asm" class="asm"></div>
+  <h2>Formula</h2>
+  <div id="fx" class="fx"></div>
+ </section>
+ <section id="p3">
+  <h2>Bad, base, good: usual path next to the shortcut</h2>
+  <p class="cap" id="cap"></p>
+  <table id="cases"></table>
+  <div id="verdict" class="verdict" aria-live="polite"></div>
+  <p class="review" id="review"></p>
+ </section>
+</main>
+<footer>
+ <div><b>Weaver</b> (lead, speaks for the user): the grid, the two questions, the top-left first pick. <b>Translator</b> (cuts scope): six fixed labels, no chart library, the shortcut beside the usual path. <b>Search fund entrepreneur</b> (buyer): costs in runway months and dollars, deals lost, the arithmetic line. <b>Captain Ahab</b> (cost and time): one card in large type, the AI pre-LOI screen with accountant sign-off.</div>
+ <div>Published by OuterHaven Advisory. Planning arithmetic only, not investment, legal or tax advice. Debt terms, fees and QoE costs depend on your lender, advisers and local rules. Enter your own.</div>
+</footer>
+<script>
+(function(){
+var EX={cards:[{n:"Broker flow",c:2.5,e:8},{n:"Owner replies",c:1.5,e:12},{n:"LOIs that die",c:4.5,e:5},{n:"Diligence spend",c:3.2,e:4},{n:"Lender terms",c:2,e:14},{n:"Investor updates",c:0.5,e:2}],
+eq:3200000,mo:14,a:{burn:22000,raised:560000,close:8,slip:6,debt:0.667,rate:false,ret:8000,qoe:68000,ai:1500,fee:1,dpm:1}};
+var KEY="warpweft-v1",storeOk=true;
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function load(){try{var s=localStorage.getItem(KEY);if(!s)return null;var o=JSON.parse(s);if(!o||!o.cards||o.cards.length!==6)return null;return o;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));storeOk=true;}catch(e){storeOk=false;}}
+var st=load()||clone(EX);st.a=Object.assign({},EX.a,st.a||{});
+function $(id){return document.getElementById(id);}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:NaN;}
+function pos(v){return isFinite(v)&&v>0?v:0;}
+function fk(x){var s=x<0?"-":"";x=Math.abs(x);if(x>=1e6)return s+"$"+(x/1e6).toFixed(1)+"M";if(x>=1e4)return s+"$"+Math.round(x/1000)+"k";if(x===0)return "$0";return s+"$"+(x/1000).toFixed(1)+"k";}
+function fm(x){return "$"+Math.round(x).toLocaleString("en-US");}
+function f1(x){return (Math.round(x*10)/10).toFixed(1);}
+function f2(x){return (Math.round(x*100)/100).toFixed(2);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* grid geometry */
+var X0=34,X1=314,Y0=6,Y1=270,EMAX=20,CMAX=6,CMID=3,EMID=10;
+function xOf(e){return X0+e/EMAX*(X1-X0);}
+function yOf(c){return Y1-c/CMAX*(Y1-Y0);}
+var svg=$("g"),NS="http://www.w3.org/2000/svg";
+function drawBg(){
+ var h="",xm=xOf(EMID),ym=yOf(CMID),i;
+ h+='<rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'" fill="#faf7f0" stroke="#d6cdbb"/>';
+ h+='<rect x="'+X0+'" y="'+Y0+'" width="'+(xm-X0)+'" height="'+(ym-Y0)+'" fill="#a3432c" fill-opacity=".09"/>';
+ var mo=isFinite(st.mo)&&st.mo>0?Math.min(40,Math.max(2,Math.round(st.mo))):6;
+ for(i=1;i<mo;i++){var x=X0+i*(X1-X0)/mo;h+='<line x1="'+x+'" y1="'+Y0+'" x2="'+x+'" y2="'+Y1+'" stroke="#2d4778" stroke-opacity=".13"/>';}
+ for(i=1;i<12;i++){var y=Y0+i*(Y1-Y0)/12;h+='<line x1="'+X0+'" y1="'+y+'" x2="'+X1+'" y2="'+y+'" stroke="#a3432c" stroke-opacity=".12"/>';}
+ h+='<line x1="'+xm+'" y1="'+Y0+'" x2="'+xm+'" y2="'+Y1+'" stroke="#1e2230" stroke-opacity=".35" stroke-dasharray="3 3"/>';
+ h+='<line x1="'+X0+'" y1="'+ym+'" x2="'+X1+'" y2="'+ym+'" stroke="#1e2230" stroke-opacity=".35" stroke-dasharray="3 3"/>';
+ var lab=[["Do first",X0+6,Y0+14,"#a3432c"],["Plan for it",xm+6,Y0+14,"#5d5a52"],["Batch",X0+6,Y1-6,"#5d5a52"],["Drop or delegate",xm+6,Y1-6,"#5d5a52"]];
+ lab.forEach(function(l){h+='<text x="'+l[1]+'" y="'+l[2]+'" font-size="11" font-weight="700" fill="'+l[3]+'">'+l[0]+'</text>';});
+ [0,10,20].forEach(function(t){h+='<text x="'+xOf(t)+'" y="'+(Y1+12)+'" font-size="10" fill="#5d5a52" text-anchor="middle">'+t+'</text>';});
+ [0,3,6].forEach(function(t){h+='<text x="'+(X0-4)+'" y="'+(yOf(t)+3)+'" font-size="10" fill="#5d5a52" text-anchor="end">'+t+'</text>';});
+ h+='<text x="'+((X0+X1)/2)+'" y="'+(Y1+28)+'" font-size="11" fill="#a3432c" text-anchor="middle">Weft: effort, hours a week to fix</text>';
+ h+='<text transform="translate(11 '+((Y0+Y1)/2)+') rotate(-90)" font-size="11" fill="#2d4778" text-anchor="middle">Warp: cost, runway months lost a year</text>';
+ $("bg").innerHTML=h;
+}
+var dotEls=[];
+function buildDots(){
+ var g=$("dots");g.innerHTML="";dotEls=[];
+ st.cards.forEach(function(c,i){
+  var d=document.createElementNS(NS,"g");d.setAttribute("class","dot");d.setAttribute("tabindex","0");d.setAttribute("role","slider");d.dataset.i=i;
+  var ci=document.createElementNS(NS,"circle");ci.setAttribute("r","10");
+  var t=document.createElementNS(NS,"text");t.textContent=String(i+1);
+  d.appendChild(ci);d.appendChild(t);g.appendChild(d);dotEls.push(d);
+  d.addEventListener("keydown",function(ev){
+   var k=ev.key,m=ev.shiftKey?5:1,cd=st.cards[i];
+   if(k==="ArrowUp")cd.c=Math.min(CMAX,cd.c+0.1*m);else if(k==="ArrowDown")cd.c=Math.max(0,cd.c-0.1*m);
+   else if(k==="ArrowRight")cd.e=Math.min(EMAX,cd.e+0.5*m);else if(k==="ArrowLeft")cd.e=Math.max(0,cd.e-0.5*m);else return;
+   ev.preventDefault();cd.c=Math.round(cd.c*10)/10;cd.e=Math.round(cd.e*2)/2;syncRow(i);render();
+  });
+ });
+}
+var drag=null;
+function ptFrom(ev){var p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function moveTo(ev){
+ if(drag===null)return;var q=ptFrom(ev),cd=st.cards[drag];
+ cd.e=Math.round(Math.min(EMAX,Math.max(0,(q.x-X0)/(X1-X0)*EMAX))*2)/2;
+ cd.c=Math.round(Math.min(CMAX,Math.max(0,(Y1-q.y)/(Y1-Y0)*CMAX))*10)/10;
+ syncRow(drag);render();
+}
+svg.addEventListener("pointerdown",function(ev){var t=ev.target.closest?ev.target.closest(".dot"):null;if(!t)return;drag=+t.dataset.i;try{svg.setPointerCapture(ev.pointerId);}catch(e){}t.focus();ev.preventDefault();moveTo(ev);});
+svg.addEventListener("pointermove",moveTo);
+svg.addEventListener("pointerup",function(){drag=null;});
+svg.addEventListener("pointercancel",function(){drag=null;});
+
+/* list */
+function buildList(){
+ var h='<div class="lr hd"><span>#</span><span>Problem</span><span>Mo lost</span><span>Hrs/wk</span><span style="text-align:right">Deals</span></div>';
+ st.cards.forEach(function(c,i){
+  h+='<div class="lr" id="r'+i+'"><span class="n">'+(i+1)+'</span><span class="nm"><span id="nm'+i+'">'+esc(c.n)+'</span><button type="button" class="ed" data-i="'+i+'" aria-label="Edit label '+(i+1)+'">edit</button></span>'+
+  '<input type="number" min="0" max="6" step="0.1" id="c'+i+'" aria-label="Runway months lost a year, problem '+(i+1)+'">'+
+  '<input type="number" min="0" max="20" step="0.5" id="e'+i+'" aria-label="Hours a week to fix, problem '+(i+1)+'">'+
+  '<span class="dl" id="d'+i+'"></span></div>';
+ });
+ $("list").innerHTML=h;
+ st.cards.forEach(function(c,i){
+  $("c"+i).addEventListener("input",function(){var v=num(this.value);st.cards[i].c=isFinite(v)?Math.min(CMAX,Math.max(0,v)):0;render();});
+  $("e"+i).addEventListener("input",function(){var v=num(this.value);st.cards[i].e=isFinite(v)?Math.min(EMAX,Math.max(0,v)):0;render();});
+ });
+ Array.prototype.forEach.call(document.querySelectorAll(".ed"),function(b){
+  b.addEventListener("click",function(){
+   var i=+b.dataset.i,sp=$("nm"+i);if(sp.tagName==="INPUT")return;
+   var inp=document.createElement("input");inp.type="text";inp.maxLength=26;inp.value=st.cards[i].n;inp.id="nm"+i;
+   sp.replaceWith(inp);inp.focus();inp.select();
+   function done(){var v=inp.value.trim()||st.cards[i].n;st.cards[i].n=v;var s=document.createElement("span");s.id="nm"+i;s.textContent=v;inp.replaceWith(s);render();}
+   inp.addEventListener("blur",done);inp.addEventListener("keydown",function(ev){if(ev.key==="Enter")inp.blur();});
+  });
+ });
+}
+function syncRow(i){var c=st.cards[i];$("c"+i).value=c.c;$("e"+i).value=c.e;}
+
+/* assumptions */
+var SPEC=[["burn","Burn a month, $",1000],["raised","Search capital raised, $",10000],["close","Close in, months (base)",1],["slip","Slip in bad case, months",1],["debt","Debt share of price",0.01],["dpm","Closeable deals a month",0.1],["ret","Sourcing retainer a month, $",500],["fee","Success fee at close, %",0.1],["qoe","QoE + legal per dead LOI, $",1000],["ai","AI screen + sign-off a deal, $",100]];
+function buildAsm(){
+ var h="";SPEC.forEach(function(s){h+='<label><span>'+s[1]+'</span><input type="number" min="0" step="'+s[2]+'" data-k="'+s[0]+'"></label>';});
+ h+='<label class="chk"><input type="checkbox" id="rate"> Rates up 2 points: debt share drops to 0.55</label>';
+ $("asm").innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll("#asm input[type=number]"),function(inp){
+  inp.addEventListener("input",function(){var v=num(inp.value);st.a[inp.dataset.k]=isFinite(v)?v:0;render();});
+ });
+ $("rate").addEventListener("change",function(){st.a.rate=this.checked;render();});
+}
+function syncAll(){
+ $("eq").value=isFinite(st.eq)?st.eq:"";$("mo").value=isFinite(st.mo)?st.mo:"";
+ st.cards.forEach(function(c,i){syncRow(i);var s=$("nm"+i);if(s)s.textContent=c.n;});
+ Array.prototype.forEach.call(document.querySelectorAll("#asm input[type=number]"),function(inp){inp.value=st.a[inp.dataset.k];});
+ $("rate").checked=!!st.a.rate;drawBg();
+}
+$("eq").addEventListener("input",function(){st.eq=num(this.value);render();});
+$("mo").addEventListener("input",function(){st.mo=num(this.value);drawBg();render();});
+$("ex").addEventListener("click",function(){st=clone(EX);buildList();syncAll();render();});
+$("clr").addEventListener("click",function(){st.cards.forEach(function(c){c.c=0;c.e=0;});st.eq=NaN;st.mo=NaN;syncAll();render();});
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
+ b.addEventListener("click",function(){
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(x){x.setAttribute("aria-selected",x===b?"true":"false");});
+  Array.prototype.forEach.call(document.querySelectorAll("main section"),function(s){s.classList.toggle("on",s.id===b.dataset.p);});
+ });
+});
+
+function score(c){return c.c/(c.e+2);}
+function render(){
+ var a=st.a,B=pos(a.burn),dBase=a.rate?0.55:Math.min(0.9,pos(a.debt));
+ $("debtNote");var dIn=document.querySelector('#asm input[data-k="debt"]');if(dIn)dIn.disabled=!!a.rate;
+ var haveQ=isFinite(st.eq)&&st.eq>0&&isFinite(st.mo)&&st.mo>=0;
+ var EV=haveQ?st.eq/(1-dBase):0;
+ $("evNote").textContent=haveQ?"Closeable price about "+fk(EV):"Sets the deal size you can close";
+ var L=haveQ?pos(a.raised)-st.mo*B:0;
+ $("moNote").textContent=haveQ&&B>0?"Capital left "+fk(L)+", "+f1(L/B)+" months":"Sets how tight the warp is";
+
+ /* pick */
+ var placed=st.cards.map(function(c,i){return {i:i,c:c,s:score(c)};}).filter(function(o){return o.c.c>0;});
+ var tl=placed.filter(function(o){return o.c.c>=CMID&&o.c.e<EMID;});
+ var pool=tl.length?tl:placed;pool.sort(function(x,y){return y.s-x.s;});
+ var pk=pool.length?pool[0]:null;
+ var rest=placed.filter(function(o){return !pk||o.i!==pk.i;}).sort(function(x,y){return y.s-x.s;});
+ var dpm=pos(a.dpm);
+ st.cards.forEach(function(c,i){
+  var d=dotEls[i];d.setAttribute("transform","translate("+xOf(c.e)+" "+yOf(c.c)+")");
+  d.classList.toggle("pk",!!pk&&pk.i===i);
+  d.setAttribute("aria-label",(i+1)+". "+c.n+": "+c.c+" months lost a year, "+c.e+" hours a week");
+  $("r"+i).className="lr"+(pk?(pk.i===i?" pk":" gr"):"");
+  $("d"+i).textContent=Math.floor(c.c*dpm+1e-9);
+ });
+ if(pk){svg.appendChild($("dots"));$("dots").appendChild(dotEls[pk.i]);}
+ var P=$("pick");
+ if(!pk){P.innerHTML='<div class="pk-l">First one to tackle</div><div class="pk-n" style="color:#5d5a52;font-size:20px">No card is rated yet.</div><div>Drag a dot up the warp to give it a cost in runway months.</div>';}
+ else{
+  var c=pk.c,lost=c.c*B,dl=Math.floor(c.c*dpm+1e-9),runway=B>0?L/B:0,after=runway-c.c;
+  var h='<div class="pk-l">First one to tackle'+(tl.length?", top-left crossing":", highest score (no card in the top-left yet)")+'</div>';
+  h+='<div class="pk-n">'+esc(c.n)+'</div><div class="tally">';
+  h+='<div><b>'+f1(c.c)+' mo</b><span>runway lost a year</span></div>';
+  h+='<div><b>'+fm(lost)+'</b><span>at '+fm(B)+' a month</span></div>';
+  h+='<div><b>'+dl+' deal'+(dl===1?"":"s")+'</b><span>closeable'+(haveQ?' at '+fk(EV)+' or less':'')+'</span></div></div>';
+  if(haveQ&&B>0)h+='<div>If it is not run down: runway goes from '+f1(runway)+' to '+(after>0?f1(after)+' months.':'zero.')+'</div>';
+  h+='<div class="arith">'+f1(c.c)+' &divide; ('+c.e+' + 2) = '+f2(pk.s)+'.';
+  if(rest.length)h+=' Next: '+esc(rest[0].c.n)+', '+f1(rest[0].c.c)+' &divide; ('+rest[0].c.e+' + 2) = '+f2(rest[0].s)+'.';
+  h+=' The other cards are greyed until this one is done.</div>';
+  P.innerHTML=h;
+ }
+
+ /* cases */
+ var cases=[{k:"Bad",cls:"b",m:pos(a.close)+pos(a.slip),d:Math.max(0,Math.round((dBase-0.117)*1000)/1000),n:2,s:"No close in 12 months: slips "+pos(a.slip)+" mo, rates +2 pts, an LOI dies in month 9"},
+  {k:"Base",cls:"",m:pos(a.close),d:dBase,n:1,s:"As entered, one dead LOI"},
+  {k:"Good",cls:"",m:Math.max(1,pos(a.close)-2),d:Math.min(0.8,Math.round((dBase+0.033)*1000)/1000),n:0,s:"Closes 2 mo sooner, no dead LOI"}];
+ cases.forEach(function(o){o.ev=haveQ?st.eq/(1-o.d):0;o.usual=o.m*B+o.m*pos(a.ret)+o.n*pos(a.qoe);o.short=o.m*B+o.n*pos(a.ai);o.fee=pos(a.fee)/100*o.ev;o.su=L-o.usual;o.ss=L-o.short;o.noai=o.n*pos(a.qoe);o.wai=o.n*pos(a.ai);});
+ var T=$("cases");
+ if(!haveQ){T.innerHTML='<tbody><tr><td>Answer the two questions at the top to cost the cases.</td></tr></tbody>';$("cap").textContent="";$("verdict").innerHTML="";}
+ else{
+  $("cap").innerHTML="Search capital left today: <b>"+fk(L)+"</b> ("+fk(pos(a.raised))+" raised, less "+st.mo+" months at "+fk(B)+"). Each path below draws from it.";
+  function row(lbl,f,cl){return '<tr'+(cl?' class="'+cl+'"':'')+'><td>'+lbl+'</td>'+cases.map(function(o){var v=f(o);return typeof v==="object"?'<td class="'+v.c+'">'+v.t+'</td>':'<td>'+v+'</td>';}).join("")+'</tr>';}
+  function res(s){return s>=0?{c:"h",t:"Holds, "+fk(s)+" spare"}:{c:"x",t:"Breaks, "+fk(-s)+" short"};}
+  var h='<thead><tr><th></th>'+cases.map(function(o){return '<th class="'+o.cls+'">'+o.k+'</th>';}).join("")+'</tr></thead><tbody>';
+  h+=row("",function(o){return o.s;},"sub");
+  h+=row("Close in, months from today",function(o){return o.m;});
+  h+=row("Debt share &rarr; closeable price",function(o){return f2(o.d)+" &rarr; "+fk(o.ev);});
+  h+=row("Dead LOIs",function(o){return o.n;});
+  h+='<tr class="grp"><td colspan="4">Usual path: '+fk(pos(a.ret))+' monthly retainer, full QoE before the LOI</td></tr>';
+  h+=row("Drawn from search capital",function(o){return fk(o.usual);});
+  h+=row("Result",function(o){return res(o.su);});
+  h+='<tr class="grp"><td colspan="4">Shortcut: '+pos(a.fee)+'% success fee, AI pre-LOI screen</td></tr>';
+  h+=row("Drawn from search capital",function(o){return fk(o.short);});
+  h+=row("Fee at close, from deal funds",function(o){return o.m>12?"$0 in 12 mo; "+fk(o.fee)+" at close":fk(o.fee);});
+  h+=row("Result",function(o){return res(o.ss);});
+  h+='<tr class="grp"><td colspan="4">Dead-LOI cost, with and without AI</td></tr>';
+  h+=row("Without AI: full QoE + legal",function(o){return fk(o.noai);});
+  h+=row("With AI screen + accountant sign-off",function(o){return fk(o.wai);});
+  T.innerHTML=h+'</tbody>';
+
+  var bad=cases[0],base=cases[1],V="",avail=L-bad.n*pos(a.ai);
+  var plan="The plan: run down "+(pk?esc(pk.c.n):"the first pick")+" first, on the shortcut path.";
+  if(bad.ss>=0){
+   var maxM=B>0?avail/B:0,maxB=bad.m>0?avail/bad.m:0;
+   V='<div class="state" style="color:var(--ok)">It survives the bad case.</div><div>'+plan+' In the bad case it holds with '+fk(bad.ss)+' spare. It breaks if the close moves past month '+f1(maxM)+' from today, or if burn rises above '+fk(maxB)+' a month through month '+bad.m+'.</div>';
+  }else{
+   var safeB=bad.m>0?avail/bad.m:0,runOut=B>0?Math.floor(avail/B):0;
+   V='<div class="safe"><b>Safer setting first:</b> '+(safeB>0?'cut forward burn to '+fk(safeB)+' a month, or ':'')+'line up a '+fk(-bad.ss)+' extension with your investors before month '+runOut+'. Either one carries the shortcut through the bad case.</div>';
+   V+='<div class="state" style="color:var(--bad)">As entered, it does not survive the bad case.</div><div>'+plan+' Search capital runs out in month '+runOut+', before a month-'+bad.m+' close.'+(base.ss>=0?' The base case holds with '+fk(base.ss)+' spare.':'')+'</div>';
+  }
+  V+='<div style="margin-top:4px">If nothing closes in 12 months: the retainer has cost '+fk(12*pos(a.ret))+'; the success fee has cost $0.</div>';
+  $("verdict").innerHTML=V;
+ }
+ $("review").textContent="AI does: reads the CIM, rebuilds the seller's add-backs, flags gaps before the LOI. A person still reviews: your named QoE accountant signs off on every flag, you decide whether to send the LOI, and your lawyer reads the LOI and the purchase agreement.";
+
+ /* formula */
+ var f="";
+ f+="EV = equity ÷ (1 − debt share)"+(haveQ?" = "+fk(st.eq)+" ÷ "+f2(1-dBase)+" = "+fk(EV):"")+"\n";
+ f+="score = months lost ÷ (hours + 2)"+(pk?" = "+f1(pk.c.c)+" ÷ "+(pk.c.e+2)+" = "+f2(pk.s):"")+"\n";
+ f+="$ lost = months lost × burn"+(pk?" = "+f1(pk.c.c)+" × "+fm(B)+" = "+fm(pk.c.c*B):"")+"\n";
+ f+="deals lost = ⌊months lost × deals a month⌋"+(pk?" = ⌊"+f1(pk.c.c)+" × "+dpm+"⌋":"")+"\n";
+ f+="capital left = raised − months searched × burn"+(haveQ?" = "+fk(L):"")+"\n";
+ f+="usual = m × (burn + retainer) + dead LOIs × QoE\n";
+ f+="shortcut = m × burn + dead LOIs × AI screen\nfee = "+pos(a.fee)+"% × EV, paid at close from deal funds\n";
+ f+="bad: m + slip, debt − 0.117, 2 dead LOIs\ngood: m − 2, debt + 0.033, 0 dead LOIs";
+ $("fx").textContent=f;
+
+ save();
+ $("kept").textContent=storeOk?"Kept on this device":"Not saved: storage is blocked";
+}
+buildAsm();buildList();buildDots();syncAll();render();
+})();
+</script>
+</body>
+</html>
