@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 70 days recorded.
+Every daily team and the asset it made, newest first. 71 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-16](days/2026-12-16/) | The Exclusivity Clock | Florist · Glassblower · Independent sponsor · Hydra | Explainable in one sentence at the top of the page. | [asset](days/2026-12-16/artifact-1.html) |
 | [2026-12-15](days/2026-12-15/) | Warp and Weft | Weaver · Translator · Search fund entrepreneur · Captain Ahab | Everything fits on one screen without scrolling. | [asset](days/2026-12-15/artifact-1.html) |
 | [2026-12-14](days/2026-12-14/) | The Dropped Stitch | Textile designer · Lighting designer · Corporate development head · Gulliver | The user does exactly one thing on the page. | [asset](days/2026-12-14/artifact-1.html) |
 | [2026-12-13](days/2026-12-13/) | One Red Bar, priced | Industrial designer · Choreographer · Family office CIO · Repair technician from 2140 | Prints on one A4 page. | [asset](days/2026-12-13/artifact-1.html) |

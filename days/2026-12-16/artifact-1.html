@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exclusivity Clock: hours and dollars back before exclusivity ends</title>
+<style>
+:root{
+  --paper:#f6f3ec;--card:#fffdf8;--ink:#1d2420;--muted:#5b625c;--rule:#d8d1c2;
+  --stem:#2f5a3c;--stem-soft:#e4ece4;--glass:#a8691f;--glass-soft:#f4e8d6;--bad:#9a3324;--bad-soft:#f5e3de;
+  --s1:.82rem;--s2:1rem;--s3:1.2rem;--s4:1.6rem;--s5:2.5rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:var(--s4);margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:var(--s3);margin:0 0 4px}
+p{margin:0 0 8px}
+.eyebrow{font-size:var(--s1);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.lead{font-size:var(--s3);max-width:44em;border-left:4px solid var(--stem);padding-left:12px}
+.num,td,th,input{font-variant-numeric:tabular-nums}
+section{margin-top:22px}
+.sub{color:var(--muted);font-size:var(--s1)}
+.answer{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--stem);padding:16px}
+.answer-num{font-size:var(--s5);line-height:1.1;font-weight:700;color:var(--stem);margin:4px 0 8px}
+.answer-sub{font-size:var(--s3)}
+.secondary{color:var(--glass);font-weight:600}
+details{margin-top:10px;border-top:1px dashed var(--rule);padding-top:6px}
+summary{cursor:pointer;color:var(--stem);font-weight:600;font-size:var(--s1)}
+pre{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;background:var(--stem-soft);padding:10px;margin:8px 0 0;overflow-x:auto}
+label{display:block;font-weight:600;font-size:var(--s1);margin-bottom:2px}
+input{width:100%;font:inherit;padding:7px 8px;border:1px solid #b9b19f;background:#fff;border-radius:3px;color:var(--ink)}
+input:focus{outline:2px solid var(--glass);outline-offset:1px}
+.field{margin-bottom:8px}
+.src{font-size:.75rem;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.box{background:var(--card);border:1px solid var(--rule);padding:12px}
+/* the pipe */
+.pipe-ends{display:flex;justify-content:space-between;font-size:var(--s1);font-weight:700;color:var(--glass);margin:8px 0 4px}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pipe:before{content:"";position:absolute;left:0;right:0;top:22px;height:6px;background:var(--glass-soft);border-top:1px solid #d9bf98;border-bottom:1px solid #d9bf98;z-index:0}
+.stage{position:relative;z-index:1;background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--glass);padding:10px}
+.stage .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--glass);color:#fff;text-align:center;font-size:.78rem;line-height:22px;margin-right:6px}
+.stage h3{font-size:var(--s2);margin:0 0 8px}
+.check{font-size:.78rem;background:var(--stem-soft);padding:4px 6px;margin-top:6px}
+/* verdict and cases */
+.verdict{padding:12px;border:1px solid var(--rule);margin-bottom:12px}
+.verdict.ok{background:var(--stem-soft);border-left:6px solid var(--stem)}
+.verdict.no{background:var(--bad-soft);border-left:6px solid var(--bad)}
+.verdict strong{font-size:var(--s3)}
+.verdict ul{margin:6px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.case{background:var(--card);border:1px solid var(--rule);padding:12px}
+.case.bad{border-top:5px solid var(--bad)}
+.case.base{border-top:5px solid var(--stem)}
+.case.good{border-top:5px solid var(--glass)}
+.case h3{margin:0 0 6px;font-size:var(--s2)}
+.case .big{font-size:var(--s4);font-weight:700;line-height:1.15}
+.case dl{margin:8px 0 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:var(--s1)}
+.case dt{color:var(--muted)}
+.case dd{margin:0;text-align:right;font-weight:600}
+.drivers{font-size:.78rem;color:var(--muted);border-top:1px dashed var(--rule);margin-top:8px;padding-top:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--stem-soft);font-size:var(--s1)}
+td.win{color:var(--stem);font-weight:700}
+.scroll{overflow-x:auto}
+button{font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--stem);background:var(--stem);color:#fff;border-radius:3px;cursor:pointer}
+button.ghost{background:transparent;color:var(--stem)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+textarea{width:100%;min-height:200px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1px solid #b9b19f;background:#fff}
+#copyMsg{font-size:var(--s1);color:var(--stem);min-height:1.2em}
+.notes{font-size:var(--s1);color:var(--muted)}
+footer{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;font-size:.78rem;color:var(--muted)}
+footer p{margin-bottom:4px}
+@media (max-width:760px){
+  .grid4,.cases,.grid2{grid-template-columns:1fr}
+  .pipe{grid-template-columns:1fr;padding-left:14px}
+  .pipe:before{left:3px;right:auto;top:0;bottom:0;width:6px;height:auto;border:0;border-left:1px solid #d9bf98;border-right:1px solid #d9bf98}
+  .answer-num{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none;animation:none;scroll-behavior:auto}}
+@media print{
+  body{background:#fff;font-size:12px}
+  main{max-width:none;padding:0}
+  .btns,button,#copyMsg{display:none}
+  .answer,.box,.stage,.case,table{break-inside:avoid}
+  input{border:0;padding:0;background:transparent}
+  textarea{border:1px solid #999;min-height:0}
+  .cases,.grid4,.pipe{grid-template-columns:repeat(3,1fr)}
+  .pipe{grid-template-columns:repeat(4,1fr)}
+  .pipe:before{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">Free tool. No sign-up. Runs offline from this file.</p>
+  <h1>The Exclusivity Clock</h1>
+  <p class="lead">Enter your weekly hours on manual deal work and your hourly cost to see the hours and dollars an automated step returns before your exclusivity ends.</p>
+</header>
+
+<section class="answer" aria-live="polite">
+  <p class="sub">The answer, with the example deal loaded</p>
+  <p class="answer-num" id="ansMain">-</p>
+  <p class="answer-sub" id="ansSub">-</p>
+  <p class="secondary" id="ansCalls"></p>
+  <details>
+    <summary>How this number is made</summary>
+    <pre id="fMain"></pre>
+  </details>
+</section>
+
+<section>
+  <h2>Two questions about the deal</h2>
+  <p class="sub">These are the only two. They set the clock and the size of what the hours go toward.</p>
+  <div class="grid2">
+    <div class="box field">
+      <label for="gap">Equity gap left to raise ($)</label>
+      <input id="gap" type="number" inputmode="decimal" min="0" step="10000">
+      <p class="src">Example: $18M value − $9M senior debt − $2M seller note − $1.5M committed = $5.5M.</p>
+    </div>
+    <div class="box field">
+      <label for="weeks">Weeks until exclusivity ends</label>
+      <input id="weeks" type="number" inputmode="decimal" min="0" step="1">
+      <p class="src">From your LOI. Example: 11 weeks.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Your week, in the order the work runs</h2>
+  <p class="sub">Hours you spend each week, and the share an automated step takes off each stage.</p>
+  <div class="pipe-ends"><span>Seller file in</span><span>LP package out</span></div>
+  <div class="pipe" id="pipe"></div>
+  <div class="grid4" style="margin-top:12px">
+    <div class="box field">
+      <label for="review">Review hours per week</label>
+      <input id="review" type="number" inputmode="decimal" min="0" step="0.5">
+      <p class="src">CPA check of cleaned financials. Example: 2 h. This grows back when you cut.</p>
+    </div>
+    <div class="box field">
+      <label for="rate">Your hourly cost ($)</label>
+      <input id="rate" type="number" inputmode="decimal" min="0" step="10">
+      <p class="src">Priced off the fee you would take at close. Example: $350.</p>
+    </div>
+    <div class="box field">
+      <label for="tool">Automation cost per week ($)</label>
+      <input id="tool" type="number" inputmode="decimal" min="0" step="10">
+      <p class="src">No sourced figure. Enter your tool or vendor cost.</p>
+    </div>
+    <div class="box field">
+      <label for="calls">Equity calls per returned hour (optional)</label>
+      <input id="calls" type="number" inputmode="decimal" min="0" step="0.1" placeholder="not set">
+      <p class="src">Your own rate. No data backs a default.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Bad, base, and good case</h2>
+  <div id="verdict" class="verdict"></div>
+  <div class="cases" id="cases"></div>
+  <details>
+    <summary>How the three cases are built</summary>
+    <pre id="fCases"></pre>
+  </details>
+</section>
+
+<section>
+  <h2>Usual path and shortcut, same inputs</h2>
+  <p class="sub">Usual path: you pay a full quality-of-earnings review up front and do the deal work by hand. Shortcut: AI-prepped financials narrow the QoE scope, and a capital partner funds that QoE against a share of the equity check, repaid at close.</p>
+  <div class="grid2" style="margin:10px 0">
+    <div class="box field">
+      <label for="qoeU">QoE quote, usual scope ($)</label>
+      <input id="qoeU" type="number" inputmode="decimal" min="0" step="1000">
+      <p class="src">Example: $45,000. Fees vary by firm and region. Enter quotes you hold.</p>
+    </div>
+    <div class="box field">
+      <label for="qoeS">QoE quote, scope cut by prepped financials ($)</label>
+      <input id="qoeS" type="number" inputmode="decimal" min="0" step="1000">
+      <p class="src">Example: $25,000. Partner terms depend on the partner and the deal.</p>
+    </div>
+  </div>
+  <div class="scroll"><table id="paths"></table></div>
+  <details>
+    <summary>How the two paths are compared</summary>
+    <pre id="fPaths"></pre>
+  </details>
+</section>
+
+<section>
+  <h2>With and without AI, stage by stage</h2>
+  <p class="sub">Every stage keeps a person on it. Financial outputs reviewed and signed by your CPA.</p>
+  <div class="scroll"><table id="ai"></table></div>
+  <details>
+    <summary>How the AI rows are made</summary>
+    <pre id="fAi"></pre>
+  </details>
+</section>
+
+<section>
+  <h2>Send to your co-investor</h2>
+  <p class="sub">Your deal, your numbers, as plain text. Nothing is sent from this page.</p>
+  <div class="box field" style="max-width:420px">
+    <label for="deal">Deal name</label>
+    <input id="deal" type="text" maxlength="80">
+  </div>
+  <textarea id="copyText" readonly aria-label="Text for your co-investor"></textarea>
+  <div class="btns">
+    <button id="copyBtn" type="button">Copy for co-investor</button>
+    <button id="resetBtn" type="button" class="ghost">Reset to worked example</button>
+    <button id="clearBtn" type="button" class="ghost">Clear all fields</button>
+    <button id="printBtn" type="button" class="ghost">Print</button>
+  </div>
+  <p id="copyMsg" aria-live="polite"></p>
+</section>
+
+<section class="notes">
+  <p>This is arithmetic on figures you enter. It is not investment, tax, accounting, or legal advice. QoE scope, CPA review rules, and exclusivity terms depend on your jurisdiction, lenders, and LOI. Enter the figures that apply to you.</p>
+  <p>Inputs are saved in this browser only, when storage is allowed. If storage is blocked, the page still works.</p>
+</section>
+
+<footer>
+  <p>Credits. Florist (lead): one answer at the top, every formula folded under it, a source line on each input. Glassblower: inputs in the order the work runs, and the co-investor copy at the end. Independent sponsor: the 12, 8, 5 hour and $350 defaults, the equity gap and exclusivity questions, and the word choices. Hydra: hours net of review, the shortcut beside the usual path, and the calls line.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var STAGES=[
+    {id:"s1",name:"Clean seller numbers",h:12,p:75,check:"Your CPA reviews the normalized P&L.",src:"Example: 12 h. Automated step takes it to 3 h."},
+    {id:"s2",name:"Rerun the model",h:5,p:60,check:"You check every changed assumption.",src:"Example: 5 h. 3 h come back."},
+    {id:"s3",name:"Answer LP questions",h:8,p:50,check:"You approve each answer before it goes out.",src:"Example: 8 h. 4 h come back."},
+    {id:"s4",name:"Build and send LP package",h:0,p:50,check:"You sign off before it is sent.",src:"Not in the example. Enter yours."}
+  ];
+  var EXAMPLE={gap:5500000,weeks:11,review:2,rate:350,tool:0,calls:"",qoeU:45000,qoeS:25000,deal:"Example: regional HVAC services"};
+  STAGES.forEach(function(s){EXAMPLE[s.id+"h"]=s.h;EXAMPLE[s.id+"p"]=s.p;});
+  var SLIP=26, KEY="exclusivityClock.v1";
+
+  var pipe=document.getElementById("pipe");
+  pipe.innerHTML=STAGES.map(function(s,i){
+    return '<div class="stage"><h3><span class="n">'+(i+1)+'</span>'+s.name+'</h3>'+
+      '<div class="field"><label for="'+s.id+'h">Hours per week</label><input id="'+s.id+'h" type="number" inputmode="decimal" min="0" step="0.5"></div>'+
+      '<div class="field"><label for="'+s.id+'p">Share the automated step takes (%)</label><input id="'+s.id+'p" type="number" inputmode="decimal" min="0" max="100" step="5"></div>'+
+      '<p class="src">'+s.src+'</p><p class="check">Person still on it: '+s.check+'</p></div>';
+  }).join("");
+
+  var FIELDS=Object.keys(EXAMPLE);
+  function $(id){return document.getElementById(id);}
+  function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+  function money(x){var r=Math.round(x);return (r<0?"−$":"$")+Math.abs(r).toLocaleString("en-US");}
+  function hrs(x){var r=Math.round(x*10)/10;return (r%1===0?r.toFixed(0):r.toFixed(1));}
+  function pct(x){return Math.round(x)+"%";}
+
+  function fill(data){FIELDS.forEach(function(k){if(k in data)$(k).value=data[k];});}
+  function save(){
+    var d={};FIELDS.forEach(function(k){d[k]=$(k).value;});
+    try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+  }
+  function load(){
+    try{var raw=localStorage.getItem(KEY);if(raw)return JSON.parse(raw);}catch(e){}
+    return null;
+  }
+
+  function caseCalc(name,weeks,net,gross,rate,tool,qU,dies){
+    var wk=net*rate-tool;
+    var usual=gross*rate*weeks+(dies?qU:0);
+    var short=(gross-net)*rate*weeks+tool*weeks;
+    return {name:name,weeks:weeks,net:net,wk:wk,hrsTotal:net*weeks,total:wk*weeks,usual:usual,short:short,dies:dies};
+  }
+
+  function render(){
+    var gross=0,cut=0,rows=[];
+    STAGES.forEach(function(s){
+      var h=num(s.id+"h"),p=Math.min(100,Math.max(0,num(s.id+"p")));
+      var c=h*p/100;gross+=h;cut+=c;rows.push({s:s,h:h,p:p,c:c});
+    });
+    var R=num("review"),rate=num("rate"),tool=num("tool"),W=num("weeks"),gap=num("gap"),qU=num("qoeU"),qS=num("qoeS");
+    var callsRaw=$("calls").value.trim(),calls=parseFloat(callsRaw);
+    var net=cut-R,rem=gross-net,wk=net*rate-tool;
+    var deal=$("deal").value.trim()||"Unnamed deal";
+
+    // answer
+    $("ansMain").textContent=hrs(net)+" hours and "+money(wk)+" a week back";
+    $("ansSub").textContent=hrs(net*W)+" hours and "+money(wk*W)+" before exclusivity ends in "+hrs(W)+" weeks. That is "+hrs(net*W/40)+" working weeks of 40 hours, put toward raising a "+money(gap)+" equity gap.";
+    if(callsRaw===""||isNaN(calls)){
+      $("ansCalls").textContent="Equity calls: not set. Enter your calls per returned hour to see this line.";
+    }else{
+      $("ansCalls").textContent="Equity calls: "+hrs(net*calls)+" a week, "+hrs(net*calls*W)+" before exclusivity ends, at your rate of "+calls+" per hour.";
+    }
+    var f="Gross manual hours  = sum of stage hours = "+rows.map(function(r){return hrs(r.h);}).join(" + ")+" = "+hrs(gross)+" h/week\n"+
+      "Hours cut           = sum of (hours × share) = "+rows.map(function(r){return hrs(r.h)+"×"+r.p+"%";}).join(" + ")+" = "+hrs(cut)+" h/week\n"+
+      "Net hours back      = hours cut − review = "+hrs(cut)+" − "+hrs(R)+" = "+hrs(net)+" h/week\n"+
+      "Dollars back / week = net hours × rate − automation cost = "+hrs(net)+" × "+money(rate)+" − "+money(tool)+" = "+money(wk)+"\n"+
+      "To exclusivity end  = weekly figure × weeks = "+hrs(net)+" h × "+hrs(W)+" = "+hrs(net*W)+" h;  "+money(wk)+" × "+hrs(W)+" = "+money(wk*W)+"\n"+
+      "Sources: hours, shares, review, and rate come from the fields above. Example figures come from one independent sponsor's week.";
+    if(callsRaw!==""&&isNaN(calls)===false)f+="\nCalls / week        = net hours × calls per hour = "+hrs(net)+" × "+calls+" = "+hrs(net*calls);
+    $("fMain").textContent=f;
+
+    // cases
+    var bad=caseCalc("Bad case",W+SLIP,net*0.5,gross,rate,tool,qU,true);
+    var base=caseCalc("Base case",W,net,gross,rate,tool,qU,false);
+    var goodNet=cut-R/2;
+    var good=caseCalc("Good case",W,goodNet,gross,rate,tool,qU,false);
+    var drivers={
+      bad:"Close slips "+SLIP+" weeks, then the deal dies ("+hrs(W+SLIP)+" weeks). Automated step returns half the base net hours. Review "+hrs(R)+" h. Usual path loses its "+money(qU)+" QoE.",
+      base:"Closes on the exclusivity date ("+hrs(W)+" weeks). Shares and review as entered: "+hrs(cut)+" h cut, "+hrs(R)+" h review.",
+      good:"Closes on the exclusivity date ("+hrs(W)+" weeks). Review falls by half to "+hrs(R/2)+" h once the CPA knows the file."
+    };
+    var cls={bad:"bad",base:"base",good:"good"};
+    $("cases").innerHTML=[["bad",bad],["base",base],["good",good]].map(function(pair){
+      var c=pair[1];
+      return '<div class="case '+cls[pair[0]]+'"><h3>'+c.name+'</h3>'+
+        '<p class="big">'+hrs(c.net)+' h · '+money(c.wk)+'</p><p class="sub">back per week</p>'+
+        '<dl><dt>Weeks counted</dt><dd>'+hrs(c.weeks)+'</dd>'+
+        '<dt>Hours back</dt><dd>'+hrs(c.hrsTotal)+'</dd>'+
+        '<dt>Dollars back</dt><dd>'+money(c.total)+'</dd>'+
+        '<dt>Usual path cost'+(c.dies?' (time + QoE lost)':' (time)')+'</dt><dd>'+money(c.usual)+'</dd>'+
+        '<dt>Shortcut cost (time + tool)</dt><dd>'+money(c.short)+'</dd></dl>'+
+        '<p class="drivers">Inputs that drive it: '+drivers[pair[0]]+'</p></div>';
+    }).join("");
+
+    var survives=bad.net>0&&bad.wk>0&&bad.short<bad.usual;
+    var v=$("verdict");
+    if(survives){
+      v.className="verdict ok";
+      var rMax=cut-2*tool/(rate||1);
+      var floor=cut>0?(R+2*tool/(rate||1))/cut*100:100;
+      v.innerHTML="<strong>The plan survives the bad case.</strong> After a "+SLIP+"-week slip and a dead deal, with half the returned hours, it still gives back "+hrs(bad.net)+" h and "+money(bad.wk)+" a week, and the shortcut costs "+money(bad.usual-bad.short)+" less than the usual path."+
+        "<ul><li>Review can rise to just under "+hrs(rMax)+" h a week before the bad case returns nothing (now "+hrs(R)+" h).</li>"+
+        "<li>The automated step can deliver as little as "+pct(floor)+" of the cuts you entered before the bad case breaks.</li>"+
+        "<li>Automation cost can rise to "+money(bad.net*rate)+" a week before the bad case returns zero dollars (now "+money(tool)+").</li>"+
+        "<li>A longer slip does not break it. Each added week returns "+hrs(bad.net)+" more hours.</li></ul>";
+    }else{
+      v.className="verdict no";
+      var safeR=Math.max(0,cut-2*tool/(rate||1)-2);
+      var safer=cut<=0?"Safer setting: enter stage hours and a share above zero. With nothing cut, nothing comes back."
+        :"Safer setting: keep review at or below "+hrs(safeR)+" h a week and automation cost at or below "+money(Math.max(0,(cut-R)/2*rate))+" a week. That returns at least 1 hour a week in the bad case.";
+      v.innerHTML="<strong>"+safer+"</strong><p style='margin-top:6px'>The plan does not survive the bad case as entered. After a "+SLIP+"-week slip and a dead deal, with half the returned hours, it returns "+hrs(bad.net)+" h and "+money(bad.wk)+" a week.</p>";
+    }
+    $("fCases").textContent=
+      "Bad:  weeks = exclusivity + "+SLIP+" = "+hrs(bad.weeks)+";  net = base net × 0.5 = "+hrs(bad.net)+" h\n"+
+      "Base: weeks = "+hrs(W)+";  net = cut − review = "+hrs(net)+" h\n"+
+      "Good: weeks = "+hrs(W)+";  net = cut − review/2 = "+hrs(cut)+" − "+hrs(R/2)+" = "+hrs(goodNet)+" h\n"+
+      "Per case: dollars/week = net × rate − automation cost\n"+
+      "          usual cost   = gross hours × rate × weeks (+ QoE if the deal dies)\n"+
+      "          shortcut     = (gross − net) × rate × weeks + automation cost × weeks\n"+
+      "Survives when bad-case net hours > 0, bad-case dollars/week > 0, and shortcut < usual.";
+
+    // paths
+    var Wd=W+SLIP;
+    var uClose=gross*rate*W, sClose=rem*rate*W+tool*W;
+    var uDieT=gross*rate*Wd, sDieT=rem*rate*Wd+tool*Wd;
+    var uDie=uDieT+qU, sDie=sDieT;
+    function row(l,a,b,lowerWins){
+      var aw="",bw="";
+      if(lowerWins){if(b<a)bw=' class="win"';else if(a<b)aw=' class="win"';}
+      return "<tr><td>"+l+"</td><td"+aw+">"+(typeof a==="number"?money(a):a)+"</td><td"+bw+">"+(typeof b==="number"?money(b):b)+"</td></tr>";
+    }
+    $("paths").innerHTML="<thead><tr><th>Same inputs</th><th>Usual path</th><th>Shortcut</th></tr></thead><tbody>"+
+      row("Manual hours per week",hrs(gross)+" h",hrs(rem)+" h",false)+
+      row("QoE cash you pay up front",qU,0,true)+
+      row("QoE carried by the capital partner",0,qS,false)+
+      row("Time cost to close in "+hrs(W)+" weeks",uClose,sClose,true)+
+      row("Bad case: time cost, "+SLIP+"-week slip then dead ("+hrs(Wd)+" weeks)",uDieT,sDieT,true)+
+      row("Bad case: cash you lose",qU,0,true)+
+      row("Bad case: total you lose",uDie,sDie,true)+
+      "</tbody>";
+    $("fPaths").textContent=
+      "Usual hours    = gross = "+hrs(gross)+" h/week\n"+
+      "Shortcut hours = gross − net = "+hrs(gross)+" − "+hrs(net)+" = "+hrs(rem)+" h/week (review included)\n"+
+      "Close:    usual "+hrs(gross)+" × "+hrs(W)+" × "+money(rate)+" = "+money(uClose)+";  shortcut "+hrs(rem)+" × "+hrs(W)+" × "+money(rate)+" + "+money(tool)+" × "+hrs(W)+" = "+money(sClose)+"\n"+
+      "Dies:     usual "+hrs(gross)+" × "+hrs(Wd)+" × "+money(rate)+" + "+money(qU)+" QoE = "+money(uDie)+"\n"+
+      "          shortcut "+hrs(rem)+" × "+hrs(Wd)+" × "+money(rate)+" + "+money(tool)+" × "+hrs(Wd)+" = "+money(sDie)+"; the partner absorbs "+money(qS)+"\n"+
+      "If the deal closes, the partner's "+money(qS)+" is repaid at close from the equity check. Check the terms you are offered.";
+
+    // AI table
+    var aiRows=rows.map(function(r){
+      return "<tr><td>"+r.s.name+"</td><td>"+hrs(r.h)+" h</td><td>"+hrs(r.h-r.c)+" h</td><td>"+r.s.check+"</td></tr>";
+    }).join("");
+    var badWith=(gross-bad.net)*rate*Wd+tool*Wd, badWithout=gross*rate*Wd;
+    $("ai").innerHTML="<thead><tr><th>Stage</th><th>Without AI</th><th>With AI, before review</th><th>Person still reviews</th></tr></thead><tbody>"+aiRows+
+      "<tr><td>CPA and owner review</td><td>0 h</td><td>"+hrs(R)+" h</td><td>Signs the financial outputs.</td></tr>"+
+      "<tr><td><strong>Hours per week</strong></td><td><strong>"+hrs(gross)+" h</strong></td><td><strong>"+hrs(rem)+" h</strong></td><td></td></tr>"+
+      "<tr><td>Base case cost, "+hrs(W)+" weeks</td><td>"+money(uClose)+"</td><td class='win'>"+money(sClose)+"</td><td>Includes "+money(tool)+"/week automation.</td></tr>"+
+      "<tr><td>Bad case cost, "+hrs(Wd)+" weeks, half the cut</td><td>"+money(badWithout)+"</td><td class='"+(badWith<badWithout?"win":"")+"'>"+money(badWith)+"</td><td>Review hours unchanged.</td></tr></tbody>";
+    $("fAi").textContent=
+      "Stage hours with AI = stage hours × (1 − share)\n"+
+      "Weekly hours with AI = sum of stage hours with AI + review = "+hrs(gross-cut)+" + "+hrs(R)+" = "+hrs(rem)+" h\n"+
+      "Base cost with AI = "+hrs(rem)+" × "+money(rate)+" × "+hrs(W)+" + "+money(tool)+" × "+hrs(W)+" = "+money(sClose)+"\n"+
+      "Bad cost with AI  = ("+hrs(gross)+" − "+hrs(bad.net)+") × "+money(rate)+" × "+hrs(Wd)+" + "+money(tool)+" × "+hrs(Wd)+" = "+money(badWith);
+
+    // copy text
+    var t="Deal: "+deal+"\n"+
+      "Equity gap to raise: "+money(gap)+"\n"+
+      "Weeks to exclusivity end: "+hrs(W)+"\n"+
+      "Manual deal work today: "+hrs(gross)+" h/week at "+money(rate)+"/h\n"+
+      "Automated step returns: "+hrs(net)+" h/week net of "+hrs(R)+" h review ("+money(wk)+"/week)\n"+
+      "Back by exclusivity end: "+hrs(net*W)+" h, "+money(wk*W)+"\n";
+    if(callsRaw!==""&&isNaN(calls)===false)t+="Equity calls: "+hrs(net*calls)+"/week at my rate of "+calls+" per hour\n";
+    t+="Bad case ("+SLIP+"-week slip, then dead, half the hours back): "+hrs(bad.net)+" h, "+money(bad.wk)+"/week. "+(survives?"Holds.":"Does not hold as set.")+"\n"+
+      "If the deal dies after the slip: usual path loses "+money(uDie)+" (incl. "+money(qU)+" QoE); shortcut loses "+money(sDie)+" of time and $0 cash from me.\n"+
+      "Financial outputs reviewed and signed by my CPA.";
+    $("copyText").value=t;
+
+    save();
+  }
+
+  var start=load();
+  fill(EXAMPLE);
+  if(start)fill(start);
+  render();
+
+  document.addEventListener("input",function(e){if(e.target&&e.target.tagName==="INPUT")render();});
+  $("resetBtn").addEventListener("click",function(){fill(EXAMPLE);render();$("copyMsg").textContent="Worked example restored.";});
+  $("clearBtn").addEventListener("click",function(){FIELDS.forEach(function(k){$(k).value="";});render();$("copyMsg").textContent="All fields cleared. Empty fields count as zero.";});
+  $("printBtn").addEventListener("click",function(){window.print();});
+  $("copyBtn").addEventListener("click",function(){
+    var ta=$("copyText"),msg=$("copyMsg");
+    function fallback(){
+      ta.focus();ta.select();
+      var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+      msg.textContent=ok?"Copied. Paste it into your message.":"Text selected. Copy it with your keyboard or menu.";
+    }
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(ta.value).then(function(){msg.textContent="Copied. Paste it into your message.";},fallback);
+    }else{fallback();}
+  });
+  window.addEventListener("beforeprint",function(){
+    Array.prototype.forEach.call(document.querySelectorAll("details"),function(d){d.setAttribute("open","");});
+  });
+})();
+</script>
+</body>
+</html>
