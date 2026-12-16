@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Before Fee: Growth Round Readiness Scorecard</title>
+<style>
+:root{
+  --wax:#fbf4e4;
+  --comb:#2b2116;
+  --brood:#6b4a1f;
+  --honey:#e0a526;
+  --honey-d:#b07c0c;
+  --cap:#f3e2b8;
+  --line:#d9c79c;
+  --thin:#b3412e;
+  --ok:#3f6b2a;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wax);color:var(--comb)}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+h1{font-size:40px}
+h2{font-size:24px;margin-bottom:var(--s3)}
+h3{font-size:18px;margin-bottom:var(--s2)}
+p{margin:0 0 var(--s3)}
+small,.small{font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:var(--s5) var(--s4) var(--s7)}
+header.top{border-bottom:3px solid var(--honey);padding-bottom:var(--s4);margin-bottom:var(--s5)}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brood);margin-bottom:var(--s2)}
+.lede{font-size:18px;max-width:46em;margin-top:var(--s3)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s6);align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:var(--s4);margin-bottom:var(--s4)}
+.panel.dark{background:var(--comb);color:var(--wax);border-color:var(--comb)}
+.open2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+@media (max-width:480px){.open2{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:var(--s1)}
+input[type=number]{width:100%;font:inherit;font-size:18px;padding:var(--s2);border:1px solid var(--line);border-radius:4px;background:var(--wax);color:var(--comb)}
+input[type=number]:focus,button:focus-visible,.yn input:focus-visible+span{outline:3px solid var(--honey);outline-offset:2px}
+.help{font-size:13px;color:var(--brood);margin-top:var(--s1)}
+fieldset{border:0;margin:0 0 var(--s4);padding:0}
+legend{font-family:Georgia,serif;font-size:18px;font-weight:700;padding:0;margin-bottom:var(--s2)}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-top:1px solid var(--cap)}
+.w{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.2em;text-align:center;padding:2px 4px;border-radius:3px;background:var(--cap);font-size:13px}
+.q.perm .w{background:var(--honey);color:var(--comb)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:var(--s1);vertical-align:1px}
+.tag.p{background:var(--comb);color:var(--honey)}
+.tag.r{border:1px solid var(--line);color:var(--brood)}
+.yn{display:flex;gap:2px}
+.yn label{cursor:pointer}
+.yn input{position:absolute;opacity:0;width:1px;height:1px}
+.yn span{display:block;padding:6px 12px;border:1px solid var(--line);font-size:13px;font-weight:600;background:var(--wax)}
+.yn label:first-child span{border-radius:4px 0 0 4px}
+.yn label:last-child span{border-radius:0 4px 4px 0}
+.yn input:checked+span{background:var(--comb);color:var(--wax);border-color:var(--comb)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+button{font:inherit;font-size:14px;font-weight:600;padding:var(--s2) var(--s4);border-radius:4px;border:1px solid var(--comb);background:var(--wax);color:var(--comb);cursor:pointer}
+button.main{background:var(--honey);border-color:var(--honey-d)}
+.score{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.score b{font-family:Georgia,serif;font-size:64px;line-height:1;color:var(--honey)}
+.score span{font-size:18px}
+.verdict{font-size:18px;font-weight:700;margin:var(--s3) 0 var(--s2)}
+.next{border-left:4px solid var(--honey);padding:var(--s2) var(--s3);background:var(--cap);margin-top:var(--s3);font-size:14px}
+.panel.dark .next{background:#3d2f1f;color:var(--wax)}
+.next b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brood)}
+.panel.dark .next b{color:var(--honey)}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--wax);border:1px dashed var(--line);padding:var(--s2);border-radius:4px;margin-top:var(--s3);white-space:pre-wrap;color:var(--comb)}
+.panel.dark .formula{background:#3d2f1f;color:var(--cap);border-color:#5a4630}
+.combs{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s1);margin-top:var(--s3)}
+@media (max-width:480px){.combs{grid-template-columns:repeat(3,1fr)}}
+.cell{text-align:center;font-size:11px}
+.hex{width:56px;height:64px;margin:0 auto var(--s1);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--comb)}
+.fit{display:grid;gap:var(--s3)}
+.fit .ft{border:1px solid var(--line);border-left:6px solid var(--honey);padding:var(--s3);border-radius:4px;background:var(--wax)}
+.fit .meta{font-size:13px;color:var(--brood);margin:2px 0 var(--s1)}
+.big{font-family:Georgia,serif;font-size:64px;line-height:1;color:var(--honey);margin:var(--s2) 0}
+@media (max-width:480px){.big{font-size:44px}.score b{font-size:52px}}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s3)}
+.cols3>div{border:1px solid #5a4630;border-radius:4px;padding:var(--s2)}
+.cols3 .lab{font-size:12px;color:var(--cap)}
+.cols3 .val{font-size:22px;font-weight:700;color:var(--wax);font-variant-numeric:tabular-nums}
+.weak{counter-reset:w;list-style:none;margin:0;padding:0}
+.weak li{border-top:1px solid var(--cap);padding:var(--s3) 0}
+.weak .hd{display:flex;justify-content:space-between;gap:var(--s2);font-weight:700}
+.bar{height:6px;background:var(--cap);border-radius:3px;margin:var(--s1) 0 var(--s2)}
+.bar i{display:block;height:100%;background:var(--honey);border-radius:3px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--cap);vertical-align:top}
+.tbl thead th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--brood);border-bottom:2px solid var(--line)}
+.tbl td.n{text-align:right}
+.tbl .bad{background:#fbe9e4}
+.tbl .good{background:#eef3e4}
+.scroll{overflow-x:auto}
+.surv{font-weight:700;margin-top:var(--s3)}
+.surv.yes{color:var(--ok)}
+.surv.no{color:var(--thin)}
+.fold{border-top:3px double var(--line);margin:var(--s6) 0 var(--s4);padding-top:var(--s2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brood)}
+.feein{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s3)}
+@media (max-width:480px){.feein{grid-template-columns:1fr}}
+textarea{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:4px;padding:var(--s2);background:var(--wax);color:var(--comb)}
+.hidden{display:none}
+footer{border-top:3px solid var(--honey);margin-top:var(--s6);padding-top:var(--s3);font-size:13px;color:var(--brood)}
+footer p{margin-bottom:var(--s2)}
+.sticky{position:sticky;top:var(--s3)}
+@media (max-width:900px){.sticky{position:static}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s ease}.hex{transition:background .3s ease}}
+@media (prefers-reduced-motion:reduce){*{transition:none;animation:none}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .sticky{position:static}
+  .btns,button{display:none}
+  .panel{break-inside:avoid;border-color:#999}
+  .panel.dark{background:#fff;color:#000;border:2px solid #000}
+  .panel.dark .formula,.panel.dark .next{background:#fff;color:#000}
+  .cols3 .val{color:#000}.cols3 .lab{color:#333}
+  .big,.score b{color:#000}
+  .hidden#cta-out{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Growth round readiness scorecard</div>
+  <h1>Fit Before Fee</h1>
+  <p class="lede">Twelve yes-or-no frames. Four are permanent and weigh double. The page returns a score out of 100, three fund types that fit your numbers, what the raise has already cost, and your three thinnest areas, each with one dated next step. No sign-up. Nothing leaves this page.</p>
+</header>
+
+<div class="grid">
+
+<!-- LEFT: inputs -->
+<section aria-labelledby="in-h">
+  <div class="panel">
+    <h2 id="in-h">Two questions first</h2>
+    <div class="open2">
+      <div>
+        <label class="f" for="round">Round size, $M</label>
+        <input type="number" id="round" min="0" step="0.5" inputmode="decimal">
+        <div class="help">The amount you plan to raise.</div>
+      </div>
+      <div>
+        <label class="f" for="months">Months spent raising so far</label>
+        <input type="number" id="months" min="0" step="1" inputmode="numeric">
+        <div class="help">Count from the first investor meeting.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Twelve frames</h2>
+    <p class="small">The weight sits beside each frame. <span class="tag p">Permanent</span> marks a choice you cannot take back once money lands: 13 points each. <span class="tag r">Reversible</span> marks one you can fix next month: 6 points each. Total: 100.</p>
+    <div id="qs"></div>
+    <div class="btns">
+      <button type="button" id="ex" class="main">Load the worked example</button>
+      <button type="button" id="clr">Clear all answers</button>
+      <button type="button" id="prt">Print the scorecard</button>
+    </div>
+    <p class="help">Worked example: a software company raising a $20M growth round, five months into the raise. Answers save in this browser only, when storage is allowed.</p>
+  </div>
+</section>
+
+<!-- RIGHT: results -->
+<section aria-labelledby="out-h" aria-live="polite">
+  <div class="sticky-not">
+  <div class="panel">
+    <h2 id="out-h">Your score</h2>
+    <div class="score"><b id="sc">0</b><span>out of 100</span></div>
+    <div class="verdict" id="vd"></div>
+    <p id="perm" class="small"></p>
+    <div class="combs" id="combs" aria-label="Score by area"></div>
+    <div class="next"><b>Next step</b><span id="n-score"></span></div>
+    <div class="formula" id="f-score"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Three fund types that fit</h2>
+    <p class="small">Matched on round size and the ARR frame only. No sector field. Each reason shows why.</p>
+    <div class="fit" id="fit"></div>
+    <div class="next"><b>Next step</b><span id="n-fit"></span></div>
+    <div class="btns">
+      <button type="button" class="main" id="cta" aria-expanded="false" aria-controls="cta-out">Get the 30 named funds</button>
+    </div>
+    <div id="cta-out" class="hidden">
+      <p class="small" style="margin-top:12px">Build the list yourself. Paste these filters into your fund database or an AI tool. A person then checks every row before any email goes out.</p>
+      <textarea id="spec" readonly aria-label="Fund list filters"></textarea>
+      <div class="btns"><button type="button" id="copy">Copy filters</button><span class="small" id="copied"></span></div>
+    </div>
+  </div>
+
+  <div class="panel dark">
+    <h2>What the raise has eaten</h2>
+    <p class="small">The colony keeps feeding while the swarm is out. This is that feed, in dollars.</p>
+    <div class="big" id="spent">$0</div>
+    <div class="small" id="spent-l"></div>
+    <div class="cols3">
+      <div><div class="lab">Spent so far</div><div class="val" id="c1"></div></div>
+      <div><div class="lab">This week</div><div class="val" id="c2"></div></div>
+      <div><div class="lab">If it slips 6 months</div><div class="val" id="c3"></div></div>
+    </div>
+    <div class="open2" style="margin-top:16px">
+      <div>
+        <label class="f" for="burn" style="color:var(--cap)">Monthly net burn, $k (estimate)</label>
+        <input type="number" id="burn" min="0" step="10" inputmode="decimal">
+        <div class="help" style="color:var(--cap)">Starts at round size ÷ 24. Type over it.</div>
+      </div>
+      <div>
+        <label class="f" for="runway" style="color:var(--cap)">Runway left today, months (estimate)</label>
+        <input type="number" id="runway" min="0" step="1" inputmode="numeric">
+        <div class="help" style="color:var(--cap)">Cash on hand ÷ monthly burn.</div>
+      </div>
+    </div>
+    <div class="next"><b>Next step</b><span id="n-cost"></span></div>
+    <div class="formula" id="f-cost"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Three thinnest areas</h2>
+    <ol class="weak" id="weak"></ol>
+    <p class="help">Ranked by percent of the area's points. Ties go to the area with more points at stake. Each step is dated 14 days from today.</p>
+  </div>
+
+  <div class="panel">
+    <h2>The months ahead: three cases</h2>
+    <div class="scroll"><table class="tbl" id="cases"></table></div>
+    <div class="surv" id="surv"></div>
+    <p id="push" class="small"></p>
+    <div class="next"><b>Next step</b><span id="n-case"></span></div>
+    <div class="formula" id="f-case"></div>
+  </div>
+
+  <div class="fold">Below the fold: fees and fund mapping</div>
+
+  <div class="panel">
+    <h2>Two fee structures, same round</h2>
+    <p class="small">Common structures in the market. Enter the terms you have been quoted. Who can charge a success fee, and how, depends on local securities rules. Check them where you raise.</p>
+    <div class="feein">
+      <div><label class="f" for="sp">Success-only fee, % on close</label><input type="number" id="sp" min="0" step="0.5"></div>
+      <div><label class="f" for="ret">Retainer, $k up front</label><input type="number" id="ret" min="0" step="5"></div>
+      <div><label class="f" for="rp">Retainer path fee, % on close</label><input type="number" id="rp" min="0" step="0.5"></div>
+    </div>
+    <div class="scroll"><table class="tbl" id="fees"></table></div>
+    <p class="small" id="fee-note"></p>
+    <div class="next"><b>Next step</b><span id="n-fee"></span></div>
+    <div class="formula" id="f-fee"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Mapping 30 funds: by hand or with AI</h2>
+    <div class="scroll"><table class="tbl" id="ai"></table></div>
+    <h3 style="margin-top:16px">A person still reviews</h3>
+    <ul class="small" style="margin:0;padding-left:18px">
+      <li>The date of each fund's last lead check. Data sources lag by months.</li>
+      <li>The partner at each fund who leads growth deals, and whether that partner is still there.</li>
+      <li>Portfolio conflicts with your company.</li>
+      <li>The final cut to 30, before any email is sent.</li>
+    </ul>
+    <div class="next"><b>Next step</b><span id="n-ai"></span></div>
+    <div class="formula" id="f-ai"></div>
+  </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <p>This is a checklist. It is not investment, legal, or tax advice. Fee rules, preference terms, and board rules vary by jurisdiction. Enter your own figures.</p>
+  <p>Credits. Beekeeper: the permanent-or-reversible split, double weight on the four permanent frames, the two-question opener, and the months-times-burn figure in large type. Clockmaker: a number in every frame, weights printed beside each, six areas of two, a date on every step. Founder raising a growth round: no sign-up, no added fields, the fit list first and fees below the fold. Ebenezer Scrooge: the three-column cost block and the "ready, wrong list" verdict.</p>
+  <p>Published by OuterHaven Advisory. A partner reviews any named-fund list before it is sent.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var AREAS=[
+ {id:'fit',name:'Investor fit'},
+ {id:'run',name:'Runway'},
+ {id:'terms',name:'Terms you live with'},
+ {id:'rev',name:'Revenue quality'},
+ {id:'unit',name:'Unit economics'},
+ {id:'mat',name:'Materials'}
+];
+var Q=[
+ {id:'q1',a:'fit',w:13,p:1,t:'Your first-choice lead fund wrote a growth-stage lead check in the last 18 months.',s:'Find the last lead check date for each target fund. Drop any older than 18 months.'},
+ {id:'q2',a:'fit',w:6,p:0,t:'You have 30 named funds that led a round at your stage in the last 18 months.',s:'Build a list of 30 named funds that led your stage in 18 months, with check size for each.'},
+ {id:'q3',a:'run',w:13,p:1,t:'Runway will be 12 months or more on the day you sign a term sheet.',s:'Model a 6-month slip and choose the cost cuts that keep 12 months of runway at signing.'},
+ {id:'q4',a:'run',w:6,p:0,t:'Burn multiple (net burn ÷ net new ARR) is 2.0 or lower over the last 4 quarters.',s:'Compute burn multiple for each of the last 4 quarters and put the trend on one slide.'},
+ {id:'q5',a:'terms',w:13,p:1,t:'The board seats you will give in this round are decided before outreach.',s:'Write down the board you will accept: seats, observers, independents. Agree it with your current board.'},
+ {id:'q6',a:'terms',w:13,p:1,t:'Your limit on liquidation preference is set at 1x, non-participating.',s:'Ask your counsel how preference terms work where you are incorporated, then set your limit in writing.'},
+ {id:'q7',a:'rev',w:6,p:0,t:'ARR is above $10M.',s:'Project the month ARR crosses $10M and decide whether to raise before or after it.'},
+ {id:'q8',a:'rev',w:6,p:0,t:'Net revenue retention is 110% or more over the last 12 months.',s:'Pull net revenue retention by cohort for the last 8 quarters.'},
+ {id:'q9',a:'unit',w:6,p:0,t:'Gross margin is 70% or more.',s:'Split cost of revenue by line and name the two lines that move gross margin most.'},
+ {id:'q10',a:'unit',w:6,p:0,t:'CAC payback is 24 months or less.',s:'Compute CAC payback by channel for the last 4 quarters and cut the slowest channel from the plan.'},
+ {id:'q11',a:'mat',w:6,p:0,t:'The data room holds 24 months of monthly financials, reconciled to bank statements.',s:'Close the gaps in the data room until it holds 24 reconciled months.'},
+ {id:'q12',a:'mat',w:6,p:0,t:'A one-page use of funds ties the round to an 18-month plan.',s:'Write the one-page use of funds: each dollar line tied to a month in the 18-month plan.'}
+];
+var EX={round:20,months:5,burn:833,runway:20,sp:5,ret:30,rp:4,
+ ans:{q1:'n',q2:'n',q3:'y',q4:'y',q5:'y',q6:'y',q7:'y',q8:'y',q9:'y',q10:'n',q11:'y',q12:'y'}};
+var KEY='fitBeforeFee.v1';
+var burnEdited=false;
+var $=function(id){return document.getElementById(id)};
+
+// build questions
+var qs=$('qs'),html='';
+AREAS.forEach(function(ar){
+  html+='<fieldset><legend>'+ar.name+'</legend>';
+  Q.filter(function(q){return q.a===ar.id}).forEach(function(q){
+    html+='<div class="q'+(q.p?' perm':'')+'"><span class="w" title="Weight">'+q.w+' pts</span>'+
+    '<div>'+q.t+(q.p?'<span class="tag p">Permanent</span>':'<span class="tag r">Reversible</span>')+'</div>'+
+    '<div class="yn" role="radiogroup" aria-label="'+q.t.replace(/"/g,'')+'">'+
+    '<label><input type="radio" name="'+q.id+'" value="y"><span>Yes</span></label>'+
+    '<label><input type="radio" name="'+q.id+'" value="n"><span>No</span></label></div></div>';
+  });
+  html+='</fieldset>';
+});
+qs.innerHTML=html;
+
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+function ans(id){var el=document.querySelector('input[name="'+id+'"]:checked');return el?el.value:''}
+function money(n){
+  var neg=n<0;n=Math.abs(n);var s;
+  if(n>=1e6)s='$'+(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+'M';
+  else if(n>=1e3)s='$'+Math.round(n/1e3)+'k';
+  else s='$'+Math.round(n);
+  if(n>=1e6&&s.indexOf('.')<0)s=s.replace('M','.0M');
+  return (neg?'-':'')+s;
+}
+var due=new Date();due.setDate(due.getDate()+14);
+var dueS=due.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+function save(){
+  try{
+    var d={round:$('round').value,months:$('months').value,burn:$('burn').value,runway:$('runway').value,
+      sp:$('sp').value,ret:$('ret').value,rp:$('rp').value,burnEdited:burnEdited,ans:{}};
+    Q.forEach(function(q){d.ans[q.id]=ans(q.id)});
+    localStorage.setItem(KEY,JSON.stringify(d));
+  }catch(e){}
+}
+function fill(d){
+  ['round','months','burn','runway','sp','ret','rp'].forEach(function(k){$(k).value=(d[k]==null?'':d[k])});
+  burnEdited=d.burnEdited===true;
+  Q.forEach(function(q){
+    document.querySelectorAll('input[name="'+q.id+'"]').forEach(function(r){r.checked=(d.ans&&d.ans[q.id]===r.value)});
+  });
+}
+function load(){
+  var d=null;
+  try{var raw=localStorage.getItem(KEY);if(raw)d=JSON.parse(raw)}catch(e){d=null}
+  fill(d||EX);
+}
+
+function fitTypes(R,arr,nrr){
+  var arrTxt=arr?'Your ARR is above $10M, which clears their usual entry bar.':'Most want ARR above $10M. Expect questions on the path to it.';
+  var nrrTxt=nrr?'They weigh net retention first, and yours is 110% or more.':'They weigh net retention first. Under 110%, expect a harder first meeting.';
+  if(R<=0)return [];
+  if(R<10)return [
+    {n:'Series A–B funds with growth reserves',st:'Series A–B',ck:'$4–12M lead',y:'A $'+R+'M round sits inside their usual lead check. '+arrTxt},
+    {n:'Multi-stage venture funds, early growth desk',st:'Series B',ck:'$5–15M lead',y:nrrTxt},
+    {n:'Venture debt lenders, alongside equity',st:'Any, post-revenue',ck:'25–35% of the equity round',y:'Extends runway without dilution. They lend against recurring revenue, so retention matters.'}
+  ];
+  if(R<40)return [
+    {n:'Series B–C growth funds',st:'Series B–C',ck:'$10–40M lead',y:'A $'+R+'M round sits inside their lead check range. '+arrTxt},
+    {n:'Growth vehicles of multi-stage funds',st:'Series B onward',ck:'$10–50M lead',y:nrrTxt},
+    {n:'Minority growth equity firms',st:'Growth, minority stake',ck:'$15–75M',y:arr?'They screen on ARR above $10M and on efficiency. You clear the ARR bar.':'They screen on ARR above $10M. You do not clear it yet. Rank them second.'}
+  ];
+  return [
+    {n:'Minority growth equity firms',st:'Late growth',ck:'$40–150M',y:'A $'+R+'M round fits their check size. '+arrTxt},
+    {n:'Crossover funds',st:'Pre-IPO',ck:'$40–200M',y:'They buy companies with a 2–3 year path to public markets. '+nrrTxt},
+    {n:'Late-stage arms of multi-stage funds',st:'Series D onward',ck:'$30–100M lead',y:'They often lead when the earlier-stage arm already holds a position.'}
+  ];
+}
+
+function render(){
+  var R=num('round'),M=num('months');
+  if(burnEdited===false){$('burn').value=R>0?Math.round(R*1000/24):''}
+  var burnK=num('burn'),burn=burnK*1000,run=num('runway');
+  var sp=num('sp')/100,ret=num('ret')*1000,rp=num('rp')/100;
+
+  // score
+  var score=0,open=0,unanswered=0,area={};
+  AREAS.forEach(function(a,i){area[a.id]={name:a.name,max:0,got:0,idx:i,fails:[]}});
+  Q.forEach(function(q){
+    var v=ans(q.id);area[q.a].max+=q.w;
+    if(v==='y'){score+=q.w;area[q.a].got+=q.w}
+    else{area[q.a].fails.push(q);if(q.p)open++;if(v==='')unanswered++}
+  });
+  $('sc').textContent=score;
+  var ranked=AREAS.map(function(a){var x=area[a.id];x.pct=x.max?x.got/x.max:0;x.id=a.id;return x})
+    .sort(function(a,b){return (a.pct-b.pct)||(b.max-a.max)||(a.idx-b.idx)});
+  var fitWeakest=ranked[0].id==='fit'&&ranked[0].pct<1;
+  var vd;
+  if(score>=70&&fitWeakest)vd='Ready, wrong list. The company holds up. The list of funds does not.';
+  else if(score>=70)vd='Ready to go out. Settle any open permanent frame before the first meeting.';
+  else if(score>=50)vd='Close. Fix the permanent frames before outreach. The rest can follow.';
+  else vd='Not yet. Outreach now spends months you will not get back.';
+  $('vd').textContent=vd;
+  $('perm').textContent='Permanent frames open: '+open+' of 4.'+(unanswered?' Unanswered frames count as no ('+unanswered+').':'');
+  $('combs').innerHTML=AREAS.map(function(a){var x=area[a.id],p=Math.round(x.pct*100);
+    var bg=p===100?'var(--honey)':p>=50?'#ecc66a':'var(--cap)';
+    return '<div class="cell"><div class="hex" style="background:'+bg+'">'+p+'%</div>'+x.name+'</div>'}).join('');
+  function stepFor(x){
+    if(x.fails.length===0)return 'This area holds. Put the evidence in the data room by '+dueS+'.';
+    var f=x.fails.slice().sort(function(a,b){return b.w-a.w})[0];
+    return 'By '+dueS+': '+f.s;
+  }
+  $('n-score').textContent=stepFor(ranked[0]);
+  $('f-score').textContent='Score = sum of weights for every "yes"\nPermanent frames: 4 × 13 = 52   Reversible: 8 × 6 = 48   Total 100\nYour score: '+score+'   "Ready, wrong list" when score ≥ 70 and Investor fit ranks thinnest';
+
+  // weakest three
+  $('weak').innerHTML=ranked.slice(0,3).map(function(x,i){
+    return '<li><div class="hd"><span>'+(i+1)+'. '+x.name+'</span><span>'+x.got+' of '+x.max+' pts</span></div>'+
+    '<div class="bar"><i style="width:'+Math.round(x.pct*100)+'%"></i></div>'+
+    '<div class="small"><b>Next step.</b> '+stepFor(x)+'</div></li>';
+  }).join('');
+
+  // fit list
+  var arr=ans('q7')==='y',nrr=ans('q8')==='y';
+  var ft=fitTypes(R,arr,nrr);
+  $('fit').innerHTML=ft.length?ft.map(function(f){
+    return '<div class="ft"><h3>'+f.n+'</h3><div class="meta">Stage: '+f.st+' · Check size: '+f.ck+'</div><div class="small">'+f.y+'</div></div>';
+  }).join(''):'<p class="small">Enter a round size to see fund types.</p>';
+  $('n-fit').textContent=ft.length?'By '+dueS+', name 10 '+ft[0].n.toLowerCase()+' and find the date of each one\'s last lead check.':'Enter your round size above.';
+  $('spec').value='FUND LIST FILTERS\n'+
+    'Round size: $'+R+'M\nARR above $10M: '+(arr?'yes':'no')+'\nNet revenue retention 110%+: '+(nrr?'yes':'no')+'\n'+
+    'Fund types, in order:\n'+ft.map(function(f,i){return '  '+(i+1)+'. '+f.n+' ('+f.st+', '+f.ck+')'}).join('\n')+'\n'+
+    'Keep a fund only if:\n  - it led a round at this stage in the last 18 months\n  - its usual lead check covers $'+R+'M\n  - a named partner leads growth deals there today\n  - it holds no direct competitor\n'+
+    'Columns: fund, partner, last lead date, last lead company, check size, conflict check, reviewed by\nTarget: 30 rows. A person checks every row before any email.';
+
+  // cost block
+  var spent=M*burn,week=burn*12/52,slip=6*burn;
+  $('spent').textContent=money(spent);
+  $('spent-l').textContent=M+' months raising × '+money(burn)+' a month in burn. Estimate. Type over the burn below.';
+  $('c1').textContent=money(spent);$('c2').textContent=money(week);$('c3').textContent=money(slip);
+  $('n-cost').textContent='By '+dueS+', put the '+money(spent)+' figure in front of your board and agree a stop date for the raise.';
+  $('f-cost').textContent='Burn default = round size ÷ 24 = $'+R+'M ÷ 24 = '+money(R*1e6/24)+'/month\nSpent so far = months raising × burn = '+M+' × '+money(burn)+' = '+money(spent)+'\nThis week = burn × 12 ÷ 52 = '+money(week)+'\n6-month slip = 6 × burn = '+money(slip);
+
+  // cases
+  var C=[{k:'Bad',cls:'bad',m:10,close:false,map:2,d:'Slips 6 months past base. No close inside the window.'},
+         {k:'Base',cls:'',m:4,close:true,map:1,d:'Closes 4 months from today.'},
+         {k:'Good',cls:'good',m:2,close:true,map:1,d:'Closes 2 months from today.'}];
+  var rows=[
+    ['What happens',function(c){return c.d}],
+    ['Months to close from today (input)',function(c){return c.m}],
+    ['Monthly burn (input)',function(){return money(burn)}],
+    ['Burn from today to end of case',function(c){return money(c.m*burn)}],
+    ['Total burn of the raise, incl. '+M+' months spent',function(c){return money((M+c.m)*burn)}],
+    ['Runway left at end of case',function(c){return (run-c.m)+' months'}],
+    ['Fee, success-only path',function(c){return c.close?money(R*1e6*sp):'$0'}],
+    ['Fee, retainer path',function(c){return money(ret+(c.close?R*1e6*rp:0))}],
+    ['Fund mapping, by hand',function(c){return money(c.map*40*150)}],
+    ['Fund mapping, with AI',function(c){return money(c.map*4*150)}]
+  ];
+  var t='<thead><tr><th></th>'+C.map(function(c){return '<th class="'+c.cls+'">'+c.k+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){t+='<tr><th scope="row">'+r[0]+'</th>'+C.map(function(c){return '<td class="'+c.cls+'">'+r[1](c)+'</td>'}).join('')+'</tr>'});
+  $('cases').innerHTML=t+'</tbody>';
+  var badLeft=run-10,floor=6;
+  if(badLeft>=floor){
+    $('surv').className='surv yes';
+    $('surv').textContent='The plan survives the bad case. Runway left at month 10: '+badLeft+' months, at or above the 6-month floor.';
+    var maxSlip=run-4-floor;
+    $('push').textContent='Push limit: the round can slip up to '+maxSlip+' months past base (close at month '+(4+maxSlip)+') before runway drops under 6 months.';
+    $('n-case').textContent='By '+dueS+', set month '+(4+maxSlip)+' as the date you cut burn if no term sheet is signed.';
+  }else{
+    var cash=run*burn,safeBurn=cash/(10+floor);
+    $('surv').className='surv no';
+    $('surv').textContent='The plan does not survive the bad case. Runway left at month 10: '+badLeft+' months, under the 6-month floor.';
+    $('push').textContent='Safer setting first: cut monthly burn to '+money(safeBurn)+'. At that burn, cash of '+money(cash)+' lasts 16 months, and the bad case ends with 6 months left.';
+    $('n-case').textContent='By '+dueS+', bring a plan to cut burn to '+money(safeBurn)+' a month to your board.';
+  }
+  $('f-case').textContent='Runway left = runway today − months to close = '+run+' − m\nSurvives when bad-case runway left ≥ 6 months (a raise with under 6 months left is a forced raise)\nPush limit = runway today − 4 − 6 = '+(run-10)+' months of slip past base\nCash = runway × burn = '+money(run*burn)+'   Safer burn = cash ÷ 16';
+
+  // fees
+  var onClose1=R*1e6*sp,onClose2=ret+R*1e6*rp;
+  var ft2='<thead><tr><th>Path</th><th>Round (input)</th><th>On close (base)</th><th>No close, 6-month slip (bad)</th></tr></thead><tbody>'+
+   '<tr><th scope="row">Success-only, '+num('sp')+'% on close</th><td>$'+R+'M</td><td class="n">'+money(onClose1)+'</td><td class="n bad">$0 fee + '+money(slip)+' burn</td></tr>'+
+   '<tr><th scope="row">Retainer '+money(ret)+' + '+num('rp')+'% on close</th><td>$'+R+'M</td><td class="n">'+money(onClose2)+'</td><td class="n bad">'+money(ret)+' fee + '+money(slip)+' burn</td></tr></tbody>';
+  $('fees').innerHTML=ft2;
+  var diff=onClose1-onClose2;
+  $('fee-note').textContent='On close, the '+(diff>0?'retainer path costs '+money(diff)+' less':diff<0?'success-only path costs '+money(-diff)+' less':'two paths cost the same')+'. With no close, the retainer path costs '+money(ret)+' more, and the burn is the same on both. '+(R<10?'Below $10M, success-only terms are less common, because the fee does not cover the mapping work.':'At $10M and above, success-only terms are common when the fund mapping is done with AI.');
+  $('n-fee').textContent='By '+dueS+', ask any adviser you speak to for both structures in writing, for a $'+R+'M round.';
+  $('f-fee').textContent='Success-only on close = round × '+num('sp')+'% = '+money(onClose1)+'\nRetainer on close = retainer + round × '+num('rp')+'% = '+money(onClose2)+'\nBad case = fee paid with no close + 6 × burn';
+
+  // AI
+  $('ai').innerHTML='<thead><tr><th>Method</th><th>Hours</th><th>Base: one list</th><th>Bad: list rebuilt after a 6-month slip</th></tr></thead><tbody>'+
+   '<tr><th scope="row">By hand: analyst maps 30 funds</th><td class="n">40</td><td class="n">'+money(6000)+'</td><td class="n bad">'+money(12000)+'</td></tr>'+
+   '<tr><th scope="row">With AI: AI pass, then 4 hours of partner review</th><td class="n">4</td><td class="n">'+money(600)+'</td><td class="n bad">'+money(1200)+'</td></tr></tbody>';
+  $('n-ai').textContent='By '+dueS+', run the filters through an AI tool, then have one person check each fund\'s last lead date.';
+  $('f-ai').textContent='Cost = hours × $150 per hour (estimate; use your own loaded rate)\nBy hand: 40 × $150 = $6,000   With AI: 4 × $150 = $600\nBad case doubles both: an 18-month window moves 6 months, so the list is rebuilt';
+
+  save();
+}
+
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='burn')burnEdited=true;
+  if(e.target&&e.target.id==='round'&&burnEdited===false){}
+  render();
+});
+document.addEventListener('change',render);
+$('ex').addEventListener('click',function(){fill(EX);render()});
+$('clr').addEventListener('click',function(){
+  fill({round:'',months:'',burn:'',runway:'',sp:EX.sp,ret:EX.ret,rp:EX.rp,ans:{}});
+  burnEdited=false;render();
+});
+$('prt').addEventListener('click',function(){window.print()});
+$('cta').addEventListener('click',function(){
+  var o=$('cta-out'),open=o.classList.toggle('hidden')===false;
+  this.setAttribute('aria-expanded',open?'true':'false');
+});
+$('copy').addEventListener('click',function(){
+  var ta=$('spec');
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){$('copied').textContent='Copied.'},function(){ta.select();$('copied').textContent='Selected. Press copy.'});
+    }else{ta.select();document.execCommand('copy');$('copied').textContent='Copied.'}
+  }catch(e){ta.select();$('copied').textContent='Selected. Press copy.'}
+});
+
+load();render();
+})();
+</script>
+</body>
+</html>
