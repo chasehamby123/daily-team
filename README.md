@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-17: Fit Before Fee
+### 2026-12-18: repayment first
 
-<a href="days/2026-12-17/"><img src="days/2026-12-17/team.png" alt="Team for 2026-12-17: Beekeeper · Clockmaker · Founder raising a growth round · Ebenezer Scrooge" width="100%"></a>
+<a href="days/2026-12-18/"><img src="days/2026-12-18/team.png" alt="Team for 2026-12-18: Blacksmith · Packaging designer · Private credit fund manager · Entropy" width="100%"></a>
 
-**Task:** Readiness scorecard: twelve yes-or-no questions give a score out of 100, the three weakest areas, and one next step for each.
+**Task:** Objection sorter: the buyer ticks the doubts they have and gets a plain answer and one question to ask any provider for each.
 
-**Decision:** The page asks for round size and months spent raising, then takes twelve weighted yes-or-no answers and returns a score out of 100, three fund types that fit with reasons, the cost of the months already spent, the three weakest areas eac...
+**Decision:** the page lets a private credit fund manager tick the doubts they hold about outside diligence help, ordered downside and collateral first, and returns for each a one-line drawable answer, the point at which that doubt turns true, and one...
 
-<a href="days/2026-12-17/"><img src="days/2026-12-17/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-18/"><img src="days/2026-12-18/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-17/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-18/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-18](days/2026-12-18/) | <a href="days/2026-12-18/"><img src="days/2026-12-18/artifact-1.png" alt="repayment first" width="160"></a> | repayment first | Blacksmith · Packaging designer · Private credit fund manager · Entropy |
 | [2026-12-17](days/2026-12-17/) | <a href="days/2026-12-17/"><img src="days/2026-12-17/artifact-1.png" alt="Fit Before Fee" width="160"></a> | Fit Before Fee | Beekeeper · Clockmaker · Founder raising a growth round · Ebenezer Scrooge |
 | [2026-12-16](days/2026-12-16/) | <a href="days/2026-12-16/"><img src="days/2026-12-16/artifact-1.png" alt="The Exclusivity Clock" width="160"></a> | The Exclusivity Clock | Florist · Glassblower · Independent sponsor · Hydra |
 | [2026-12-15](days/2026-12-15/) | <a href="days/2026-12-15/"><img src="days/2026-12-15/artifact-1.png" alt="Warp and Weft" width="160"></a> | Warp and Weft | Weaver · Translator · Search fund entrepreneur · Captain Ahab |
 | [2026-12-14](days/2026-12-14/) | <a href="days/2026-12-14/"><img src="days/2026-12-14/artifact-1.png" alt="The Dropped Stitch" width="160"></a> | The Dropped Stitch | Textile designer · Lighting designer · Corporate development head · Gulliver |
 | [2026-12-13](days/2026-12-13/) | <a href="days/2026-12-13/"><img src="days/2026-12-13/artifact-1.png" alt="One Red Bar, priced" width="160"></a> | One Red Bar, priced | Industrial designer · Choreographer · Family office CIO · Repair technician from 2140 |
 | [2026-12-12](days/2026-12-12/) | <a href="days/2026-12-12/"><img src="days/2026-12-12/artifact-1.png" alt="Stack First" width="160"></a> | Stack First | Ceramicist · Bookbinder · Merchant banker · The Fool |
-| [2026-12-11](days/2026-12-11/) | <a href="days/2026-12-11/"><img src="days/2026-12-11/artifact-1.png" alt="Dry Fit" width="160"></a> | Dry Fit | Furniture maker · Stand-up comedian · Fund manager raising capital · The Trickster |
 
-[All 72 days](ARCHIVE.md)
+[All 73 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

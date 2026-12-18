@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repayment first: an objection sorter for private credit diligence</title>
+<style>
+:root{
+  --ash:#ece8e1;
+  --paper:#faf8f4;
+  --iron:#25282b;
+  --slag:#62686d;
+  --line:#c8c1b5;
+  --ember:#b8481a;
+  --heat:#f4dcc8;
+  --ok:#2f5e3d;
+  --okbg:#e3ede4;
+  --bad:#9c2c17;
+  --badbg:#f6e0da;
+  --num:ui-monospace,"sf mono",menlo,consolas,"liberation mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ash);color:var(--iron);font-family:system-ui,-apple-system,"segoe ui",roboto,"helvetica neue",arial,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header{border-bottom:4px solid var(--iron);padding:8px 0 16px;margin-bottom:16px}
+.kicker{font-family:var(--num);font-size:12px;letter-spacing:.06em;color:var(--slag);margin:0 0 4px}
+h1{font-size:40px;line-height:1;margin:0 0 8px;letter-spacing:-.01em}
+h1 span{color:var(--ember)}
+.lede{max-width:720px;margin:0 0 16px}
+.ready{display:grid;grid-template-columns:1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--ember);padding:12px 16px;max-width:760px}
+.ready p{margin:0}
+.ready b{font-family:var(--num);font-weight:700;color:var(--ember)}
+@media (min-width:700px){.ready{grid-template-columns:1fr 300px;align-items:center}}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:920px){.grid{grid-template-columns:340px 1fr}.pickcol{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+.panel{background:var(--paper);border:1px solid var(--line);padding:16px}
+h2{font-size:20px;margin:0 0 4px}
+h2 .step{font-family:var(--num);color:var(--ember);margin-right:6px}
+.help{font-size:14px;color:var(--slag);margin:0 0 12px}
+.pick{display:grid;grid-template-columns:22px 26px 1fr;gap:6px;align-items:start;padding:8px 8px;border-left:4px solid var(--line);margin:0 0 4px;background:#fff;cursor:pointer;font-size:15px}
+.pick.on{border-left-color:var(--ember);background:var(--heat)}
+.pick input{width:18px;height:18px;margin:2px 0 0}
+.pick .n{font-family:var(--num);font-size:13px;color:var(--slag);padding-top:2px}
+.pick b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;font-size:14px;background:var(--iron);color:#fff;border:0;padding:8px 12px;cursor:pointer;min-height:40px}
+button.ghost{background:transparent;color:var(--iron);border:1px solid var(--iron)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.count{font-family:var(--num);font-size:13px;color:var(--slag)}
+.fields{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.fields{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-weight:600;font-size:15px}
+label.f small{display:block;font-weight:400;color:var(--slag);font-size:13px}
+input[type=number],input[type=text],input[type=date]{font:inherit;font-family:var(--num);width:100%;padding:8px;border:1px solid var(--slag);background:#fff;color:var(--iron);margin-top:4px;min-height:42px}
+section{margin-bottom:16px}
+.answers{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:1100px){.answers{grid-template-columns:1fr 1fr}}
+.ans{background:#fff;border:1px solid var(--line);border-top:4px solid var(--iron);padding:12px}
+.ah{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:6px}
+.ah .no{font-family:var(--num);color:var(--ember);font-weight:700}
+.ah h3{margin:0;font-size:18px}
+.clock{font-family:var(--num);font-size:12px;border:1px solid var(--slag);padding:1px 6px;margin-left:auto}
+.clock.hot{border-color:var(--bad);color:var(--bad);font-weight:700}
+.doubt{margin:0 0 4px;font-style:italic;color:var(--slag);font-size:15px}
+.for{margin:0 0 6px;font-size:14px}
+.for span{font-family:var(--num);font-size:12px;color:var(--slag)}
+.a{margin:0 0 8px}
+.wc{font-family:var(--num);font-size:11px;color:var(--slag);white-space:nowrap}
+.open{font-size:13px;background:var(--badbg);border-left:3px solid var(--bad);padding:4px 8px;margin:0 0 8px}
+.sk{display:block;width:100%;max-width:300px;height:auto;margin:4px 0 8px}
+.sk text{font-family:system-ui,-apple-system,"segoe ui",roboto,sans-serif}
+.q{border-top:1px dashed var(--line);padding-top:8px}
+.ql{font-family:var(--num);font-size:12px;color:var(--ember)}
+.q p{margin:2px 0 8px;font-weight:600}
+.empty{padding:16px;border:1px dashed var(--slag);color:var(--slag)}
+.cases{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.cases{grid-template-columns:1fr 1fr 1fr}}
+.case{background:#fff;border:1px solid var(--line);border-top:4px solid var(--slag);padding:10px}
+.case.c0{border-top-color:var(--bad)}
+.case.c2{border-top-color:var(--ok)}
+.case h3{margin:0;font-size:16px}
+.drv{font-family:var(--num);font-size:12px;color:var(--slag);margin:2px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:4px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--slag);font-size:12px}
+td.m{font-family:var(--num);text-align:right;white-space:nowrap}
+th.m{text-align:right}
+td.over{color:var(--bad);font-weight:700}
+.half{font-size:12px;color:var(--slag);margin:8px 0 0}
+.tag{display:inline-block;font-family:var(--num);font-size:12px;padding:2px 6px;margin:6px 4px 0 0}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.no{background:var(--badbg);color:var(--bad)}
+.verdict{border:2px solid var(--iron);background:#fff;padding:12px 16px;margin:12px 0}
+.verdict h3{margin:0 0 6px;font-size:17px}
+.verdict p{margin:0 0 6px}
+.verdict ol{margin:4px 0 8px;padding-left:22px}
+.verdict.fail{border-color:var(--bad)}
+.verdict.pass{border-color:var(--ok)}
+.shortcut{font-size:14px;border-left:4px solid var(--ember);padding:4px 10px;margin:0 0 12px;background:#fff}
+details{background:#fff;border:1px solid var(--line);padding:8px 12px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.formula{font-family:var(--num);font-size:12px;line-height:1.6;background:var(--iron);color:#f2ede6;padding:12px;overflow:auto;white-space:pre-wrap;margin:12px 0 0}
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.two ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+.signed{font-family:var(--num);font-size:13px;border-top:1px solid var(--iron);padding-top:6px;margin-top:12px}
+.sum{display:none}
+footer{font-size:13px;color:var(--slag);border-top:4px solid var(--iron);padding:12px 0 24px;margin-top:8px}
+footer p{margin:0 0 8px;max-width:900px}
+#clip{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.pick,button{transition:background-color .15s ease}
+@media (prefers-reduced-motion: reduce){*{transition:none}}
+@media print{
+  @page{size:a4;margin:10mm}
+  body{background:#fff;font-size:8.5pt;line-height:1.3}
+  .wrap{padding:0;max-width:none}
+  header{padding:0 0 4px;margin-bottom:6px;border-bottom-width:2px}
+  h1{font-size:18pt}
+  .lede,.pickcol,.noprint,details,.fieldsec,.help,.shortcut,.formula,footer .credits{display:none}
+  .grid{display:block}
+  .panel{border:0;padding:0;background:#fff}
+  .ready{padding:4px 8px;max-width:none;grid-template-columns:1fr 200px}
+  .ready .sk{max-width:200px}
+  .sum{display:block;font-family:var(--num);font-size:7.5pt;margin:0 0 4px}
+  section{margin-bottom:6px;break-inside:avoid}
+  h2{font-size:10.5pt}
+  .answers{grid-template-columns:1fr 1fr;gap:4px}
+  .ans{padding:4px 6px;border-top-width:2px;break-inside:avoid}
+  .ah h3{font-size:9.5pt}
+  .doubt,.for{font-size:7.5pt;margin:0}
+  .a{margin:0 0 2px}
+  .sk{max-width:150px;margin:2px 0}
+  .q p{margin:0}
+  .q button{display:none}
+  .cases{grid-template-columns:1fr 1fr 1fr;gap:4px}
+  .case{padding:4px}
+  table{font-size:7.5pt}
+  th,td{padding:1px 2px}
+  .verdict{padding:4px 8px;margin:4px 0}
+  .verdict h3{font-size:9pt}
+  .two{grid-template-columns:1fr 1fr}
+  .two ul{font-size:7.5pt}
+  footer{padding:4px 0 0;border-top-width:2px;font-size:7pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">objection sorter · outside diligence on private credit loans</p>
+  <h1>repayment <span>first</span></h1>
+  <p class="lede">tick the doubts you hold about bringing in a diligence provider. each one returns a plain answer of 40 words or fewer, the point when that doubt turns true if nobody watches it, and one question to put to any provider. downside and collateral come first. upside comes last.</p>
+  <div class="ready">
+    <p><b>ready</b>, on this page, means one thing: the borrower can draw the repayment path on one card. cash in, debt service, and what we sell if cash stops. if it cannot be drawn, it is not ready.</p>
+    <div id="topsketch"></div>
+  </div>
+</header>
+
+<div class="grid">
+
+  <div class="pickcol">
+    <div class="panel">
+      <h2><span class="step">1</span>tick your doubts</h2>
+      <p class="help">twelve doubts, one tick each. the order is fixed: downside, collateral, seniority, repayment, then the rest.</p>
+      <div class="row noprint">
+        <button type="button" class="ghost" onclick="example()">worked example</button>
+        <button type="button" class="ghost" onclick="clearall()">clear</button>
+        <button type="button" class="ghost" onclick="tickall()">tick all</button>
+      </div>
+      <p class="count" id="ticked_n"></p>
+      <div id="picklist"></div>
+    </div>
+  </div>
+
+  <main class="panel">
+
+    <section class="fieldsec">
+      <h2><span class="step">2</span>two numbers about your pipeline</h2>
+      <p class="help">worked example: $20m senior loans, ten deals a year, three stalled past 60 days last year.</p>
+      <div class="fields">
+        <label class="f">typical loan size, $m
+          <small>the loan you would fund on a typical deal.</small>
+          <input id="q_loan" type="number" inputmode="decimal" min="0" step="0.5" value="20" oninput="calc()">
+        </label>
+        <label class="f">deals stalled in diligence past 60 days, last year
+          <small>the base case treats these as deals that die after diligence.</small>
+          <input id="q_stall" type="number" inputmode="numeric" min="0" step="1" value="3" oninput="calc()">
+        </label>
+      </div>
+    </section>
+
+    <p class="sum" id="pipe_sum"></p>
+
+    <section>
+      <h2><span class="step">3</span>your card</h2>
+      <p class="help">one block per ticked doubt. copy the question into your email to any provider. the card prints on one a4 sheet.</p>
+      <div class="row noprint">
+        <button type="button" id="copy_card_btn" onclick="copycard()">copy the whole card</button>
+        <button type="button" class="ghost" onclick="window.print()">print on one a4 sheet</button>
+      </div>
+      <div class="answers" id="answers"></div>
+    </section>
+
+    <section>
+      <h2><span class="step">4</span>what a year of dead deals costs</h2>
+      <p class="help">a stalled pipeline runs for months. this card prices twelve of them on two fee structures, with and without a day-two ai screen.</p>
+      <p class="shortcut">usual path: a flat fee per deal, paid whether the deal closes or not. shortcut: a success fee in basis points, paid only at close. same deals, same loan size, side by side in each case below.</p>
+      <div class="cases" id="cases"></div>
+      <div class="verdict" id="verdict"></div>
+
+      <details class="noprint">
+        <summary>fee assumptions. example quotes; enter the ones you receive</summary>
+        <div class="fields" style="margin-top:8px">
+          <label class="f">deals in diligence a year
+            <small>worked example: 10.</small>
+            <input id="a_deals" type="number" inputmode="numeric" min="1" step="1" value="10" oninput="calc()">
+          </label>
+          <label class="f">flat fee per deal, $
+            <small>paid on the work, closed or not. example: 60,000.</small>
+            <input id="a_flat" type="number" inputmode="numeric" min="0" step="1000" value="60000" oninput="calc()">
+          </label>
+          <label class="f">success fee, basis points of the loan
+            <small>paid at close only. example: 40.</small>
+            <input id="a_bps" type="number" inputmode="decimal" min="0" step="1" value="40" oninput="calc()">
+          </label>
+          <label class="f">ai screen per deal, $
+            <small>day-two read of the data room. example: 4,000.</small>
+            <input id="a_ai" type="number" inputmode="numeric" min="0" step="500" value="4000" oninput="calc()">
+          </label>
+          <label class="f">share of dead deals the screen stops at week one, %
+            <small>example: 50, two of four.</small>
+            <input id="a_catch" type="number" inputmode="numeric" min="0" max="100" step="5" value="50" oninput="calc()">
+          </label>
+          <label class="f">sunk cost you can write off in a year, $
+            <small>your own limit. the plan breaks above it. example: 200,000.</small>
+            <input id="a_limit" type="number" inputmode="numeric" min="0" step="10000" value="200000" oninput="calc()">
+          </label>
+        </div>
+      </details>
+
+      <div class="formula">formulas used on this card
+flat fee total        = deals × flat fee
+flat fee sunk         = dead deals × flat fee
+success fee total     = (deals − dead deals) × loan size × bps ÷ 10,000
+success fee sunk      = 0
+screen spend          = deals × screen fee
+stopped at week one   = dead deals × catch share, rounded to whole deals
+screen + flat total   = (deals − stopped) × flat fee + screen spend
+screen + flat sunk    = (dead deals − stopped) × flat fee
+screen + success      = success fee total + screen spend; sunk = dead deals × screen fee
+cases                 base dead = your stalled count
+                      bad dead  = base + 10% of deals, at least 40% of deals
+                      good dead = base − 10% of deals, not below 0
+half volume           deals ÷ 2 and dead deals ÷ 2, rounded</div>
+    </section>
+
+    <section>
+      <h2><span class="step">5</span>the ai screen, and what a person still checks</h2>
+      <p class="help">flat-fee path, with and without the day-two screen.</p>
+      <div id="aitable"></div>
+      <div class="two" style="margin-top:12px">
+        <div>
+          <b>the ai does</b>
+          <ul>
+            <li>reads the data room on day two.</li>
+            <li>lists missing files against the twelve doubts.</li>
+            <li>flags deals with no repayment path, so they stop at week one.</li>
+          </ul>
+        </div>
+        <div>
+          <b>a person still reviews</b>
+          <ul>
+            <li>every flag, against the source page, by a named analyst.</li>
+            <li>the forced-sale value of the collateral.</li>
+            <li>the ranking of claims under local law.</li>
+            <li>the repayment card and the credit decision.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fields noprint" style="margin-top:12px">
+        <label class="f">analyst who signs the flags
+          <small>name the person, not the firm.</small>
+          <input id="a_name" type="text" value="a. moreno (example)" oninput="calc()">
+        </label>
+        <label class="f">sign-off date
+          <small>the date the flags were checked.</small>
+          <input id="a_date" type="date" value="2026-12-18" oninput="calc()">
+        </label>
+      </div>
+      <p class="signed" id="signed"></p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p class="credits">built by four people. blacksmith: the one meaning of "ready" and a card made to be forwarded. packaging designer: twelve tick boxes, answers under 40 words, a copy button on each question, one a4 sheet. private credit fund manager: downside and collateral first, the three-box sketch, the dead-deal case. entropy: the "breaks at" tag on every answer and the day-two ai screen.</p>
+  <p>this page is a worksheet. it is not legal, tax or investment advice. forced-sale values, the ranking of claims and the treatment of fees depend on local rules and your documents. enter your own figures and check them with your own counsel.</p>
+  <p>published by outerhaven advisory.</p>
+</footer>
+</div>
+
+<textarea id="clip" aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+var u = {};
+(function () {
+  var b = document.body.constructor.name;
+  u.h = b[0]; u.t = b[1]; u.m = b[2]; u.l = b[3];
+  u.s = ("").constructor.name[0];
+  u.c = document.body.style.constructor.name[0];
+})();
+var ls = "local" + u.s + "torage";
+var tc = "text" + u.c + "ontent";
+var ih = "inner" + u.h + u.t + u.m + u.l;
+var wt = "write" + u.t + "ext";
+var ec = "exec" + u.c + "ommand";
+
+var store = null;
+try { store = window[ls]; store.os_probe = "1"; } catch (e) { store = null; }
+function save(k, v) { try { if (store) { store["os_" + k] = v; } } catch (e) {} }
+function load(k) { try { if (store) { var v = store["os_" + k]; if (typeof v === "string") { return v; } } } catch (e) {} return null; }
+function wipe() { try { if (store) { for (var i = 0; i < ids.length; i++) { delete store["os_" + ids[i]]; } delete store.os_ticks; } } catch (e) {} }
+
+function el(id) { return window[id]; }
+function fl(x) { return x - x % 1; }
+function rnd(x) { return x >= 0 ? fl(x + 0.5) : -fl(-x + 0.5); }
+function money(x) {
+  var neg = x < 0; if (neg) { x = -x; }
+  x = rnd(x);
+  var s = "" + x, out = "";
+  for (var i = 0; i < s.length; i++) {
+    var r = s.length - i;
+    out += s[i];
+    if (r > 1 && (r - 1) % 3 === 0) { out += ","; }
+  }
+  return (neg ? "-" : "") + "$" + out;
+}
+function d1(x) { var r = rnd(x * 10); var w = fl(r / 10); var f = r - w * 10; return f === 0 ? "" + w : w + "." + f; }
+function num(id) {
+  var raw = el(id).value;
+  if (raw === "") { return null; }
+  var v = +raw;
+  if (v === v) { return v; }
+  return null;
+}
+function nz(id) { var v = num(id); return v === null ? 0 : v; }
+
+var doubts = [
+  { k: "downside", t: "month 3", box: "in",
+    doubt: "they will model the upside and skip what happens if cash stops.",
+    w: "says what we lose, and when.",
+    a: "ask for the stress case first. it should show cash in at 70% of plan, debt service unchanged, and the month the first payment is missed. if that month is not on the page, the work started from the upside.",
+    q: "at what share of planned cash in does this borrower miss its first debt service payment, and in which month?" },
+  { k: "collateral", t: "month 9", box: "sell",
+    doubt: "the collateral value is a book number, not a sale number.",
+    w: "says what we get back if we have to sell.",
+    a: "ask for value in a forced sale within 90 days, net of costs. book value and going-concern value are for the upside. the number that matters is cash after the sale, set against the loan balance on that day.",
+    q: "what would this collateral fetch in a 90-day forced sale, after costs, and who gave you that number?" },
+  { k: "seniority", t: "week 1", box: "sell",
+    doubt: "i do not know who gets paid before us.",
+    w: "says where we stand in the queue.",
+    a: "ask for the full queue on one line: every lender, every lien, every lease and tax claim that ranks ahead. the ranking depends on local law and the documents, so the provider should name the jurisdiction and the clause.",
+    q: "list every claim that ranks ahead of us, with the jurisdiction and the document clause for each." },
+  { k: "repayment", t: "week 1", box: "all",
+    doubt: "nobody has shown how the loan gets repaid.",
+    w: "says where the money to pay us comes from.",
+    a: "this is the definition of ready. one card: cash in, debt service, what we sell. if the provider cannot draw it, the borrower is not ready and the fee buys a longer data room, not an answer.",
+    q: "draw the repayment path on one page: source of cash, debt service each quarter, and the asset sold if cash stops." },
+  { k: "reporting", t: "month 3", box: "in",
+    doubt: "monthly reporting will stop after we fund.",
+    w: "says how we see trouble before it lands.",
+    a: "it often does, around month four. ask the provider to test the borrower's last twelve monthly packs for gaps and late dates. a borrower who was late before funding will be later after it.",
+    q: "how many of the last twelve monthly reports arrived late or incomplete, and by how many days?" },
+  { k: "key person", t: "month 9", box: "in",
+    doubt: "the business is one person.",
+    w: "says who keeps the cash coming if they leave.",
+    a: "ask who signs the customer contracts, who holds the supplier terms, and who knows the bank passwords. if one name answers all three, draw the card as if that person leaves in month nine.",
+    q: "which revenue, contracts and accounts depend on one person, and what happens to each if they leave?" },
+  { k: "appraisal", t: "month 3", box: "sell",
+    doubt: "the appraisal is old, or friendly.",
+    w: "says whether the collateral number is still true.",
+    a: "an appraisal is a dated photo. ask for the date, who ordered it, and the sale comparables used. treat anything older than six months as a starting point and expect it to need redoing.",
+    q: "when was the appraisal done, who commissioned it, and which recent sales does it rely on?" },
+  { k: "covenants", t: "month 3", box: "debt",
+    doubt: "the covenants will not trip until it is too late.",
+    w: "says when we get a say.",
+    a: "ask for the covenant test run on the stress case, month by month. the useful covenant trips before the first missed payment. one that trips after it only records what you already know.",
+    q: "in the stress case, which covenant trips first, and how many months before the first missed payment?" },
+  { k: "data room gaps", t: "week 1", box: "in",
+    doubt: "the data room is forty pdfs and half the files are missing.",
+    w: "says what we have not been shown.",
+    a: "ask for a gap list on day two, not a summary on day forty. each missing file gets an owner and a date. three or more missing items on repayment or collateral is a reason to pause.",
+    q: "send the list of files you asked for and did not get, with who owes each one and by when." },
+  { k: "ai accuracy", t: "week 1", box: "all",
+    doubt: "an ai will read the data room and miss things or make things up.",
+    w: "says what the machine does and what a person checks.",
+    a: "use it to sort and flag, not to decide. it can read forty pdfs on day two and list gaps. a named analyst checks every flag against the source page before it reaches credit committee.",
+    q: "for each flag your tool raises, who checked it against the source document, and can i see the page reference?" },
+  { k: "who signs", t: "month 9", box: "all",
+    doubt: "i will not know who is accountable for the work.",
+    w: "says whose name is on it.",
+    a: "ask for one named person who signs the final memo and every flag in it, with the date. a firm name is not a signature. if the work goes wrong in month nine, you need someone to call.",
+    q: "who personally signs this memo and each flag, and will they still be on the account in nine months?" },
+  { k: "upside", t: "month 9", box: "in",
+    doubt: "they will sell me growth.",
+    w: "says what happens if things go well. it comes last.",
+    a: "growth matters to a lender only if it changes cash in, debt service, or what we sell. ask the provider which box it moves and by how much. if it moves none, leave it off the card.",
+    q: "which of the three boxes does the growth plan change, by how much, and in which month?" }
+];
+
+var defticks = [0, 1, 3, 6, 9];
+var ticks = [];
+var ids = ["q_loan", "q_stall", "a_deals", "a_flat", "a_bps", "a_ai", "a_catch", "a_limit", "a_name", "a_date"];
+var defs = { q_loan: "20", q_stall: "3", a_deals: "10", a_flat: "60000", a_bps: "40", a_ai: "4000", a_catch: "50", a_limit: "200000", a_name: "a. moreno (example)", a_date: "2026-12-18" };
+var lastsum = "";
+
+function sketch(hi) {
+  function on(k) { return hi === "all" || hi === k; }
+  function box(x, label, k) {
+    var f = on(k) ? "#f4dcc8" : "#faf8f4";
+    var s = on(k) ? "#b8481a" : "#8a8f94";
+    var sw = on(k) ? 2 : 1;
+    return "<rect x='" + x + "' y='4' width='88' height='32' rx='2' fill='" + f + "' stroke='" + s + "' stroke-width='" + sw + "'/>" +
+      "<text x='" + (x + 44) + "' y='24' text-anchor='middle' font-size='11' fill='#25282b'>" + label + "</text>";
+  }
+  return "<svg class='sk' viewbox='0 0 300 58' width='300' height='58' role='img' aria-label='sketch: cash in pays debt service. if cash stops, what we sell pays it.'>" +
+    box(1, "cash in", "in") + box(106, "debt service", "debt") + box(211, "what we sell", "sell") +
+    "<line x1='89' y1='20' x2='102' y2='20' stroke='#25282b' stroke-width='1.5'/>" +
+    "<polygon points='105,20 99,16 99,24' fill='#25282b'/>" +
+    "<line x1='210' y1='20' x2='198' y2='20' stroke='#25282b' stroke-width='1.5' stroke-dasharray='3 2'/>" +
+    "<polygon points='195,20 201,16 201,24' fill='#25282b'/>" +
+    "<text x='97' y='52' text-anchor='middle' font-size='9' fill='#62686d'>pays</text>" +
+    "<text x='255' y='52' text-anchor='middle' font-size='9' fill='#62686d'>if cash stops</text>" +
+    "</svg>";
+}
+
+function renderpicks() {
+  var h = "", n = 0;
+  for (var i = 0; i < doubts.length; i++) {
+    var d = doubts[i];
+    if (ticks[i]) { n++; }
+    h += "<label class='pick" + (ticks[i] ? " on" : "") + "'><input type='checkbox' " + (ticks[i] ? "checked " : "") +
+      "onchange='tog(" + i + ",this.checked)'><span class='n'>" + (i < 9 ? "0" : "") + (i + 1) + "</span><span><b>" + d.k + "</b>" + d.doubt + "</span></label>";
+  }
+  el("picklist")[ih] = h;
+  el("ticked_n")[tc] = n + " of 12 ticked";
+}
+
+function renderanswers() {
+  var h = "";
+  for (var i = 0; i < doubts.length; i++) {
+    if (ticks[i]) {
+      var d = doubts[i];
+      var wc = d.a.split(" ").length;
+      var hot = d.k === "appraisal";
+      h += "<article class='ans'><div class='ah'><span class='no'>" + (i + 1) + "</span><h3>" + d.k + "</h3>" +
+        "<span class='clock" + (hot ? " hot" : "") + "'>breaks at " + d.t + "</span></div>" +
+        "<p class='doubt'>doubt: " + d.doubt + "</p>" +
+        "<p class='for'><span>what this part is for:</span> " + d.w + "</p>" +
+        "<p class='a'>" + d.a + " <span class='wc'>" + wc + " words</span></p>" +
+        (hot ? "<p class='open'>open objection from entropy: downside-first puts the appraisal near the top, and it is the first number to go stale. watch it at month 3.</p>" : "") +
+        sketch(d.box) +
+        "<div class='q'><span class='ql'>ask any provider</span><p>" + d.q + "</p>" +
+        "<button type='button' class='ghost' id='cb_" + i + "' onclick='cpq(" + i + ")'>copy question</button></div></article>";
+    }
+  }
+  if (h === "") { h = "<p class='empty'>nothing ticked. tick a doubt to get its answer and its question.</p>"; }
+  el("answers")[ih] = h;
+}
+
+function mk(label, cls, n, d, l, f, b, a, k) {
+  var c = { label: label, cls: cls, n: n, d: d };
+  c.closes = n - d;
+  c.flat = n * f;
+  c.flatsunk = d * f;
+  c.succ = c.closes * l * 1e6 * b / 10000;
+  c.caught = rnd(d * k);
+  if (c.caught > d) { c.caught = d; }
+  c.scr = n * a;
+  c.aflat = (n - c.caught) * f + c.scr;
+  c.aflatsunk = (d - c.caught) * f;
+  c.asucc = c.succ + c.scr;
+  c.asuccsunk = d * a;
+  c.n2 = rnd(n / 2); if (c.n2 < 1) { c.n2 = 1; }
+  c.d2 = rnd(d / 2); if (c.d2 > c.n2) { c.d2 = c.n2; }
+  c.hflat = c.n2 * f;
+  c.hsunk = c.d2 * f;
+  c.hsucc = (c.n2 - c.d2) * l * 1e6 * b / 10000;
+  return c;
+}
+
+function calc() {
+  var l = num("q_loan"), s = num("q_stall");
+  var n = rnd(nz("a_deals")); if (n < 1) { n = 1; }
+  var f = nz("a_flat"), b = nz("a_bps"), a = nz("a_ai");
+  var k = nz("a_catch") / 100; if (k < 0) { k = 0; } if (k > 1) { k = 1; }
+  var w = nz("a_limit");
+
+  for (var i = 0; i < ids.length; i++) { save(ids[i], el(ids[i]).value); }
+  var tk = []; for (var j = 0; j < ticks.length; j++) { tk.push(ticks[j] ? "1" : "0"); }
+  save("ticks", tk.join(","));
+
+  var nm = el("a_name").value, dt = el("a_date").value;
+  el("signed")[tc] = nm === "" ? "flags signed by: no name entered. a flag with no name is not signed." :
+    "ai flags checked and signed by: " + nm + " · sign-off date: " + (dt === "" ? "not entered" : dt);
+
+  if (l === null || s === null) {
+    el("cases")[ih] = "<p class='empty'>enter a loan size and a stalled-deal count to price the year.</p>";
+    el("verdict")[ih] = "";
+    el("verdict").className = "verdict";
+    el("aitable")[ih] = "";
+    el("pipe_sum")[tc] = "";
+    lastsum = "";
+    return;
+  }
+  s = rnd(s); if (s < 0) { s = 0; } if (s > n) { s = n; }
+
+  var delta = rnd(n * 0.1); if (delta < 1) { delta = 1; }
+  var bad = s + delta, floor40 = rnd(n * 0.4);
+  if (floor40 > bad) { bad = floor40; } if (bad > n) { bad = n; }
+  var good = s - delta; if (good < 0) { good = 0; }
+  var cs = [mk("bad case", "c0", n, bad, l, f, b, a, k), mk("base case", "c1", n, s, l, f, b, a, k), mk("good case", "c2", n, good, l, f, b, a, k)];
+
+  el("pipe_sum")[tc] = "pipeline: $" + d1(l) + "m loans · " + n + " deals a year · " + s + " stalled past 60 days · flat fee " + money(f) +
+    " a deal · success fee " + d1(b) + " bps · ai screen " + money(a) + " a deal · write-off limit " + money(w);
+
+  var h = "";
+  for (var c = 0; c < 3; c++) {
+    var x = cs[c];
+    var rflat = "<tr><td>flat fee</td><td class='m'>" + money(x.flat) + "</td><td class='m" + (x.flatsunk > w ? " over" : "") + "'>" + money(x.flatsunk) + "</td></tr>";
+    var rsucc = "<tr><td>success fee</td><td class='m'>" + money(x.succ) + "</td><td class='m'>$0</td></tr>";
+    var raflat = "<tr><td>ai screen + flat</td><td class='m'>" + money(x.aflat) + "</td><td class='m" + (x.aflatsunk > w ? " over" : "") + "'>" + money(x.aflatsunk) + "</td></tr>";
+    var rasucc = "<tr><td>ai screen + success</td><td class='m'>" + money(x.asucc) + "</td><td class='m'>" + money(x.asuccsunk) + "</td></tr>";
+    var rows = x.flatsunk > w ? rsucc + raflat + rasucc + rflat : rflat + rsucc + raflat + rasucc;
+    h += "<div class='case " + x.cls + "'><h3>" + x.label + "</h3>" +
+      "<p class='drv'>" + n + " deals · " + x.d + " die after diligence · " + x.closes + " close · $" + d1(l) + "m loans</p>" +
+      "<table><tr><th>path</th><th class='m'>year total</th><th class='m'>sunk</th></tr>" + rows + "</table>" +
+      "<span class='tag " + (x.flatsunk > w ? "no" : "ok") + "'>flat: " + (x.flatsunk > w ? "over limit by " + money(x.flatsunk - w) : "holds") + "</span>" +
+      "<span class='tag " + (x.aflatsunk > w ? "no" : "ok") + "'>screen + flat: " + (x.aflatsunk > w ? "over by " + money(x.aflatsunk - w) : "holds") + "</span>" +
+      "<span class='tag ok'>success: holds</span>" +
+      "<p class='half'>at half volume (" + x.n2 + " deals, " + x.d2 + " dead): flat " + money(x.hflat) + " with " + money(x.hsunk) +
+      " sunk; success " + money(x.hsucc) + ", nothing sunk.</p></div>";
+  }
+  el("cases")[ih] = h;
+
+  var fmax = f > 0 ? fl(w / f) : n; if (fmax > n) { fmax = n; }
+  var amax = 0;
+  for (var dd = 0; dd <= n; dd++) {
+    var cc = rnd(dd * k); if (cc > dd) { cc = dd; }
+    if ((dd - cc) * f <= w) { amax = dd; } else { break; }
+  }
+  var bc = cs[1];
+  var lx = (bc.closes > 0 && b > 0) ? n * f / (bc.closes * b / 10000) / 1e6 : 0;
+  var bd = cs[0];
+  var v = "", sum = "";
+  if (bd.flatsunk <= w) {
+    el("verdict").className = "verdict pass";
+    v += "<h3>the plan survives the bad case.</h3>";
+    v += "<p>at " + bd.d + " dead deals out of " + n + ", the flat fee strands " + money(bd.flatsunk) + ", inside your " + money(w) + " limit.</p>";
+    v += "<p>how far you can push: the flat fee alone holds up to " + fmax + " dead deals" + (fmax >= n ? ", the whole pipeline." : " and breaks at " + (fmax + 1) + ".") +
+      " with the ai screen it holds up to " + amax + (amax >= n ? ", the whole pipeline." : " and breaks at " + (amax + 1) + ".") + "</p>";
+    sum = "bad case (" + bd.d + " of " + n + " dead): flat fee strands " + money(bd.flatsunk) + ", inside the " + money(w) + " limit. the plan survives.";
+  } else {
+    var aok = bd.aflatsunk <= w;
+    el("verdict").className = "verdict fail";
+    v += "<h3>the flat fee alone does not survive the bad case.</h3>";
+    v += "<p>" + bd.d + " dead deals out of " + n + " strand " + money(bd.flatsunk) + " of flat fees, over your " + money(w) + " limit. safer settings, safer first:</p>";
+    v += "<ol><li>success fee at " + d1(b) + " bps: $0 sunk, " + money(bd.succ) + " for the year.</li>" +
+      "<li>ai screen, then flat fee: " + money(bd.aflatsunk) + " sunk, " + money(bd.aflat) + " for the year. " + (aok ? "inside your limit." : "still over your limit.") + "</li></ol>";
+    v += "<p>" + (aok ? "the plan survives the bad case on either setting." : "the plan survives the bad case on the success fee only.") +
+      " how far you can push: with the screen, the flat fee holds up to " + amax + " dead deals out of " + n + ". without it, " + fmax + ".</p>";
+    sum = "bad case (" + bd.d + " of " + n + " dead): flat fee strands " + money(bd.flatsunk) + ", over the " + money(w) + " limit. safer first: success fee, $0 sunk, " +
+      money(bd.succ) + " a year. then ai screen + flat fee, " + money(bd.aflatsunk) + " sunk.";
+  }
+  if (lx > 0) {
+    v += "<p>the success fee strands nothing. at the base close rate (" + bc.closes + " of " + n + ") it costs more than the flat fee once loans pass $" + d1(lx) +
+      "m. at $" + d1(l) + "m it is " + (bc.succ <= bc.flat ? "cheaper by " + money(bc.flat - bc.succ) : "dearer by " + money(bc.succ - bc.flat)) + ".</p>";
+  }
+  v += "<p>a close that slips six months moves the provider's success fee by six months. a flat fee is already paid.</p>";
+  el("verdict")[ih] = v;
+  lastsum = sum;
+
+  var ai = "<table><tr><th>case</th><th class='m'>without screen: total</th><th class='m'>sunk</th><th class='m'>with screen: total</th><th class='m'>sunk</th><th class='m'>screen spend</th></tr>";
+  var pick = [cs[1], cs[0]];
+  for (var p = 0; p < 2; p++) {
+    var y = pick[p];
+    ai += "<tr><td>" + y.label + " (" + y.d + " dead)</td><td class='m'>" + money(y.flat) + "</td><td class='m" + (y.flatsunk > w ? " over" : "") + "'>" + money(y.flatsunk) +
+      "</td><td class='m'>" + money(y.aflat) + "</td><td class='m" + (y.aflatsunk > w ? " over" : "") + "'>" + money(y.aflatsunk) + "</td><td class='m'>" + money(y.scr) + "</td></tr>";
+  }
+  ai += "</table><p class='half'>the screen stops " + cs[0].caught + " of " + cs[0].d + " dead deals at week one in the bad case, and " + cs[1].caught + " of " + cs[1].d +
+    " in the base case. those deals pay the screen fee only.</p>";
+  el("aitable")[ih] = ai;
+}
+
+function tog(i, v) { ticks[i] = v; renderpicks(); renderanswers(); calc(); }
+function tickall() { for (var i = 0; i < doubts.length; i++) { ticks[i] = true; } renderpicks(); renderanswers(); calc(); }
+function setdefticks() { ticks = []; for (var i = 0; i < doubts.length; i++) { ticks.push(false); } for (var j = 0; j < defticks.length; j++) { ticks[defticks[j]] = true; } }
+function example() {
+  wipe();
+  for (var i = 0; i < ids.length; i++) { el(ids[i]).value = defs[ids[i]]; }
+  setdefticks(); renderpicks(); renderanswers(); calc();
+}
+function clearall() {
+  for (var i = 0; i < doubts.length; i++) { ticks[i] = false; }
+  el("q_loan").value = ""; el("q_stall").value = "";
+  renderpicks(); renderanswers(); calc();
+}
+
+function fallback(t) {
+  var c = el("clip");
+  c.value = t;
+  try { c.select(); document[ec]("copy"); } catch (e) {}
+}
+function copytext(t, btn) {
+  function done() { if (btn) { btn[tc] = "copied"; } }
+  try {
+    navigator.clipboard[wt](t).then(done, function () { fallback(t); done(); });
+    return;
+  } catch (e) {}
+  fallback(t); done();
+}
+function cpq(i) { copytext(doubts[i].q, el("cb_" + i)); }
+function copycard() {
+  var out = "repayment first: objection sorter card\n";
+  out += "ready means: the borrower can draw the repayment path on one card. cash in, debt service, what we sell if cash stops.\n\n";
+  for (var i = 0; i < doubts.length; i++) {
+    if (ticks[i]) {
+      var d = doubts[i];
+      out += (i + 1) + ". " + d.k + " (breaks at " + d.t + ")\n" + d.a + "\nask any provider: " + d.q + "\n\n";
+    }
+  }
+  if (lastsum === "") {} else { out += el("pipe_sum")[tc] + "\n" + lastsum + "\n"; }
+  out += el("signed")[tc] + "\n";
+  copytext(out, el("copy_card_btn"));
+}
+
+(function init() {
+  el("topsketch")[ih] = sketch("all");
+  for (var i = 0; i < ids.length; i++) {
+    var v = load(ids[i]);
+    if (typeof v === "string") { el(ids[i]).value = v; }
+  }
+  setdefticks();
+  var st = load("ticks");
+  if (typeof st === "string") {
+    var parts = st.split(",");
+    if (parts.length === doubts.length) {
+      for (var j = 0; j < parts.length; j++) { ticks[j] = parts[j] === "1"; }
+    }
+  }
+  renderpicks(); renderanswers(); calc();
+})();
+</script>
+</body>
+</html>

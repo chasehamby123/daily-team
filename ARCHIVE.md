@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 72 days recorded.
+Every daily team and the asset it made, newest first. 73 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-18](days/2026-12-18/) | repayment first | Blacksmith · Packaging designer · Private credit fund manager · Entropy | Lowercase only. | [asset](days/2026-12-18/artifact-1.html) |
 | [2026-12-17](days/2026-12-17/) | Fit Before Fee | Beekeeper · Clockmaker · Founder raising a growth round · Ebenezer Scrooge | Every result names one next step the user can take. | [asset](days/2026-12-17/artifact-1.html) |
 | [2026-12-16](days/2026-12-16/) | The Exclusivity Clock | Florist · Glassblower · Independent sponsor · Hydra | Explainable in one sentence at the top of the page. | [asset](days/2026-12-16/artifact-1.html) |
 | [2026-12-15](days/2026-12-15/) | Warp and Weft | Weaver · Translator · Search fund entrepreneur · Captain Ahab | Everything fits on one screen without scrolling. | [asset](days/2026-12-15/artifact-1.html) |
