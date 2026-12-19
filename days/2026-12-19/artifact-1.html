@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Test Call Sheet: ask before you sign with a call-answering vendor</title>
+<meta name="description" content="A free one-page sheet for clinics with patients over 70. Work out what missed calls cost, compare pricing, and print twelve questions and a test call to make before signing.">
+<style>
+:root{
+  --paper:#fbf8f1;
+  --card:#ffffff;
+  --ink:#1b1712;
+  --soft:#3d352b;
+  --brass:#6b4f12;
+  --brass-bg:#f3ead3;
+  --leather:#5a3a22;
+  --line:#b8ab95;
+  --bad:#8a1c12;
+  --bad-bg:#fbeae6;
+  --good:#1f5130;
+  --good-bg:#e6f1e8;
+  --gap:24px;
+}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.5;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 40px}
+a{color:var(--brass)}
+h1{font-size:2.2rem;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.5rem;line-height:1.2;margin:0 0 .5em}
+h3{font-size:1.15rem;margin:0 0 .4em}
+p{margin:0 0 .7em}
+.lead{font-size:1.1rem;max-width:40em;color:var(--soft)}
+.pass{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 12px;font-size:.85rem}
+.pass li a{display:block;padding:6px 12px;border:2px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pass li a:focus,.pass li a:hover{border-color:var(--brass)}
+.pass b{color:var(--brass)}
+section{margin:0 0 36px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:20px}
+.hero{display:grid;gap:var(--gap);grid-template-columns:1fr}
+@media(min-width:900px){.hero{grid-template-columns:1.25fr 1fr}}
+.testcall{border:3px solid var(--brass);background:var(--brass-bg)}
+.testcall .tag{display:inline-block;background:var(--brass);color:#fff;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:4px;margin-bottom:8px}
+.testcall ol{margin:.3em 0 .8em;padding-left:1.4em}
+.testcall li{margin:0 0 .5em}
+.testcall .say{font-weight:700}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.checks li{border:2px solid var(--brass);border-radius:6px;padding:4px 10px;background:#fff;font-weight:600}
+.inputs{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:14px 0}
+@media(max-width:520px){.inputs{grid-template-columns:1fr}}
+label{display:block;font-weight:700;margin-bottom:4px}
+.hint{display:block;font-size:.8rem;color:var(--soft);font-weight:400}
+input[type=number]{
+  width:100%;min-height:56px;font-size:1.3rem;padding:8px 12px;
+  border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;
+}
+input[type=number]:focus{outline:4px solid var(--brass);outline-offset:2px}
+.big{font-size:1.9rem;font-weight:800;line-height:1.2;margin:.2em 0}
+.result{border-left:8px solid var(--leather);padding:10px 16px;background:#fff;margin:8px 0}
+.formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.8rem;background:#f1ece2;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;color:var(--ink)}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}
+.assume{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+button{
+  font-family:inherit;font-size:1rem;font-weight:700;min-height:56px;padding:10px 20px;
+  border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;
+}
+button.primary{background:var(--ink);color:#fff}
+button:focus{outline:4px solid var(--brass);outline-offset:2px}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.verdict{border:3px solid var(--ink);border-radius:10px;padding:16px 18px;background:#fff;margin-bottom:16px}
+.verdict.warn{border-color:var(--bad);background:var(--bad-bg)}
+.verdict.ok{border-color:var(--good);background:var(--good-bg)}
+.verdict p:last-child{margin-bottom:0}
+.cases{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:820px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{background:#fff;border:2px solid var(--line);border-top-width:10px;border-radius:10px;padding:16px}
+.case.bad{border-top-color:var(--bad)}
+.case.base{border-top-color:var(--leather)}
+.case.good{border-top-color:var(--good)}
+.drv{font-size:.85rem;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+dt{color:var(--soft)}
+dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+dt.sep,dd.sep{border-top:1px solid var(--line);padding-top:6px}
+.neg{color:var(--bad)}
+.pos{color:var(--good)}
+.two{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f1ece2}
+tr.total td{font-weight:800;border-top:3px solid var(--ink)}
+.tablewrap{overflow-x:auto}
+.people{padding-left:1.3em}
+.people li{margin-bottom:.4em}
+.note{font-size:.85rem;color:var(--soft)}
+footer{border-top:2px solid var(--line);padding-top:16px;font-size:.85rem;color:var(--soft)}
+footer p{margin:0 0 .5em}
+
+/* The sheet: same on screen and paper */
+.sheet{margin-top:12px}
+.page{background:#fff;color:#000;border:1px solid #999;max-width:800px;margin:0 auto 20px;padding:28px 30px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.sh-title{font-size:1.4rem;margin:0 0 8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}
+.sh-title small{font-size:.85rem;font-weight:400}
+.sumbox{border:2px solid #000;padding:6px 10px;margin-bottom:10px}
+.sumbox p{margin:0;font-size:1rem;line-height:1.3}
+.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.qs li{display:flex;gap:12px;align-items:flex-start;margin:0 0 8px;counter-increment:q}
+.tick{flex:0 0 auto;width:44px;height:44px;border:2px solid #000;border-radius:3px}
+.qbody{flex:1}
+.qbody p{margin:0;font-size:1rem;line-height:1.25}
+.qbody p:first-child::before{content:counter(q) ". ";font-weight:700}
+.qbody .sug{font-style:italic}
+.pen{display:block;height:34px;border-bottom:1px solid #000}
+.script{padding-left:1.4em;margin:6px 0 12px}
+.script li{margin-bottom:6px;font-size:1rem}
+.score{width:100%;border-collapse:collapse;margin:6px 0 14px}
+.score td{border:none;border-bottom:1px solid #000;padding:8px 4px;text-align:left;font-size:1rem}
+.score .box{display:inline-block;width:44px;height:44px;border:2px solid #000;vertical-align:middle;margin-right:6px}
+.field{display:flex;gap:8px;align-items:flex-end;margin:0 0 12px;font-size:1rem}
+.field span.line{flex:1;border-bottom:1px solid #000;height:34px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media print{
+  @page{size:A4;margin:10mm}
+  html{font-size:16pt}
+  body{background:#fff;color:#000}
+  .screen-only{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  section.sheetsec{margin:0}
+  .page{border:0;box-shadow:none;padding:0;margin:0;max-width:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .sh-title{font-size:20pt;margin:0 0 2mm}
+  .sh-title small{font-size:16pt}
+  .sumbox{border:0.5mm solid #000;padding:1.5mm 3mm;margin-bottom:3mm}
+  .sumbox p{font-size:16pt;line-height:1.2}
+  .qs li{margin:0 0 1.2mm;gap:3mm;break-inside:avoid}
+  .tick{width:12mm;height:12mm;border:0.6mm solid #000}
+  .qbody p{font-size:16pt;line-height:1.15}
+  .pen{height:10mm;border-bottom:0.3mm solid #000}
+  .page h3{font-size:20pt}
+  .script li,.score td,.field,.page p{font-size:16pt}
+  .score .box{width:12mm;height:12mm;border:0.6mm solid #000}
+  .field span.line{height:10mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="screen-only">
+  <ol class="pass" aria-label="Parts of this page">
+    <li><a href="#cost"><b>1</b> Cost so far</a></li>
+    <li><a href="#cases"><b>2</b> Three cases</a></li>
+    <li><a href="#shortcut"><b>3</b> Pricing side by side</a></li>
+    <li><a href="#ai"><b>4</b> With and without the line</a></li>
+    <li><a href="#sheet"><b>5</b> Print the sheet</a></li>
+  </ol>
+
+  <section class="hero" id="cost">
+    <div>
+      <h1>The Test Call Sheet</h1>
+      <p class="lead">For clinics whose patients are over 70. Ring the vendor's demo line as an 82-year-old patient would. Then ask twelve questions. This page works out what missed calls have cost and prints the sheet on one A4 page, front and back.</p>
+
+      <div class="inputs">
+        <div>
+          <label for="calls">Missed calls a week<span class="hint">Calls that ring out or wait too long.</span></label>
+          <input type="number" id="calls" min="0" step="1" inputmode="numeric">
+        </div>
+        <div>
+          <label for="months">Months this has run<span class="hint">Since the desk fell behind.</span></label>
+          <input type="number" id="months" min="0" step="1" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="big" id="lostBig"></p>
+        <p id="lostSub"></p>
+      </div>
+      <div class="formula" id="fLost"></div>
+
+      <details>
+        <summary>Change the assumptions (<span id="assumeSum"></span>)</summary>
+        <p class="note">Wages and fees vary by place. Enter your own. The two fees are an example vendor quote. Replace them with the quote in front of you.</p>
+        <div class="assume">
+          <div><label for="visit">Value of one visit ($)</label><input type="number" id="visit" min="0" step="1" inputmode="decimal"></div>
+          <div><label for="rate">Missed callers who would book (%)</label><input type="number" id="rate" min="0" max="100" step="1" inputmode="decimal"></div>
+          <div><label for="flat">Quote: flat fee a month ($)</label><input type="number" id="flat" min="0" step="1" inputmode="decimal"></div>
+          <div><label for="fee">Quote: fee per booking ($)</label><input type="number" id="fee" min="0" step="0.5" inputmode="decimal"></div>
+          <div><label for="cbmin">Minutes per callback</label><input type="number" id="cbmin" min="0" step="1" inputmode="decimal"></div>
+          <div><label for="wage">Desk staff cost per hour ($)<span class="hint">Set by local wage rules.</span></label><input type="number" id="wage" min="0" step="1" inputmode="decimal"></div>
+        </div>
+      </details>
+      <div class="btnrow">
+        <button type="button" id="reset">Back to the worked example</button>
+        <button type="button" class="primary" id="print1">Print the sheet</button>
+      </div>
+    </div>
+
+    <aside class="card testcall" aria-labelledby="tcHead">
+      <span class="tag">Do this before you sign</span>
+      <h2 id="tcHead">The test call</h2>
+      <p>Ring the vendor's demo line. Speak slowly. Use a landline if you have one.</p>
+      <ol>
+        <li><span class="say">"Hello. I'd like to book… for Tuesday."</span> Stop for 4 seconds in the middle.</li>
+        <li><span class="say">"No, sorry. Could you make that Thursday?"</span></li>
+        <li><span class="say">"Can I speak to Sandra, please?"</span></li>
+      </ol>
+      <p>Score three things:</p>
+      <ul class="checks">
+        <li>Waited</li><li>Repeated</li><li>Handed over</li>
+      </ul>
+      <p class="note" style="margin-top:12px">The sales deck is written by the vendor. The demo line is free, and it is the one piece of evidence they cannot write for you.</p>
+    </aside>
+  </section>
+
+  <section id="cases" aria-live="polite">
+    <h2>Three cases: what the line wins back each month</h2>
+    <div class="verdict" id="verdict"></div>
+    <div class="cases" id="caseGrid"></div>
+    <div class="formula" id="fCases" style="margin-top:14px"></div>
+  </section>
+
+  <section id="shortcut">
+    <h2>Pricing side by side: same inputs</h2>
+    <p>The shortcut is to ask for per-booking billing for the first 90 days. The usual path is a flat fee from day one. The safer setting in the bad case is listed first.</p>
+    <div class="two" id="pathGrid"></div>
+    <p id="cross" style="margin-top:14px"></p>
+    <div class="formula" id="fCross"></div>
+  </section>
+
+  <section id="ai">
+    <h2>With and without the line</h2>
+    <p>An automated line does two jobs here. It answers the first ring, so the desk makes fewer callbacks. It also reads the vendor's contract and flags renewal and notice clauses. Costs below are per month, with per-booking billing.</p>
+    <div class="two" id="aiGrid"></div>
+    <div class="formula" id="fAi" style="margin-top:14px"></div>
+    <h3 style="margin-top:18px">A person still does these</h3>
+    <ul class="people">
+      <li>Desk staff check each booking the line made. About 1 minute each.</li>
+      <li>Any caller who asks for a person gets one. Staff take those calls.</li>
+      <li>The practice manager reads every flagged clause in full and signs the review. The flags are a starting point.</li>
+      <li>The owner makes the test call and fills in the score. The vendor does not.</li>
+    </ul>
+    <p class="note">This is not legal advice. Contract terms, call recording and patient privacy rules depend on where you practise. Check them locally.</p>
+  </section>
+
+  <h2 id="sheet">The sheet that prints</h2>
+  <p>One A4 sheet. Front: twelve questions, 16pt type, a tick box and a pen line for each. Back: the test call and the contract review. The figures at the top come from your numbers above.</p>
+  <div class="btnrow"><button type="button" class="primary" id="print2">Print the sheet</button></div>
+</div>
+
+<section class="sheet sheetsec" aria-label="Printable sheet">
+  <div class="page">
+    <h2 class="sh-title">The Test Call Sheet <small>Ask before you sign</small></h2>
+    <div class="sumbox">
+      <p id="s1"></p>
+      <p id="s2"></p>
+      <p id="s3"></p>
+    </div>
+    <ol class="qs">
+      <li><span class="tick"></span><div class="qbody"><p>Will you bill per booked visit for the first 90 days?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Does it tell callers early that this is an automated line?</p><p class="sug">Suggested: "[Clinic name], this is the booking line."</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Does it wait 4 seconds for an answer before speaking?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Does it say dates as words, like "Thursday the 9th"?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Will it repeat itself when a caller asks?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Does a caller reach a person the moment they ask?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Does it work on a landline and with a hearing aid?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>Who answers when it breaks on a Saturday?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>How many weeks from signing to live, in writing?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>What is the monthly price with every fee included?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>When does it renew, and on which page is that clause?</p><span class="pen"></span></div></li>
+      <li><span class="tick"></span><div class="qbody"><p>What notice do I give to leave, and is there a fee?</p><span class="pen"></span></div></li>
+    </ol>
+  </div>
+
+  <div class="page">
+    <h3 style="margin:0 0 4px">Back: the test call</h3>
+    <p>Ring the demo line before you sign. Speak slowly, as an 82-year-old patient would.</p>
+    <ol class="script">
+      <li>"Hello. I'd like to book… for Tuesday." Pause 4 seconds mid-sentence.</li>
+      <li>"No, sorry. Could you make that Thursday?"</li>
+      <li>"Can I speak to Sandra, please?"</li>
+    </ol>
+    <table class="score">
+      <tr><td><span class="box"></span>Yes <span class="box"></span>No</td><td>Waited: it let me pause without cutting in.</td></tr>
+      <tr><td><span class="box"></span>Yes <span class="box"></span>No</td><td>Repeated: it said "Thursday" back as a word.</td></tr>
+      <tr><td><span class="box"></span>Yes <span class="box"></span>No</td><td>Handed over: it offered a person when asked.</td></tr>
+    </table>
+    <div class="field">Vendor <span class="line"></span></div>
+    <div class="field">Demo line number <span class="line"></span> Date <span class="line"></span></div>
+    <h3 style="margin:10px 0 4px">Contract review</h3>
+    <div class="field">Renewal clause, page <span class="line"></span> Notice clause, page <span class="line"></span></div>
+    <p>The AI flags renewal and notice clauses. The practice manager reads each flagged clause in full and signs below.</p>
+    <div class="field">Practice manager <span class="line"></span> Date <span class="line"></span></div>
+    <p style="font-size:1rem">Not legal advice. Contract and call-recording rules depend on where you practise.</p>
+  </div>
+</section>
+
+<footer class="screen-only">
+  <p>Made by four people. Locksmith (lead): the test call on the demo line and its three checks, and the rough pass of every part before any polish. Cobbler: twelve questions on one sheet, 16pt floor, thumb-sized tick boxes, a pen line for each answer. Clinic owner (buyer): the dollar cost at the top, question one on per-booking billing, and the setup and renewal questions. Robinson Crusoe (guest): the caller's kit as the test, with the landline, the hearing aid, the 4-second wait and a person on request.</p>
+  <p>Published by VoxxyAI.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var WPM = 52/12;
+  var KEY = 'testCallSheet.v1';
+  var fields = ['calls','months','visit','rate','flat','fee','cbmin','wage'];
+  var defaults = {calls:30, months:6, visit:90, rate:40, flat:600, fee:14, cbmin:4, wage:30};
+  var CONTRACT_H = {without:3, withBase:1, withBad:2};
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function money(x){
+    var r = Math.round(x);
+    var s = Math.abs(r).toLocaleString('en-US');
+    return (r < 0 ? '\u2212$' : '$') + s;
+  }
+  function n1(x){ return (Math.round(x*10)/10).toLocaleString('en-US'); }
+  function pct(x){ return n1(x) + '%'; }
+
+  function load(){
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { saved = null; }
+    fields.forEach(function(k){
+      var v = (saved && saved[k] !== undefined) ? saved[k] : defaults[k];
+      $(k).value = v;
+    });
+  }
+  function save(){
+    var o = {};
+    fields.forEach(function(k){ o[k] = $(k).value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {}
+  }
+
+  function calc(){
+    var v = {};
+    fields.forEach(function(k){ v[k] = num(k); });
+    if (v.rate > 100) v.rate = 100;
+    var r = v.rate/100;
+    var callsMo = v.calls*WPM;
+    var potential = callsMo*r*v.visit;
+    var lost = potential*v.months;
+
+    $('lostBig').textContent = 'About ' + money(lost) + ' in visits lost over ' + n1(v.months) + ' months.';
+    $('lostSub').textContent = 'That is ' + money(potential) + ' a month. The figure grows each month the calls go unanswered.';
+    $('assumeSum').textContent = '$' + n1(v.visit) + ' a visit, ' + pct(v.rate) + ' book, quote ' + money(v.flat) + ' flat or $' + n1(v.fee) + ' per booking';
+    $('fLost').textContent =
+      'Lost so far = missed calls a week \u00d7 52 \u00f7 12 \u00d7 months \u00d7 booking rate \u00d7 visit value\n' +
+      n1(v.calls) + ' \u00d7 4.33 \u00d7 ' + n1(v.months) + ' \u00d7 ' + pct(v.rate) + ' \u00d7 $' + n1(v.visit) + ' = ' + money(lost);
+
+    var defs = [
+      {key:'bad', label:'Bad case', cf:0.5, rate:v.rate/4, why:'Line catches half the calls. Older callers hang up, so a quarter of the usual rate book.'},
+      {key:'base', label:'Base case', cf:1, rate:v.rate, why:'Line catches every missed call. Your booking rate holds.'},
+      {key:'good', label:'Good case', cf:1, rate:Math.min(v.rate*1.25,100), why:'Line catches every missed call. A quarter more callers book.'}
+    ];
+    var cs = defs.map(function(d){
+      var calls = v.calls*d.cf;
+      var b = calls*WPM*d.rate/100;
+      var rev = b*v.visit;
+      var perCost = b*v.fee;
+      return {key:d.key,label:d.label,why:d.why,calls:calls,rate:d.rate,b:b,rev:rev,perCost:perCost,perNet:rev-perCost,flatNet:rev-v.flat};
+    });
+    var bad = cs[0], base = cs[1];
+    var perFirst = bad.perNet >= bad.flatNet;
+
+    function cls(x){ return x < 0 ? 'neg' : 'pos'; }
+    function perRows(c){
+      return '<dt class="sep">Per booking: fee</dt><dd class="sep">' + money(c.perCost) + '</dd>' +
+             '<dt>Per booking: kept</dt><dd class="' + cls(c.perNet) + '">' + money(c.perNet) + '</dd>';
+    }
+    function flatRows(c){
+      return '<dt class="sep">Flat fee: fee</dt><dd class="sep">' + money(v.flat) + '</dd>' +
+             '<dt>Flat fee: kept</dt><dd class="' + cls(c.flatNet) + '">' + money(c.flatNet) + '</dd>';
+    }
+    $('caseGrid').innerHTML = cs.map(function(c){
+      return '<article class="case ' + c.key + '"><h3>' + c.label + '</h3>' +
+        '<p class="drv">Inputs: ' + n1(c.calls) + ' calls a week caught, ' + pct(c.rate) + ' book, $' + n1(v.visit) + ' a visit. ' + c.why + '</p>' +
+        '<dl><dt>Bookings a month</dt><dd>' + n1(c.b) + '</dd>' +
+        '<dt>Visits worth</dt><dd>' + money(c.rev) + '</dd>' +
+        (perFirst ? perRows(c) + flatRows(c) : flatRows(c) + perRows(c)) +
+        '</dl></article>';
+    }).join('');
+
+    $('fCases').textContent =
+      'Bookings a month = calls a week caught \u00d7 52 \u00f7 12 \u00d7 booking rate\n' +
+      'Kept, per booking = bookings \u00d7 (visit value \u2212 fee per booking)\n' +
+      'Kept, flat fee = bookings \u00d7 visit value \u2212 flat fee\n' +
+      'Bad case: ' + n1(bad.calls) + ' \u00d7 4.33 \u00d7 ' + pct(bad.rate) + ' = ' + n1(bad.b) + ' bookings; ' +
+      n1(bad.b) + ' \u00d7 ($' + n1(v.visit) + ' \u2212 $' + n1(v.fee) + ') = ' + money(bad.perNet) +
+      '; ' + n1(bad.b) + ' \u00d7 $' + n1(v.visit) + ' \u2212 $' + n1(v.flat) + ' = ' + money(bad.flatNet);
+
+    // Verdict
+    var flatNeed = v.visit > 0 ? v.flat/v.visit : Infinity;
+    var badPerCall = WPM*bad.rate/100;
+    var callsNeed = badPerCall > 0 ? flatNeed/badPerCall/0.5 : Infinity;
+    var vd = $('verdict'), html = '', klass = 'verdict ';
+    var perHolds = 'Per booking stays above zero at any call volume while a visit is worth more than $' + n1(v.fee) + '. The visit value could fall from $' + n1(v.visit) + ' to $' + n1(v.fee) + ' before it breaks.';
+    var flatHolds = 'Flat fee needs ' + n1(flatNeed) + ' bookings a month to cover itself. At the bad-case rate that means about ' + (isFinite(callsNeed) ? n1(callsNeed) : 'no number of') + ' missed calls a week.';
+    if (bad.perNet > 0 && bad.flatNet > 0){
+      klass += 'ok';
+      html = '<h3>The plan survives the bad case on both prices.</h3>' +
+        '<p>Bad case: per booking keeps ' + money(bad.perNet) + ' a month. Flat fee keeps ' + money(bad.flatNet) + '.</p>' +
+        '<p>How far it holds. ' + perHolds + ' ' + flatHolds + '</p>';
+    } else if (bad.perNet > 0){
+      klass += 'warn';
+      html = '<h3>The plan survives the bad case on per-booking billing only.</h3>' +
+        '<p>Safer setting first: per booking for the first 90 days. In the bad case it keeps ' + money(bad.perNet) + ' a month. Flat fee ' + (bad.flatNet < 0 ? 'loses ' + money(-bad.flatNet) : 'keeps ' + money(bad.flatNet)) + ' a month.</p>' +
+        '<p>How far it holds. ' + perHolds + ' ' + flatHolds + '</p>';
+    } else if (bad.flatNet > 0){
+      klass += 'warn';
+      html = '<h3>The plan survives the bad case on the flat fee only.</h3>' +
+        '<p>Safer setting first: flat fee. It keeps ' + money(bad.flatNet) + ' a month in the bad case. Per booking keeps ' + money(bad.perNet) + ', because the fee per booking is at or above the visit value.</p>';
+    } else {
+      klass += 'warn';
+      html = '<h3>The plan does not survive the bad case.</h3>' +
+        '<p>Safer setting first: do not sign yet. Ask for a fee per booking below $' + n1(v.visit) + ' and make the test call. Sign only if it passes all three checks.</p>' +
+        '<p>Bad case: per booking ' + money(bad.perNet) + ' a month, flat fee ' + money(bad.flatNet) + ' a month.</p>';
+    }
+    vd.className = klass;
+    vd.innerHTML = html;
+
+    // Shortcut vs usual path
+    var per = {title:'Shortcut: per booking for the first 90 days', baseM:base.perNet, badM:bad.perNet, baseFee:base.perCost, badFee:bad.perCost};
+    var flat = {title:'Usual path: flat fee from day one', baseM:base.flatNet, badM:bad.flatNet, baseFee:v.flat, badFee:v.flat};
+    var order = perFirst ? [per, flat] : [flat, per];
+    $('pathGrid').innerHTML = order.map(function(p, i){
+      return '<div class="card"><h3>' + p.title + (i === 0 ? ' (safer)' : '') + '</h3>' +
+        '<p class="drv">Same inputs: ' + n1(v.calls) + ' missed calls a week, ' + pct(v.rate) + ' book, $' + n1(v.visit) + ' a visit.</p>' +
+        '<dl><dt>Base case: fee a month</dt><dd>' + money(p.baseFee) + '</dd>' +
+        '<dt>Base case: kept a month</dt><dd class="' + cls(p.baseM) + '">' + money(p.baseM) + '</dd>' +
+        '<dt>Base case: kept over 90 days</dt><dd class="' + cls(p.baseM) + '">' + money(p.baseM*3) + '</dd>' +
+        '<dt class="sep">Bad case: fee a month</dt><dd class="sep">' + money(p.badFee) + '</dd>' +
+        '<dt>Bad case: kept a month</dt><dd class="' + cls(p.badM) + '">' + money(p.badM) + '</dd>' +
+        '<dt>Bad case: kept over 90 days</dt><dd class="' + cls(p.badM) + '">' + money(p.badM*3) + '</dd></dl></div>';
+    }).join('');
+    var cross = v.fee > 0 ? v.flat/v.fee : Infinity;
+    $('cross').textContent = isFinite(cross)
+      ? 'Flat fee costs less than per booking above ' + n1(cross) + ' bookings a month. The base case is ' + n1(base.b) + '. Per booking for the first 90 days shows which side of that line you are on before you commit.'
+      : 'With no fee per booking, per booking always costs less than a flat fee.';
+    $('fCross').textContent = 'Crossover = flat fee \u00f7 fee per booking = $' + n1(v.flat) + ' \u00f7 $' + n1(v.fee) + ' = ' + (isFinite(cross) ? n1(cross) : '\u2014') + ' bookings a month';
+
+    // With and without the line
+    var cbWithout = v.calls*v.cbmin/60*WPM;
+    function aiTable(c, label, contractWith){
+      var cbWith = (v.calls - c.calls)*v.cbmin/60*WPM;
+      var review = c.b/60;
+      var hWith = cbWith + review;
+      var lostWith = Math.max(potential - c.rev, 0);
+      var totWithout = cbWithout*v.wage + potential;
+      var totWith = hWith*v.wage + c.perCost + lostWith;
+      return '<div><h3>' + label + '</h3><div class="tablewrap"><table>' +
+        '<thead><tr><th>A month</th><th>Without the line</th><th>With the line</th></tr></thead><tbody>' +
+        '<tr><td>Desk hours (callbacks and checks)</td><td>' + n1(cbWithout) + ' h</td><td>' + n1(hWith) + ' h</td></tr>' +
+        '<tr><td>Desk time at $' + n1(v.wage) + '/h</td><td>' + money(cbWithout*v.wage) + '</td><td>' + money(hWith*v.wage) + '</td></tr>' +
+        '<tr><td>Line fee, per booking</td><td>$0</td><td>' + money(c.perCost) + '</td></tr>' +
+        '<tr><td>Visits still lost</td><td>' + money(potential) + '</td><td>' + money(lostWith) + '</td></tr>' +
+        '<tr class="total"><td>Total cost</td><td>' + money(totWithout) + '</td><td>' + money(totWith) + '</td></tr>' +
+        '<tr><td>Contract reading, one time</td><td>' + CONTRACT_H.without + ' h, ' + money(CONTRACT_H.without*v.wage) + '</td><td>' + contractWith + ' h, ' + money(contractWith*v.wage) + '</td></tr>' +
+        '</tbody></table></div></div>';
+    }
+    $('aiGrid').innerHTML = aiTable(base, 'Base case', CONTRACT_H.withBase) + aiTable(bad, 'Bad case: half the calls still missed', CONTRACT_H.withBad);
+    $('fAi').textContent =
+      'Desk hours without = missed calls a week \u00d7 minutes per callback \u00f7 60 \u00d7 4.33 = ' + n1(v.calls) + ' \u00d7 ' + n1(v.cbmin) + ' \u00f7 60 \u00d7 4.33 = ' + n1(cbWithout) + ' h (' + n1(v.calls*v.cbmin/60) + ' h a week)\n' +
+      'Desk hours with = calls the line misses \u00d7 minutes \u00f7 60 \u00d7 4.33 + 1 minute per booking checked\n' +
+      'Visits still lost = visits lost a month without the line \u2212 visits the line wins back\n' +
+      'Contract reading: ' + CONTRACT_H.without + ' h reading it all; ' + CONTRACT_H.withBase + ' h reading AI flags and those clauses; ' + CONTRACT_H.withBad + ' h in the bad case, where a flag is missed and the manager reads the renewal and notice sections in full. These hours are estimates.';
+
+    // Sheet summary
+    $('s1').textContent = n1(v.calls) + ' missed calls a week, ' + n1(v.months) + ' months: about ' + money(lost) + ' lost.';
+    $('s2').textContent = 'Bad case a month: per booking keeps ' + money(bad.perNet) + ', flat ' + (bad.flatNet < 0 ? 'loses ' + money(-bad.flatNet) : 'keeps ' + money(bad.flatNet)) + '.';
+    $('s3').textContent = isFinite(cross)
+      ? (perFirst ? 'Ask for per booking first. ' : 'Flat fee is safer here. ') + 'Flat is cheaper above ' + Math.ceil(cross) + ' a month.'
+      : 'Ask for per booking first.';
+  }
+
+  load();
+  calc();
+  fields.forEach(function(k){
+    $(k).addEventListener('input', function(){ calc(); save(); });
+  });
+  $('reset').addEventListener('click', function(){
+    fields.forEach(function(k){ $(k).value = defaults[k]; });
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    calc();
+  });
+  function doPrint(){ window.print(); }
+  $('print1').addEventListener('click', doPrint);
+  $('print2').addEventListener('click', doPrint);
+})();
+</script>
+</body>
+</html>
