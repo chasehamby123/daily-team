@@ -1,0 +1,185 @@
+{
+  "start": "2026-12-28",
+  "base": "2026-10-07",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "added": {
+    "roles": [
+      {
+        "text": "Wheelwright",
+        "credit": ""
+      },
+      {
+        "text": "Saddler",
+        "credit": ""
+      },
+      {
+        "text": "Thatcher",
+        "credit": ""
+      },
+      {
+        "text": "Jeweller",
+        "credit": ""
+      },
+      {
+        "text": "Model maker",
+        "credit": ""
+      },
+      {
+        "text": "Stage manager",
+        "credit": ""
+      },
+      {
+        "text": "Mosaic artist",
+        "credit": ""
+      },
+      {
+        "text": "Cooper",
+        "credit": ""
+      }
+    ],
+    "methods": [
+      {
+        "text": "Write the question each screen answers at the top of its sketch.",
+        "credit": ""
+      },
+      {
+        "text": "Remove every word that repeats what a label already says.",
+        "credit": ""
+      },
+      {
+        "text": "Decide what the user should remember tomorrow, and design for that alone.",
+        "credit": ""
+      },
+      {
+        "text": "Build it twice from scratch and keep the parts both versions share.",
+        "credit": ""
+      },
+      {
+        "text": "Read it aloud and change anything you stumble on.",
+        "credit": ""
+      },
+      {
+        "text": "Fix the order of the steps before designing any single step.",
+        "credit": ""
+      },
+      {
+        "text": "Give each part a fixed size limit before filling it.",
+        "credit": ""
+      },
+      {
+        "text": "Make the hardest decision first, before any easy work.",
+        "credit": ""
+      }
+    ],
+    "constraints": [
+      {
+        "text": "Every result shows the date it was calculated.",
+        "credit": ""
+      },
+      {
+        "text": "Numbers line up on the decimal point in every table.",
+        "credit": ""
+      }
+    ],
+    "tasks": [
+      {
+        "text": "Churn cost calculator: the buyer's customer count, monthly loss rate, and average monthly value give the revenue lost per year and what a one-point drop in loss would keep.",
+        "credit": ""
+      },
+      {
+        "text": "Discount impact calculator: price, margin, and a proposed discount give the extra sales the buyer needs to keep the same profit.",
+        "credit": ""
+      },
+      {
+        "text": "Error cost estimator: cases per month, error rate, and the time and cost to fix each give the buyer's monthly and yearly rework cost.",
+        "credit": ""
+      },
+      {
+        "text": "Contract term comparer: monthly and yearly terms with the buyer's expected usage give the total cost and the cost of leaving at each month.",
+        "credit": ""
+      },
+      {
+        "text": "Stakeholder map: the people in the buyer's decision with their influence and main concern give a two-by-two grid and the order to brief them in.",
+        "credit": ""
+      },
+      {
+        "text": "Tool overlap finder: the buyer's current tools with cost and main uses give the overlapping features and the monthly spend on duplicates.",
+        "credit": ""
+      }
+    ],
+    "guests": [
+      {
+        "text": "historical | Hypatia | Teach the method so others can repeat the result. | died 415",
+        "credit": ""
+      },
+      {
+        "text": "literary | Phileas Fogg | Plan every step against the clock and keep a reserve. | Jules Verne, died 1905",
+        "credit": ""
+      }
+    ],
+    "temperaments": [
+      {
+        "text": "Repeats the other side's point before answering it.",
+        "credit": ""
+      },
+      {
+        "text": "Goes quiet, then returns with a written list.",
+        "credit": ""
+      },
+      {
+        "text": "Asks who will pay for it before anything else.",
+        "credit": ""
+      },
+      {
+        "text": "Breaks deadlocks by proposing a small test.",
+        "credit": ""
+      }
+    ]
+  },
+  "retired": {
+    "guests": [
+      "historical | Euclid | State a few assumptions, then build everything from them. | died c. 270 BC",
+      "historical | Ibn al-Haytham | Trust nothing until an experiment shows it. | died c. 1040"
+    ],
+    "temperaments": [
+      "Impatient; cuts people off mid-sentence.",
+      "Hoards evidence before saying anything.",
+      "Agrees fast, then quietly does it their own way.",
+      "Argues the opposite side to test an idea."
+    ],
+    "roles": [
+      "Industrial designer",
+      "Furniture maker",
+      "Set designer",
+      "Lighting designer",
+      "Costume designer",
+      "Game designer",
+      "Puppeteer",
+      "Choreographer"
+    ],
+    "methods": [
+      "Design the error and empty states first.",
+      "List the assumptions in the brief and check each one.",
+      "Make it work in black and white before adding color.",
+      "Prototype in the final material.",
+      "Take the conventions of a genre and break exactly one.",
+      "Storyboard every change of state.",
+      "Write the copy before the layout.",
+      "Scope the work to what fits in one day."
+    ],
+    "constraints": [
+      "Under 100 words of fixed text on the page.",
+      "Three colors at most."
+    ],
+    "tasks": [
+      "Cost-of-inaction calculator: the buyer's current volumes and rates give what the problem costs per month and per year, with each step of the sum shown.",
+      "Readiness scorecard: twelve yes-or-no questions give a score out of 100, the three weakest areas, and one next step for each.",
+      "Benchmark checker: the buyer's own figures sit next to typical ranges they can edit, with each gap marked ahead, level, or behind.",
+      "Leak finder: a funnel of stages with counts gives the stage that loses the most and what fixing half of that loss would be worth.",
+      "Time-back calculator: weekly hours on manual tasks and an hourly cost give the hours and money an automated step would return.",
+      "Before-and-after map: today's process as a list of steps becomes a side-by-side view marking the steps that could be removed or automated."
+    ]
+  },
+  "suggestions": []
+}
