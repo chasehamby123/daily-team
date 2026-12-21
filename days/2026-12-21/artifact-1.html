@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rework Card: denial benchmarks by reason code</title>
+<style>
+:root{
+  --linen:#f2ede2;
+  --card:#fbf8f1;
+  --ink:#1f2a5a;
+  --ink2:#4a5285;
+  --thread:#9a9fbd;
+  --rule:#cfc5b0;
+  --madder:#9b3122;
+  --madder-bg:#f4dcd6;
+  --weld:#6f5410;
+  --weld-bg:#f1e6c4;
+  --woad:#2c5c42;
+  --woad-bg:#d9e8dc;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linen);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:16px 12px 40px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.span3{grid-column:1 / -1}
+.span2{grid-column:span 2}
+.swatch{background:var(--card);border:1px solid var(--rule);outline:1px dashed var(--thread);outline-offset:-6px;padding:14px 14px 12px}
+.tag{margin:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+h1{font-size:2rem;line-height:1.1;margin:.2rem 0 .4rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;color:var(--ink2);font-weight:700}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 6px}
+.lede{max-width:46rem;margin:0}
+section{margin-top:18px}
+label.q{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem}
+input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:2px;padding:5px 6px;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+input.src{font-size:.72rem;padding:3px 5px;margin-top:6px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--rule);outline:1px dashed var(--thread);outline-offset:-6px;padding:10px}
+.card .g3{gap:0}
+.hd{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.cell{padding:10px 8px;border-bottom:1px solid var(--rule);min-width:0}
+.cell.c2{border-left:1px dashed var(--rule);border-right:1px dashed var(--rule)}
+.rn{display:block;font-weight:700}
+.code{display:block;font-size:.72rem;color:var(--ink2);margin-bottom:4px}
+.in,.in2{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.in input{flex:1 1 60px}
+.in2 input{flex:1 1 42px}
+.u,.dash{font-size:.78rem;color:var(--ink2)}
+small{display:block;font-size:.74rem;color:var(--ink2);margin-top:4px}
+.st{font-weight:600}
+.mk{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor}
+.behind{color:var(--madder);background:var(--madder-bg)}
+.level{color:var(--weld);background:var(--weld-bg)}
+.ahead{color:var(--woad);background:var(--woad-bg)}
+.none{color:var(--ink2);background:#eee}
+.gap{display:block;font-weight:700;font-size:1.05rem;margin-top:4px}
+.tot{background:#f1ecdf;font-weight:600}
+.verdict{border-left:6px solid var(--woad)}
+.verdict.fail{border-left-color:var(--madder)}
+.verdict p:first-child{font-weight:700;font-size:1.05rem}
+dl{display:grid;grid-template-columns:auto auto;gap:2px 8px;margin:0 0 8px;font-size:.8rem}
+dt{color:var(--ink2)}
+dd{margin:0;text-align:right;font-weight:600}
+.big{font-size:1.25rem;font-weight:700;margin:4px 0}
+.mo .big{font-size:1.1rem}
+.small{font-size:.8rem;color:var(--ink2)}
+.fx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;line-height:1.5}
+.fx p{margin:0 0 6px}
+.sign{border-top:1px solid var(--ink);padding-top:6px;margin-top:10px;font-size:.85rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.85rem;color:var(--ink);background:var(--card);border:1px solid var(--ink);padding:6px 10px;cursor:pointer;border-radius:2px}
+button:hover{background:#fff}
+.credits{font-size:.76rem;color:var(--ink2)}
+.credits p{margin:0 0 4px}
+footer{margin-top:18px}
+@media (max-width:560px){
+  body{font-size:14px}
+  h1{font-size:1.5rem}
+  .wrap{padding:12px 6px 32px}
+  .g3{gap:6px}
+  .swatch{padding:10px 8px;outline-offset:-4px}
+  .cell{padding:8px 4px}
+  input{padding:4px 3px}
+  .gap{font-size:.92rem}
+  .big{font-size:1rem}
+  dl{grid-template-columns:1fr;font-size:.74rem}
+  dd{text-align:left}
+  .hd{padding:6px 4px;font-size:.64rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  .noprint{display:none !important}
+  .swatch,.card{outline:none;break-inside:avoid}
+  input,select{border:none;padding:0;background:transparent}
+  section{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="g3">
+  <div class="span3">
+    <p class="tag">Swatch 01 · Denials by reason code · hours a month</p>
+    <h1>The Rework Card</h1>
+    <p class="lede">Column one holds your denials by reason code. Column two holds typical ranges you can edit, each with its source. Column three marks each row ahead, level, or behind, with the gap in staff hours a month. The worked example is a 12,000-claim practice. Replace it with your figures.</p>
+  </div>
+</header>
+
+<section class="g3" aria-label="Two questions and payer">
+  <label class="swatch q">1. Claims a month
+    <input type="number" inputmode="numeric" min="0" step="100" data-f="volume">
+  </label>
+  <label class="swatch q">2. Months denials have run above range
+    <input type="number" inputmode="numeric" min="0" step="1" data-f="months">
+  </label>
+  <label class="swatch q">Payer
+    <select data-f="payer" id="payer"></select>
+  </label>
+</section>
+
+<section class="card" aria-label="The Rework Card">
+  <div class="g3">
+    <div class="hd">1 · Your figure</div>
+    <div class="hd">2 · Typical range, edit</div>
+    <div class="hd">3 · Mark and gap</div>
+  </div>
+  <div class="g3" id="rows"></div>
+  <div class="g3" id="totals"></div>
+</section>
+
+<section class="g3 noprint" aria-label="Controls">
+  <div class="span3 btns">
+    <button type="button" id="bEx">Load worked example</button>
+    <button type="button" id="bClr">Clear my figures</button>
+    <button type="button" id="bPr">Print card</button>
+  </div>
+</section>
+
+<section aria-label="Assumptions">
+  <h2>Assumptions</h2>
+  <div class="g3">
+    <label class="swatch q">Loaded staff cost, $ an hour
+      <input type="number" inputmode="decimal" min="0" step="1" data-f="loaded">
+    </label>
+    <label class="swatch q">Smallest six-month cost you would open a project for, $
+      <input type="number" inputmode="numeric" min="0" step="500" data-f="floor">
+    </label>
+    <div class="swatch small">Ranges are a worked example, not published norms. Put your own source and year under each one. Payer rules, timely filing limits, and appeal deadlines depend on your contracts and state. Enter the figures that apply to you.</div>
+  </div>
+</section>
+
+<section aria-label="Three cases">
+  <h2>Three cases, same card</h2>
+  <div class="g3">
+    <div class="swatch span3 verdict" id="verdict"></div>
+  </div>
+  <div class="g3" id="cases" style="margin-top:10px"></div>
+</section>
+
+<section aria-label="Six-month cost line">
+  <h2>The gap, carried forward six months</h2>
+  <div class="g3" id="line"></div>
+  <div class="g3" style="margin-top:10px"><div class="swatch span3" id="spent"></div></div>
+</section>
+
+<section aria-label="Triage by hand versus machine sort">
+  <h2>Triage: by hand, or machine sort first</h2>
+  <div class="g3">
+    <div class="swatch">
+      <h3>Same inputs</h3>
+      <label class="q">Minutes to sort a denial by hand<input type="number" inputmode="decimal" min="0" step="1" data-f="tMan"></label>
+      <label class="q" style="margin-top:6px">Minutes with machine sort<input type="number" inputmode="decimal" min="0" step="0.5" data-f="tMac"></label>
+      <label class="q" style="margin-top:6px">Your cost per letter read, $<input type="number" inputmode="decimal" min="0" step="0.05" data-f="readCost"></label>
+      <small id="trIn"></small>
+    </div>
+    <div class="swatch" id="trMan"></div>
+    <div class="swatch" id="trMac"></div>
+    <div class="swatch span3 small">
+      The machine reads remittance codes and denial letters and sorts them by reason. A person still reviews three things: any letter the machine marks unsure, every appeal before it goes out, and every range on this card.
+      <p class="sign">Appeal drafted from machine triage. Coding lead sign-off: ____________________ &nbsp; Date: __________</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Flat fee versus share">
+  <h2>Outside help on the queue: flat fee, or a share of recovery</h2>
+  <div class="g3">
+    <div class="swatch">
+      <h3>Same inputs</h3>
+      <label class="q">Recovered a month, $<input type="number" inputmode="numeric" min="0" step="1000" data-f="recovered"></label>
+      <label class="q" style="margin-top:6px">Flat fee quoted, $ a month<input type="number" inputmode="numeric" min="0" step="100" data-f="flat"></label>
+      <label class="q" style="margin-top:6px">Share quoted, % of recovery<input type="number" inputmode="decimal" min="0" step="0.5" data-f="share"></label>
+      <small>Enter the quotes you hold. The figures loaded are example terms.</small>
+    </div>
+    <div class="swatch" id="feeFlat"></div>
+    <div class="swatch" id="feeShare"></div>
+    <div class="swatch span3" id="feeNote"></div>
+  </div>
+</section>
+
+<section aria-label="Formulas">
+  <h2>Formulas</h2>
+  <div class="g3">
+    <div class="swatch fx">
+      <p><b>Per reason row</b></p>
+      <p>Denials = claims × your %</p>
+      <p>Behind gap h = (your % − range high) × claims × rework h</p>
+      <p>Ahead gap h = (range low − your %) × claims × rework h</p>
+      <p>Inside range = level, gap 0</p>
+    </div>
+    <div class="swatch fx">
+      <p><b>Rework row and cost</b></p>
+      <p>Rework gap h = (your h − range high h) × all denials</p>
+      <p>Cost a month = hours behind × loaded cost</p>
+      <p>Six-month line = cost a month × month</p>
+      <p>Spent so far = cost a month × months run</p>
+      <p>Break volume = floor ÷ (6 × cost per claim)</p>
+      <p>Hours ahead are shown, not netted against hours behind.</p>
+    </div>
+    <div class="swatch fx">
+      <p><b>Triage and outside help</b></p>
+      <p>Triage h = denials × minutes ÷ 60</p>
+      <p>Machine path $ = triage h × loaded cost + denials × cost per read</p>
+      <p>Share $ = recovered × share %</p>
+      <p>Share is lower when recovered &lt; flat fee ÷ share %</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="g3">
+    <div class="swatch span3 credits">
+      <p>Textile designer: the three-column card, six rows, and the hours-and-dollars gap carried over six months.</p>
+      <p>Comic artist: the six-row limit, the payer selector above the grid, and flat fee against share on the same inputs.</p>
+      <p>Revenue cycle manager: reason codes as the first rows, rework hours as the unit, and the six-month cost line.</p>
+      <p>Penelope: a source and year under every range, and the coding lead sign-off line on machine-triaged appeals.</p>
+      <p>This page estimates staff time and cost from figures you enter. It is not clinical, legal, coding, or financial advice. Figures stay in this browser.</p>
+      <p>Published by VoxxyAI.</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+<script>
+(function(){
+var ROWS=[
+  {k:'auth',name:'Auth missing',code:'e.g. CARC 197'},
+  {k:'elig',name:'Eligibility',code:'e.g. CARC 27, 31'},
+  {k:'medn',name:'Medical necessity',code:'e.g. CARC 50'},
+  {k:'coding',name:'Coding',code:'e.g. CARC 4, 11, 16'},
+  {k:'timely',name:'Timely filing',code:'e.g. CARC 29'},
+  {k:'hrs',name:'Rework hours per denial',code:'staff hours per denial'}
+];
+var REASONS=['auth','elig','medn','coding','timely'];
+var NAMES={};ROWS.forEach(function(r){NAMES[r.k]=r.name;});
+var PAYERS={
+  all:{label:'All payers combined',r:{auth:[1.5,2.5],elig:[1.0,2.0],medn:[1.0,1.8],coding:[0.8,1.5],timely:[0.1,0.3],hrs:[0.3,0.5]}},
+  comm:{label:'Commercial',r:{auth:[1.8,3.0],elig:[0.8,1.6],medn:[1.2,2.0],coding:[0.8,1.4],timely:[0.1,0.3],hrs:[0.3,0.5]}},
+  ma:{label:'Medicare Advantage',r:{auth:[2.0,3.2],elig:[0.6,1.2],medn:[1.4,2.4],coding:[0.7,1.3],timely:[0.1,0.2],hrs:[0.35,0.55]}},
+  mmc:{label:'Medicaid managed care',r:{auth:[1.6,2.8],elig:[1.8,3.0],medn:[1.0,1.8],coding:[0.8,1.5],timely:[0.2,0.4],hrs:[0.35,0.6]}},
+  ffs:{label:'Traditional Medicare',r:{auth:[0.2,0.6],elig:[0.5,1.0],medn:[1.0,1.6],coding:[0.8,1.4],timely:[0.1,0.2],hrs:[0.25,0.45]}}
+};
+var SRC='Worked-example range, 2026. Replace with your source.';
+var EX={payer:'all',volume:12000,months:6,
+  your:{auth:4.0,elig:2.2,medn:1.2,coding:0.6,timely:0.4,hrs:0.5},
+  loaded:32,floor:5000,tMan:10,tMac:2,readCost:0.30,flat:4000,share:15,recovered:40000,
+  ranges:{},sources:{}};
+var KEY='reworkCard.v1';
+function clone(o){return JSON.parse(JSON.stringify(o));}
+var st=clone(EX);
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var p=JSON.parse(raw);if(p&&p.your&&PAYERS[p.payer]){st=Object.assign(clone(EX),p);}}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function n0(v){return (v==null||isNaN(v))?0:v;}
+function money(v){return '$'+Math.round(v).toLocaleString('en-US');}
+function hr(v){var a=Math.abs(v);return (a<10?a.toFixed(1):Math.round(a).toLocaleString('en-US'))+' h';}
+function int(v){return Math.round(v).toLocaleString('en-US');}
+function rng(k){var o=st.ranges[st.payer];var r=(o&&o[k])?o[k]:PAYERS[st.payer].r[k];return [Math.min(r[0],r[1]),Math.max(r[0],r[1]),r];}
+function edited(k){var o=st.ranges[st.payer];if(!o||!o[k])return false;var d=PAYERS[st.payer].r[k];return o[k][0]!==d[0]||o[k][1]!==d[1];}
+function src(k){var o=st.sources[st.payer];return (o&&o[k]!=null)?o[k]:SRC;}
+
+var sel=$('payer');
+Object.keys(PAYERS).forEach(function(k){var op=document.createElement('option');op.value=k;op.textContent=PAYERS[k].label;sel.appendChild(op);});
+
+function build(){
+  var h='';
+  ROWS.forEach(function(r){
+    var isH=r.k==='hrs',u=isH?'h':'%',step=isH?'0.05':'0.1';
+    h+='<div class="cell c1"><span class="rn">'+r.name+'</span><span class="code">'+r.code+'</span>'+
+      '<span class="in"><input type="number" inputmode="decimal" min="0" step="'+step+'" data-f="your.'+r.k+'" aria-label="Your '+r.name+(isH?'':' rate, percent of claims')+'"><span class="u">'+u+'</span></span>'+
+      '<small id="o1-'+r.k+'"></small></div>'+
+      '<div class="cell c2"><span class="in2"><input type="number" inputmode="decimal" min="0" step="'+step+'" data-f="lo.'+r.k+'" aria-label="'+r.name+' range low"><span class="dash">to</span>'+
+      '<input type="number" inputmode="decimal" min="0" step="'+step+'" data-f="hi.'+r.k+'" aria-label="'+r.name+' range high"><span class="u">'+u+'</span></span>'+
+      '<input type="text" class="src" data-f="src.'+r.k+'" aria-label="'+r.name+' range source and year">'+
+      '<small class="st" id="st-'+r.k+'"></small></div>'+
+      '<div class="cell c3" id="o3-'+r.k+'"></div>';
+  });
+  $('rows').innerHTML=h;
+}
+function get(f){
+  var p=f.split('.');
+  if(p.length===1)return st[f];
+  if(p[0]==='your')return st.your[p[1]];
+  if(p[0]==='lo')return rng(p[1])[2][0];
+  if(p[0]==='hi')return rng(p[1])[2][1];
+  if(p[0]==='src')return src(p[1]);
+}
+function fill(){
+  var els=document.querySelectorAll('[data-f]');
+  for(var i=0;i<els.length;i++){var v=get(els[i].getAttribute('data-f'));els[i].value=(v==null)?'':v;}
+}
+function setF(f,raw){
+  var p=f.split('.');
+  if(f==='payer'){st.payer=raw;fill();return;}
+  if(p[0]==='src'){(st.sources[st.payer]=st.sources[st.payer]||{})[p[1]]=raw;return;}
+  var v=raw===''?null:parseFloat(raw);if(v!=null&&isNaN(v))v=null;
+  if(p.length===1){st[f]=v;return;}
+  if(p[0]==='your'){st.your[p[1]]=v;return;}
+  var cur=rng(p[1])[2].slice();cur[p[0]==='lo'?0:1]=n0(v);
+  (st.ranges[st.payer]=st.ranges[st.payer]||{})[p[1]]=cur;
+}
+
+function compute(mult){
+  var vol=n0(st.volume)*mult,h=n0(st.your.hrs),L=n0(st.loaded);
+  var rows={},totDen=0,totH=0,behind=0,ahead=0,cnt={behind:0,level:0,ahead:0,none:0};
+  REASONS.forEach(function(k){
+    var y=st.your[k],r=rng(k),lo=r[0],hi=r[1],o={mark:'none',gap:0,den:0,h:0};
+    if(y!=null){
+      o.den=vol*y/100;o.h=o.den*h;totDen+=o.den;totH+=o.h;
+      if(y>hi){o.mark='behind';o.gap=(y-hi)/100*vol*h;behind+=o.gap;}
+      else if(y<lo){o.mark='ahead';o.gap=-(lo-y)/100*vol*h;ahead-=o.gap;}
+      else o.mark='level';
+    }
+    cnt[o.mark]++;rows[k]=o;
+  });
+  var y=st.your.hrs,r=rng('hrs'),o={mark:'none',gap:0};
+  if(y!=null){
+    if(y>r[1]){o.mark='behind';o.gap=(y-r[1])*totDen;behind+=o.gap;}
+    else if(y<r[0]){o.mark='ahead';o.gap=-(r[0]-y)*totDen;ahead-=o.gap;}
+    else o.mark='level';
+  }
+  cnt[o.mark]++;rows.hrs=o;
+  return {vol:vol,rows:rows,totDen:totDen,totH:totH,behind:behind,ahead:ahead,cost:behind*L,cnt:cnt};
+}
+
+function markHTML(o,L){
+  if(o.mark==='none')return '<span class="mk none">No figure</span><small>Enter your figure in column one.</small>';
+  if(o.mark==='level')return '<span class="mk level">Level</span><span class="gap">0 h/mo</span><small>Inside the range</small>';
+  if(o.mark==='behind')return '<span class="mk behind">Behind</span><span class="gap">+'+hr(o.gap)+'/mo</span><small>'+money(o.gap*L)+' a month</small>';
+  return '<span class="mk ahead">Ahead</span><span class="gap">'+hr(o.gap)+'/mo</span><small>'+money(-o.gap*L)+' a month in hand</small>';
+}
+
+function caseCard(title,m,res,L){
+  var a=res.rows.auth,ag=Math.max(a.gap,0);
+  return '<div class="swatch"><h3>'+title+'</h3><dl>'+
+    '<dt>Claims a month</dt><dd>'+int(res.vol)+'</dd>'+
+    '<dt>Rework per denial</dt><dd>'+n0(st.your.hrs)+' h</dd>'+
+    '<dt>Loaded cost</dt><dd>'+money(L)+'/h</dd>'+
+    '<dt>Auth missing rate</dt><dd>'+n0(st.your.auth)+'%</dd></dl>'+
+    '<p class="big">'+hr(res.behind)+'/mo behind</p>'+
+    '<p>'+money(res.cost)+' a month</p>'+
+    '<p>'+money(res.cost*6)+' over six months</p>'+
+    '<p class="small">Auth row alone: '+hr(ag)+', '+money(ag*L)+' a month, '+money(ag*L*6)+' over six months.</p></div>';
+}
+
+function update(){
+  var L=n0(st.loaded),base=compute(1),bad=compute(0.5),good=compute(1.25);
+  ROWS.forEach(function(r){
+    var o=base.rows[r.k];
+    $('o1-'+r.k).textContent=r.k==='hrs'
+      ?'Applies to '+int(base.totDen)+' denials a month'
+      :(st.your[r.k]==null?'No figure yet':int(o.den)+' denials, '+hr(o.h)+'/mo');
+    $('o3-'+r.k).innerHTML=markHTML(o,L);
+    $('st-'+r.k).textContent=edited(r.k)?'Range edited by you':'Range as loaded';
+  });
+  var c=base.cnt;
+  $('totals').innerHTML=
+    '<div class="cell tot">All five reasons<small>'+int(base.totDen)+' denials, '+hr(base.totH)+'/mo of rework</small></div>'+
+    '<div class="cell c2 tot">'+c.behind+' behind, '+c.level+' level, '+c.ahead+' ahead<small>Payer: '+PAYERS[st.payer].label+'</small></div>'+
+    '<div class="cell tot"><span class="gap">'+hr(base.behind)+'/mo behind</span><small>'+money(base.cost)+' a month. '+hr(base.ahead)+'/mo ahead, not netted.</small></div>';
+
+  $('cases').innerHTML=
+    caseCard('Bad case: half the claims',0.5,bad,L)+
+    caseCard('Base: your figures',1,base,L)+
+    caseCard('Good case: claims up 25%',1.25,good,L);
+
+  var floor=n0(st.floor),badSix=bad.cost*6,v=$('verdict');
+  var worst=null;REASONS.concat(['hrs']).forEach(function(k){var g=base.rows[k].gap;if(g>0&&(!worst||g>base.rows[worst].gap))worst=k;});
+  if(base.behind<=0){
+    v.className='swatch span3 verdict';
+    v.innerHTML='<p>No row is behind at these figures.</p><p class="small">There is no gap to carry forward. Recheck the ranges and their sources against your own payers.</p>';
+  }else if(badSix>=floor){
+    var perClaim=base.cost/Math.max(base.vol,1),bv=perClaim>0?floor/(6*perClaim):0;
+    var wr=rng(worst);
+    v.className='swatch span3 verdict';
+    v.innerHTML='<p>The case to act holds in the bad case.</p>'+
+      '<p>At half the claims the gaps still cost '+money(badSix)+' over six months, above your '+money(floor)+' floor.</p>'+
+      '<p class="small">How far it can be pushed: claims could fall to '+int(bv)+' a month before the six-month cost drops under the floor. The '+NAMES[worst]+' row turns level at '+wr[1]+(worst==='hrs'?' h':'%')+'.</p>';
+  }else{
+    v.className='swatch span3 verdict fail';
+    v.innerHTML='<p>Safer setting first: work one row by hand for three months, then recheck.</p>'+
+      '<p>Start with '+NAMES[worst]+', '+hr(base.rows[worst].gap)+'/mo behind at your figures.</p>'+
+      '<p class="small">The full project does not hold in the bad case. At half the claims the gaps cost '+money(badSix)+' over six months, under your '+money(floor)+' floor.</p>';
+  }
+
+  var lh='';
+  for(var m=1;m<=6;m++){
+    lh+='<div class="swatch mo"><p class="tag">Month '+m+'</p><p class="big">'+money(base.cost*m)+'</p><p class="small">'+hr(base.behind*m)+' so far. Half the claims: '+money(bad.cost*m)+'</p></div>';
+  }
+  $('line').innerHTML=lh;
+  var mr=n0(st.months);
+  $('spent').innerHTML='<p><b>Run so far: '+mr+' months, about '+money(base.cost*mr)+' of staff time at today\'s volume.</b></p>'+
+    '<p class="small">Run so far plus the next six months: '+(mr+6)+' months, '+money(base.cost*(mr+6))+'. Half the claims: '+money(bad.cost*(mr+6))+'.</p>';
+
+  var tm=n0(st.tMan),tc=n0(st.tMac),rc=n0(st.readCost);
+  function tri(den,min,read){var h=den*min/60;return {h:h,c:h*L+(read?den*rc:0)};}
+  var mB=tri(base.totDen,tm,false),mD=tri(bad.totDen,tm,false),aB=tri(base.totDen,tc,true),aD=tri(bad.totDen,tc,true);
+  $('trIn').textContent='Denials a month: '+int(base.totDen)+' base, '+int(bad.totDen)+' at half the claims.';
+  $('trMan').innerHTML='<h3>Usual path: sort by hand</h3><p class="tag">Base</p><p class="big">'+hr(mB.h)+'/mo</p><p>'+money(mB.c)+' a month</p>'+
+    '<p class="tag" style="margin-top:8px">Bad case, half the claims</p><p class="big">'+hr(mD.h)+'/mo</p><p>'+money(mD.c)+' a month</p>';
+  $('trMac').innerHTML='<h3>Shortcut: machine sorts letters first</h3><p class="tag">Base</p><p class="big">'+hr(aB.h)+'/mo</p><p>'+money(aB.c)+' a month, reads included</p>'+
+    '<p class="tag" style="margin-top:8px">Bad case, half the claims</p><p class="big">'+hr(aD.h)+'/mo</p><p>'+money(aD.c)+' a month</p>'+
+    '<p class="small">Saves '+hr(mB.h-aB.h)+' and '+money(mB.c-aB.c)+' a month at base, '+money(mD.c-aD.c)+' in the bad case. Hours saved count every denial sorted, including appeals that fail.</p>';
+
+  var rec=n0(st.recovered),fl=n0(st.flat),sh=n0(st.share)/100;
+  $('feeFlat').innerHTML='<h3>Flat fee</h3><p class="tag">Base, '+money(rec)+' recovered</p><p class="big">'+money(fl)+' a month</p>'+
+    '<p class="tag" style="margin-top:8px">Bad case, '+money(rec/2)+' recovered</p><p class="big">'+money(fl)+' a month</p><p class="small">Fixed. Six months: '+money(fl*6)+'.</p>';
+  $('feeShare').innerHTML='<h3>Share of recovery</h3><p class="tag">Base, '+money(rec)+' recovered</p><p class="big">'+money(rec*sh)+' a month</p>'+
+    '<p class="tag" style="margin-top:8px">Bad case, '+money(rec/2)+' recovered</p><p class="big">'+money(rec/2*sh)+' a month</p><p class="small">Moves with recovery. Six months at base: '+money(rec*sh*6)+'.</p>';
+  var be=sh>0?fl/sh:0,lowB=rec*sh<fl?'share':'flat fee',lowD=rec/2*sh<fl?'share':'flat fee';
+  $('feeNote').innerHTML='<p>At base the '+lowB+' costs less. In the bad case the '+lowD+' costs less.</p>'+
+    '<p class="small">'+(sh>0?'The share costs less while recovery stays under '+money(be)+' a month.':'Enter a share to see the crossover.')+' Recovery depends on payer behaviour and appeal deadlines in your contracts.</p>';
+}
+
+build();fill();update();
+
+document.addEventListener('input',function(e){
+  var f=e.target.getAttribute&&e.target.getAttribute('data-f');if(!f)return;
+  setF(f,e.target.value);save();update();
+});
+document.addEventListener('change',function(e){
+  if(e.target.getAttribute&&e.target.getAttribute('data-f')==='payer'){setF('payer',e.target.value);save();update();}
+});
+$('bEx').addEventListener('click',function(){st=clone(EX);fill();save();update();});
+$('bClr').addEventListener('click',function(){
+  ROWS.forEach(function(r){st.your[r.k]=null;});st.volume=null;st.months=null;fill();save();update();
+});
+$('bPr').addEventListener('click',function(){window.print();});
+})();
+</script>
+</body>
+</html>
