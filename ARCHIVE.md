@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 76 days recorded.
+Every daily team and the asset it made, newest first. 77 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-22](days/2026-12-22/) | The Buyer's Chair, lettered as The Ledger Line | Sign painter · Costume designer · Owner preparing to sell · Leonardo da Vinci | Three colors at most. | [asset](days/2026-12-22/artifact-1.html) |
 | [2026-12-21](days/2026-12-21/) | The Rework Card | Textile designer · Comic artist · Revenue cycle manager · Penelope | Three-column grid only. | [asset](days/2026-12-21/artifact-1.html) |
 | [2026-12-20](days/2026-12-20/) | The Callback Clock | Librarian · Stonemason · Insurance agency owner · Phoenix | System fonts only. | [asset](days/2026-12-20/artifact-1.html) |
 | [2026-12-19](days/2026-12-19/) | The Test Call Sheet | Locksmith · Cobbler · Clinic owner · Robinson Crusoe | Built for people over 70. | [asset](days/2026-12-19/artifact-1.html) |

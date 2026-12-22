@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-21: The Rework Card
+### 2026-12-22: The Buyer's Chair, lettered as The Ledger Line
 
-<a href="days/2026-12-21/"><img src="days/2026-12-21/team.png" alt="Team for 2026-12-21: Textile designer · Comic artist · Revenue cycle manager · Penelope" width="100%"></a>
+<a href="days/2026-12-22/"><img src="days/2026-12-22/team.png" alt="Team for 2026-12-22: Sign painter · Costume designer · Owner preparing to sell · Leonardo da Vinci" width="100%"></a>
 
-**Task:** Benchmark checker: the buyer's own figures sit next to typical ranges they can edit, with each gap marked ahead, level, or behind.
+**Task:** Payback calculator: setup cost, monthly cost, and monthly gain give the month the buyer breaks even, shown on a timeline.
 
-**Decision:** The page lists the buyer's denials by reason code and rework hours in column one, editable typical ranges with named sources in column two, and an ahead, level, or behind mark with the monthly hours gap in column three, filtered by one p...
+**Decision:** The page puts the owner in the buyer's seat, takes setup cost, monthly cost, and monthly gain, and draws the month the buyer breaks even on a ruled timeline, all-cash and earnout side by side, with the bad case shown under both.
 
-<a href="days/2026-12-21/"><img src="days/2026-12-21/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-22/"><img src="days/2026-12-22/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-21/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-22/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-22](days/2026-12-22/) | <a href="days/2026-12-22/"><img src="days/2026-12-22/artifact-1.png" alt="The Buyer's Chair, lettered as The Ledger Line" width="160"></a> | The Buyer's Chair, lettered as The Ledger Line | Sign painter · Costume designer · Owner preparing to sell · Leonardo da Vinci |
 | [2026-12-21](days/2026-12-21/) | <a href="days/2026-12-21/"><img src="days/2026-12-21/artifact-1.png" alt="The Rework Card" width="160"></a> | The Rework Card | Textile designer · Comic artist · Revenue cycle manager · Penelope |
 | [2026-12-20](days/2026-12-20/) | <a href="days/2026-12-20/"><img src="days/2026-12-20/artifact-1.png" alt="The Callback Clock" width="160"></a> | The Callback Clock | Librarian · Stonemason · Insurance agency owner · Phoenix |
 | [2026-12-19](days/2026-12-19/) | <a href="days/2026-12-19/"><img src="days/2026-12-19/artifact-1.png" alt="The Test Call Sheet" width="160"></a> | The Test Call Sheet | Locksmith · Cobbler · Clinic owner · Robinson Crusoe |
 | [2026-12-18](days/2026-12-18/) | <a href="days/2026-12-18/"><img src="days/2026-12-18/artifact-1.png" alt="repayment first" width="160"></a> | repayment first | Blacksmith · Packaging designer · Private credit fund manager · Entropy |
 | [2026-12-17](days/2026-12-17/) | <a href="days/2026-12-17/"><img src="days/2026-12-17/artifact-1.png" alt="Fit Before Fee" width="160"></a> | Fit Before Fee | Beekeeper · Clockmaker · Founder raising a growth round · Ebenezer Scrooge |
 | [2026-12-16](days/2026-12-16/) | <a href="days/2026-12-16/"><img src="days/2026-12-16/artifact-1.png" alt="The Exclusivity Clock" width="160"></a> | The Exclusivity Clock | Florist · Glassblower · Independent sponsor · Hydra |
-| [2026-12-15](days/2026-12-15/) | <a href="days/2026-12-15/"><img src="days/2026-12-15/artifact-1.png" alt="Warp and Weft" width="160"></a> | Warp and Weft | Weaver · Translator · Search fund entrepreneur · Captain Ahab |
 
-[All 76 days](ARCHIVE.md)
+[All 77 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works

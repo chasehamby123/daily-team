@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Buyer's Chair: the month your buyer breaks even</title>
+<style>
+:root{
+  --paper:#f3ecdc;
+  --ink:#1c1a17;
+  --red:#a8231b;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+header{border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:18px}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700;letter-spacing:.01em}
+h1 .red{color:var(--red)}
+.lede{margin:0;font-size:18px;max-width:640px}
+h2{font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--ink)}
+h3{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 6px}
+p{margin:6px 0}
+.small{font-size:14px}
+.ledger{width:100%;border-collapse:collapse}
+.ledger td{padding:7px 0;border-bottom:1px solid var(--ink);vertical-align:baseline}
+.ledger td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-left:10px}
+.ledger td.lbl{padding-right:8px}
+.ledger tr.total td{border-bottom:3px double var(--ink);font-weight:700}
+.ledger .note{display:block;font-size:13px;font-family:var(--sans)}
+.ledger td.idx{font-family:var(--mono);width:28px;font-size:14px}
+input[type=number],select{font-family:var(--mono);font-size:17px;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--ink);border-radius:0;text-align:right;width:120px;padding:2px 2px;}
+select{text-align:left;width:auto}
+input:focus,select:focus,button:focus{outline:2px solid var(--ink);outline-offset:2px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.qs label{font-family:var(--sans);font-size:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink);padding:6px 0}
+.callout{border-left:4px solid var(--ink);padding:6px 12px;margin:12px 0;font-size:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font-family:var(--sans);font-size:14px;letter-spacing:.04em;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:7px 12px;cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;gap:0}
+.seg button+button{border-left:0}
+svg{width:100%;height:auto;display:block}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink)}
+.case{padding:10px 12px;border-right:1px solid var(--ink)}
+.case:last-child{border-right:0}
+.case h3{margin-top:0}
+.case dl{margin:0;font-size:14px}
+.case dt{font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.case dd{margin:0;font-family:var(--mono);font-size:15px}
+.case .be{color:var(--red);font-weight:700}
+.verdict{border:2px solid var(--ink);padding:10px 14px;margin:14px 0}
+.verdict p{margin:4px 0}
+.verdict strong{font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.formula{font-family:var(--mono);font-size:14px;border:1px dashed var(--ink);padding:10px 12px;white-space:pre-wrap;overflow-x:auto}
+.share input{width:100%;text-align:left;font-size:13px}
+.legend{font-family:var(--sans);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+footer{margin-top:34px;border-top:3px double var(--ink);padding-top:10px;font-family:var(--sans);font-size:13px}
+footer p{margin:4px 0}
+ul.review{margin:6px 0 0 18px;padding:0;font-size:15px}
+@media (max-width:620px){
+  h1{font-size:27px}
+  .qs,.cols{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+  .case{border-right:0;border-bottom:1px solid var(--ink)}
+  .case:last-child{border-bottom:0}
+  input[type=number]{width:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+@media print{
+  html,body{background:#fff}
+  .btns,.seg,.share,.noprint{display:none !important}
+  .wrap{max-width:none;padding:0}
+  h2{break-after:avoid}
+  .cases,.verdict,svg{break-inside:avoid}
+  input[type=number],select{border-bottom:1px solid var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Free ledger for owners preparing to sell</p>
+  <h1>The Buyer's Chair: the month your buyer gets paid back, <span class="red">ruled in red</span></h1>
+  <p class="lede">Sit where your buyer sits. Enter their setup cost, their monthly cost, and their monthly gain. The line below shows the month they break even, all cash and with an earnout. This page does not tell you what your business is worth.</p>
+</header>
+
+<h2>1. What a buyer will check first</h2>
+<table class="ledger">
+  <tr><td class="idx">01</td><td class="lbl">Owner dependency<span class="note">Who runs the work when you are out for a month.</span></td></tr>
+  <tr><td class="idx">02</td><td class="lbl">Top-customer share<span class="note">Share of revenue from your three largest customers.</span></td></tr>
+  <tr><td class="idx">03</td><td class="lbl">Three years of clean books<span class="note">36 months of statements that tie to the bank.</span></td></tr>
+  <tr><td class="idx">04</td><td class="lbl">Lease terms<span class="note">Years left, and whether the lease transfers to a new owner.</span></td></tr>
+  <tr><td class="idx">05</td><td class="lbl">Staff who stay<span class="note">Who has agreed to stay after close.</span></td></tr>
+</table>
+
+<div class="qs">
+  <label for="band">Annual revenue
+    <select id="band" data-k="band">
+      <option value="lt05">Under 500,000</option>
+      <option value="05to1">500,000 to 1 million</option>
+      <option value="1to3">1 to 3 million</option>
+      <option value="gt3">Over 3 million</option>
+    </select>
+  </label>
+  <label for="sale">Months until you want to sell
+    <input type="number" id="sale" data-k="sale" min="0" step="1" inputmode="numeric">
+  </label>
+</div>
+<p class="callout" id="qOut"></p>
+
+<h2>2. The buyer's ledger</h2>
+<p class="small">Worked example: a service business with 1 to 3 million in revenue and 264,000 a year in net before tax and owner draw. Replace every figure with yours. Leave tax and loan interest out, or enter after-tax figures. Tax treatment depends on local rules.</p>
+
+<div class="cols">
+<div>
+<h3>Setup cost</h3>
+<table class="ledger">
+  <tr><td class="lbl"><label for="price">Purchase price</label><span class="note">A price you have heard or want to test.</span></td><td class="n"><input type="number" id="price" data-k="price" min="0" step="1000"></td></tr>
+  <tr><td class="lbl"><label for="takeover">Takeover costs</label><span class="note">Closing, legal, transfer, working capital.</span></td><td class="n"><input type="number" id="takeover" data-k="takeover" min="0" step="1000"></td></tr>
+  <tr class="total"><td class="lbl">Setup cost</td><td class="n" id="tSetup"></td></tr>
+</table>
+
+<h3>Monthly gain</h3>
+<table class="ledger">
+  <tr><td class="lbl"><label for="gain">Net before tax, before owner draw</label><span class="note">Per month, from your P&amp;L.</span></td><td class="n"><input type="number" id="gain" data-k="gain" min="0" step="100"></td></tr>
+  <tr class="total"><td class="lbl">Monthly gain</td><td class="n" id="tGain"></td></tr>
+</table>
+</div>
+
+<div>
+<h3>Monthly cost</h3>
+<table class="ledger">
+  <tr><td class="lbl"><label for="manager">Manager to replace owner</label><span class="note">Salary and payroll tax. Every buyer asks.</span></td><td class="n"><input type="number" id="manager" data-k="manager" min="0" step="100"></td></tr>
+  <tr><td class="lbl"><label for="other">Other new monthly costs</label><span class="note">Insurance, software, outside accountant.</span></td><td class="n"><input type="number" id="other" data-k="other" min="0" step="100"></td></tr>
+  <tr class="total"><td class="lbl">Monthly cost</td><td class="n" id="tCost"></td></tr>
+</table>
+
+<h3>Deal terms</h3>
+<table class="ledger">
+  <tr><td class="lbl"><label for="stay">Months you stay after close</label></td><td class="n"><input type="number" id="stay" data-k="stay" min="0" step="1"></td></tr>
+  <tr><td class="lbl"><label for="up">Earnout: paid up front, %</label></td><td class="n"><input type="number" id="up" data-k="up" min="0" max="100" step="5"></td></tr>
+  <tr><td class="lbl"><label for="eo">Earnout term, months</label></td><td class="n"><input type="number" id="eo" data-k="eo" min="1" step="1"></td></tr>
+  <tr><td class="lbl"><label for="limit">Longest payback a buyer accepts, months</label><span class="note">Your guess. Buyers differ.</span></td><td class="n"><input type="number" id="limit" data-k="limit" min="1" step="1"></td></tr>
+</table>
+</div>
+</div>
+
+<h3>Case settings</h3>
+<table class="ledger">
+  <tr><td class="lbl"><label for="drop">Bad case: gain falls after you leave, %</label></td><td class="n"><input type="number" id="drop" data-k="drop" min="0" max="100" step="1"></td></tr>
+  <tr><td class="lbl"><label for="slip">Bad case: close slips, months</label></td><td class="n"><input type="number" id="slip" data-k="slip" min="0" step="1"></td></tr>
+  <tr><td class="lbl"><label for="rise">Good case: gain rises, %</label></td><td class="n"><input type="number" id="rise" data-k="rise" min="0" step="1"></td></tr>
+</table>
+
+<div class="btns noprint">
+  <button type="button" id="reset">Reset to example</button>
+  <button type="button" id="clear">Clear all figures</button>
+</div>
+
+<h2>3. The ruled line</h2>
+<div class="seg noprint" role="group" aria-label="Case shown on the line">
+  <button type="button" data-case="0" aria-pressed="false">Bad case</button>
+  <button type="button" data-case="1" aria-pressed="true">Base case</button>
+  <button type="button" data-case="2" aria-pressed="false">Good case</button>
+</div>
+<p class="small" id="lineCap"></p>
+<svg id="line" viewBox="0 0 760 150" role="img" aria-label="Timeline of break-even months"></svg>
+<div class="legend">
+  <span><span class="sw" style="background:var(--red)"></span>Buyer breaks even</span>
+  <span><svg width="14" height="14" style="display:inline;width:14px;vertical-align:-2px"><circle cx="7" cy="7" r="5" fill="none" stroke="#1c1a17" stroke-width="2"/></svg> You can step away</span>
+  <span><span class="sw" style="background:var(--ink);height:5px;vertical-align:2px"></span>Earnout paid out</span>
+  <span>Dotted rule: payback limit</span>
+  <span>Months counted from today</span>
+</div>
+
+<h2>4. Three cases, side by side</h2>
+<div class="cases" id="cases"></div>
+<div class="verdict" id="verdict"></div>
+
+<h2>5. Usual path and shortcut</h2>
+<p class="small">Same inputs on both. All cash is the usual path. The shortcut pays <span id="upTxt"></span> up front and the rest over the earnout term, scaled to how revenue holds, capped at the full amount. You keep the upside if revenue holds and you see the cost if it does not. Earnout terms are set by contract and local law. Have them reviewed.</p>
+<table class="ledger" id="paths"></table>
+
+<h2>6. The formula</h2>
+<div class="formula" id="formula"></div>
+
+<h2>7. Cleaning your books before a buyer sees them</h2>
+<p class="small">A buyer reads 36 months of statements. Software with AI can match bank lines, flag odd entries, and draft the adjusted P&amp;L. A named CPA still reviews and signs. Rates vary by region. Enter yours.</p>
+<table class="ledger">
+  <tr><td class="lbl"><label for="rate">CPA hourly rate</label></td><td class="n"><input type="number" id="rate" data-k="rate" min="0" step="10"></td></tr>
+  <tr><td class="lbl"><label for="uh">Usual path: CPA hours, base</label></td><td class="n"><input type="number" id="uh" data-k="uh" min="0" step="1"></td></tr>
+  <tr><td class="lbl"><label for="buh">Usual path: CPA hours, bad case (messy books)</label></td><td class="n"><input type="number" id="buh" data-k="buh" min="0" step="1"></td></tr>
+  <tr><td class="lbl"><label for="tool">AI review software, 36 months</label></td><td class="n"><input type="number" id="tool" data-k="tool" min="0" step="100"></td></tr>
+  <tr><td class="lbl"><label for="ah">AI path: CPA review hours, base</label></td><td class="n"><input type="number" id="ah" data-k="ah" min="0" step="1"></td></tr>
+  <tr><td class="lbl"><label for="bah">AI path: CPA review hours, bad case</label></td><td class="n"><input type="number" id="bah" data-k="bah" min="0" step="1"></td></tr>
+</table>
+<table class="ledger" id="books"></table>
+<p class="small" id="booksNote"></p>
+<h3>Steps a person still reviews</h3>
+<ul class="review">
+  <li>The CPA reconciles each month to the bank statement and clears every flagged line.</li>
+  <li>The owner confirms each add-back: personal expenses, one-time costs, family payroll.</li>
+  <li>The CPA signs the adjusted P&amp;L. The buyer's accountant will test that signature.</li>
+</ul>
+
+<h2 class="noprint">8. Send these figures</h2>
+<div class="share noprint">
+  <p class="small">The link carries every figure on this page. Send it to a spouse, an accountant, or a partner. Nothing is stored anywhere else.</p>
+  <div class="btns"><button type="button" id="copy">Copy link with these figures</button></div>
+  <input type="text" id="link" readonly aria-label="Link with figures">
+  <p class="small" id="copyMsg" aria-live="polite"></p>
+</div>
+
+<footer>
+  <p>Credits. Sign painter: ledger rows taken from a real P&amp;L, three inks, the ruled line and its one red stroke. Costume designer: three totals, the order that reaches a result in under ninety seconds, the link that carries the figures. Owner preparing to sell: the buyer's chair, the checklist above the numbers, no valuation on the page. Leonardo da Vinci: the step-away marker drawn on the same line as break-even.</p>
+  <p>This is arithmetic on figures you enter. It is not investment, legal, or tax advice. Taxes, financing, and earnout rules depend on where you are.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var D={band:'1to3',sale:18,price:600000,takeover:40000,gain:22000,manager:6500,other:1500,stay:6,up:75,eo:24,limit:90,drop:30,slip:6,rise:15,rate:200,uh:125,buh:165,tool:1000,ah:25,bah:45};
+var KEY='buyers-chair-v1';
+var shown=1;
+var els=document.querySelectorAll('[data-k]');
+function $(id){return document.getElementById(id)}
+function fmt(n){if(n===null||!isFinite(n))return '-';return Math.round(n).toLocaleString('en-US')}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:NaN}
+
+function setAll(o){for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-k');if(o[k]!==undefined)els[i].value=o[k];}}
+function read(){var o={};for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-k');o[k]=k==='band'?els[i].value:num(els[i].value);}return o}
+
+function load(){
+  var h=location.hash.replace(/^#/,'');
+  if(h){var o={};h.split('&').forEach(function(p){var a=p.split('=');if(a.length===2&&D.hasOwnProperty(a[0]))o[a[0]]=decodeURIComponent(a[1]);});
+    if(Object.keys(o).length){var m={};for(var k in D)m[k]=o[k]!==undefined?o[k]:D[k];return m;}}
+  try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);if(p&&typeof p==='object'){var r={};for(var k2 in D)r[k2]=p[k2]!==undefined?p[k2]:D[k2];return r;}}}catch(e){}
+  return D;
+}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+
+/* break-even: first month cumulative >= 0 */
+function be(setup,net,tranche,term){
+  var cum=-setup;if(setup<=0)return 0;
+  for(var m=1;m<=1200;m++){cum+=net-(m<=term?tranche/term:0);if(cum>=0)return m;}
+  return null;
+}
+function model(v,g,paths){
+  var setup=v.price+v.takeover,cost=v.manager+v.other,net=g-cost;
+  var ratio=v.gain>0?Math.min(1,Math.max(0,g/v.gain)):0;
+  var upAmt=v.price*v.up/100,tr=(v.price-upAmt)*ratio;
+  return{net:net,cash:be(setup,net,0,0),eo:be(upAmt+v.takeover,net,tr,v.eo),ownerCash:v.price,ownerEo:upAmt+tr,tr:tr};
+}
+function pushDrop(v,which){
+  var lo=0,hi=1;
+  function ok(d){var r=model(v,v.gain*(1-d));var b=which==='cash'?r.cash:r.eo;return b!==null&&b<=v.limit;}
+  if(!ok(0))return null;
+  for(var i=0;i<40;i++){var mid=(lo+hi)/2;if(ok(mid))lo=mid;else hi=mid;}
+  return lo;
+}
+function maxPrice(v,g,which){
+  var lo=0,hi=Math.max(v.price*4,1);
+  function ok(p){var w={};for(var k in v)w[k]=v[k];w.price=p;var r=model(w,g);var b=which==='cash'?r.cash:r.eo;return b!==null&&b<=v.limit;}
+  if(!ok(0))return null;
+  for(var i=0;i<50;i++){var mid=(lo+hi)/2;if(ok(mid))lo=mid;else hi=mid;}
+  return lo;
+}
+
+function qual(v){
+  var big=(v.band==='1to3'||v.band==='gt3');var s=v.sale;var t;
+  if(!isFinite(s)){t='Enter the months until you want to sell.';}
+  else if(s>=36){t='All 36 months a buyer reads are still ahead of you. Each month you close clean is one they will read.';}
+  else{t='Of the 36 months a buyer reads, '+(36-Math.round(s))+' are already closed and '+Math.round(s)+' are still ahead. Fix the closed months first.';}
+  if(big&&isFinite(s)&&s<18)t+=' Over 1 million in revenue and under 18 months to sale: diligence will cover books you are keeping now. Start the books review this quarter.';
+  $('qOut').textContent=t;
+}
+
+function caseList(v){
+  return[
+    {name:'Bad case',g:v.gain*(1-v.drop/100),slip:v.slip,desc:'Gain −'+fmt(v.drop)+'%, close +'+fmt(v.slip)+' months'},
+    {name:'Base case',g:v.gain,slip:0,desc:'Your figures'},
+    {name:'Good case',g:v.gain*(1+v.rise/100),slip:0,desc:'Gain +'+fmt(v.rise)+'%'}
+  ];
+}
+
+function drawLine(v,c,r){
+  var svg=$('line'),x0=78,w=660,M=120;
+  function x(m){return x0+Math.min(m,M)/M*w}
+  var s='',ink='#1c1a17',red='#a8231b',paper='#f3ecdc';
+  var lines=[{y:56,lbl:'All cash',b:r.cash,step:v.stay},{y:80,lbl:'Earnout',b:r.eo,step:Math.max(v.stay,v.eo),eo:true}];
+  for(var t=0;t<=M;t+=12){s+='<line x1="'+x(t)+'" y1="104" x2="'+x(t)+'" y2="112" stroke="'+ink+'" stroke-width="1.5"/>';
+    s+='<text x="'+x(t)+'" y="128" font-family="ui-monospace,Menlo,monospace" font-size="12" text-anchor="middle" fill="'+ink+'">'+t+'</text>';}
+  s+='<line x1="'+x0+'" y1="104" x2="'+(x0+w)+'" y2="104" stroke="'+ink+'" stroke-width="1"/>';
+  s+='<text x="'+(x0+w)+'" y="146" font-family="system-ui,sans-serif" font-size="11" text-anchor="end" fill="'+ink+'">months from today</text>';
+  if(c.slip>0){s+='<line x1="'+x(c.slip)+'" y1="40" x2="'+x(c.slip)+'" y2="104" stroke="'+ink+'" stroke-width="1" stroke-dasharray="2 2"/>';
+    s+='<text x="'+x(c.slip)+'" y="36" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle" fill="'+ink+'">close</text>';}
+  var lim=c.slip+v.limit;
+  if(isFinite(lim)&&lim<=M){s+='<line x1="'+x(lim)+'" y1="20" x2="'+x(lim)+'" y2="104" stroke="'+ink+'" stroke-width="1.5" stroke-dasharray="1 3"/>';
+    s+='<text x="'+x(lim)+'" y="16" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle" fill="'+ink+'">limit '+fmt(v.limit)+'</text>';}
+  lines.forEach(function(L,i){
+    s+='<text x="4" y="'+(L.y+4)+'" font-family="system-ui,sans-serif" font-size="12" fill="'+ink+'">'+L.lbl+'</text>';
+    s+='<line x1="'+x(0)+'" y1="'+L.y+'" x2="'+(x0+w)+'" y2="'+L.y+'" stroke="'+ink+'" stroke-width="1.5"/>';
+    for(var t=0;t<=M;t+=12)s+='<line x1="'+x(t)+'" y1="'+(L.y-3)+'" x2="'+x(t)+'" y2="'+(L.y+3)+'" stroke="'+ink+'" stroke-width="1"/>';
+    if(L.eo&&v.eo>0)s+='<line x1="'+x(c.slip)+'" y1="'+L.y+'" x2="'+x(c.slip+v.eo)+'" y2="'+L.y+'" stroke="'+ink+'" stroke-width="5"/>';
+    if(L.b!==null){var bm=c.slip+L.b,over=bm>M,bx=x(bm);
+      s+='<line x1="'+bx+'" y1="'+(L.y-10)+'" x2="'+bx+'" y2="'+(L.y+10)+'" stroke="'+red+'" stroke-width="4"/>';
+      var ty=i===0?L.y-14:L.y+22;
+      s+='<text x="'+(over?bx-4:bx)+'" y="'+ty+'" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" text-anchor="'+(over?'end':'middle')+'" fill="'+red+'">'+(over?'month '+bm+' →':'m '+bm)+'</text>';}
+    else{s+='<text x="'+(x0+w)+'" y="'+(i===0?L.y-8:L.y+18)+'" font-family="system-ui,sans-serif" font-size="12" text-anchor="end" fill="'+red+'">never breaks even</text>';}
+    var sx=c.slip+L.step;if(isFinite(sx))s+='<circle cx="'+x(sx)+'" cy="'+L.y+'" r="5.5" fill="'+paper+'" stroke="'+ink+'" stroke-width="2"/>';
+  });
+  svg.innerHTML=s;
+  var cap=c.name+': '+c.desc+'. ';
+  cap+='All cash breaks even at month '+(r.cash===null?'never':(c.slip+r.cash))+' from today. Earnout at month '+(r.eo===null?'never':(c.slip+r.eo))+'. You step away at month '+(c.slip+v.stay)+' (all cash) or '+(c.slip+Math.max(v.stay,v.eo))+' (earnout).';
+  $('lineCap').textContent=cap;
+}
+
+function beTxt(b,slip){if(b===null)return 'never';return 'month '+b+(slip?' (from today '+(b+slip)+')':'');}
+
+function render(){
+  var v=read();save(v);qual(v);
+  var need=['price','takeover','gain','manager','other','stay','up','eo','limit','drop','slip','rise'];
+  var missing=need.filter(function(k){return !isFinite(v[k])});
+  $('tSetup').textContent=fmt((v.price||0)+(v.takeover||0));
+  $('tCost').textContent=fmt((v.manager||0)+(v.other||0));
+  $('tGain').textContent=fmt(v.gain||0);
+  $('upTxt').textContent=isFinite(v.up)?fmt(v.up)+'%':'a share';
+  books(v);link(v);
+  if(missing.length){
+    $('line').innerHTML='';$('lineCap').textContent='Enter figures in the rows above to draw the line.';
+    $('cases').innerHTML='';$('paths').innerHTML='';$('verdict').innerHTML='<p>Fill every row in the ledger to see the three cases.</p>';
+    $('formula').textContent='All cash: break-even month = setup cost ÷ (monthly gain − monthly cost), rounded up.';return;
+  }
+  v.eo=Math.max(1,Math.round(v.eo));v.up=Math.min(100,Math.max(0,v.up));
+  var cs=caseList(v),rs=cs.map(function(c){return model(v,c.g)});
+  drawLine(v,cs[shown],rs[shown]);
+
+  var h='';
+  cs.forEach(function(c,i){var r=rs[i];
+    h+='<div class="case"><h3>'+c.name+'</h3><dl>'+
+    '<dt>Inputs</dt><dd>Gain '+fmt(c.g)+'/mo<br>Cost '+fmt(v.manager+v.other)+'/mo<br>Setup '+fmt(v.price+v.takeover)+'<br>Close slips '+fmt(c.slip)+' mo</dd>'+
+    '<dt>All cash breaks even</dt><dd class="be">'+beTxt(r.cash,c.slip)+'</dd>'+
+    '<dt>Earnout breaks even</dt><dd class="be">'+beTxt(r.eo,c.slip)+'</dd>'+
+    '<dt>You receive</dt><dd>Cash '+fmt(r.ownerCash)+'<br>Earnout '+fmt(r.ownerEo)+'</dd>'+
+    '<dt>You step away</dt><dd>Cash month '+fmt(c.slip+v.stay)+'<br>Earnout month '+fmt(c.slip+Math.max(v.stay,v.eo))+'</dd>'+
+    '</dl></div>';});
+  $('cases').innerHTML=h;
+
+  var bad=rs[0],cOk=bad.cash!==null&&bad.cash<=v.limit,eOk=bad.eo!==null&&bad.eo<=v.limit;
+  var vt='<p><strong>Limit</strong> '+fmt(v.limit)+' months after close.</p>';
+  if(!cOk){
+    var mp=maxPrice(v,cs[0].g,'cash');
+    vt+='<p><strong>Safer setting</strong> '+(mp===null?'At the bad-case gain the buyer never covers monthly cost. Lower the monthly cost or the drop before testing price.':'Price at or below '+fmt(mp)+' lets all cash pass the bad case.')+(eOk?' The earnout passes at the current price.':'')+'</p>';
+    vt+='<p>All cash does not survive the bad case: '+beTxt(bad.cash)+' after close, over the limit.</p>';
+  } else {
+    var dc=pushDrop(v,'cash'),pc=maxPrice(v,cs[0].g,'cash');
+    vt+='<p>All cash survives the bad case: '+beTxt(bad.cash)+' after close. It holds until gain falls '+fmt(dc*100)+'% below your figure. At the bad-case gain the price could reach '+fmt(pc)+' before it breaks.</p>';
+  }
+  if(!eOk){
+    var me=maxPrice(v,cs[0].g,'eo');
+    vt+='<p>Earnout does not survive the bad case: '+beTxt(bad.eo)+' after close. '+(me===null?'No price passes at this gain.':'Safer setting: price at or below '+fmt(me)+'.')+'</p>';
+  } else {
+    var de=pushDrop(v,'eo');
+    vt+='<p>Earnout survives the bad case: '+beTxt(bad.eo)+' after close. It holds until gain falls '+fmt(de*100)+'% below your figure. In the bad case you receive '+fmt(bad.ownerEo)+', '+fmt(v.price-bad.ownerEo)+' less than all cash.</p>';
+  }
+  $('verdict').innerHTML=vt;
+
+  var p='<tr><td class="lbl"></td><td class="n"><b>All cash</b></td><td class="n"><b>Earnout</b></td></tr>';
+  p+='<tr><td class="lbl">Buyer pays at close</td><td class="n">'+fmt(v.price)+'</td><td class="n">'+fmt(v.price*v.up/100)+'</td></tr>';
+  p+='<tr><td class="lbl">Break-even, base</td><td class="n">'+beTxt(rs[1].cash)+'</td><td class="n">'+beTxt(rs[1].eo)+'</td></tr>';
+  p+='<tr><td class="lbl">Break-even, bad</td><td class="n">'+beTxt(bad.cash,v.slip)+'</td><td class="n">'+beTxt(bad.eo,v.slip)+'</td></tr>';
+  p+='<tr><td class="lbl">You receive, base</td><td class="n">'+fmt(rs[1].ownerCash)+'</td><td class="n">'+fmt(rs[1].ownerEo)+'</td></tr>';
+  p+='<tr><td class="lbl">You receive, bad</td><td class="n">'+fmt(bad.ownerCash)+'</td><td class="n">'+fmt(bad.ownerEo)+'</td></tr>';
+  p+='<tr><td class="lbl">Months you are tied in after close</td><td class="n">'+fmt(v.stay)+'</td><td class="n">'+fmt(Math.max(v.stay,v.eo))+'</td></tr>';
+  $('paths').innerHTML=p;
+
+  var setup=v.price+v.takeover,cost=v.manager+v.other,net=v.gain-cost;
+  var f='All cash\n  break-even month = setup ÷ (gain − cost), rounded up\n  '+fmt(setup)+' ÷ ('+fmt(v.gain)+' − '+fmt(cost)+') = '+(net>0?(setup/net).toFixed(1)+' → month '+Math.ceil(setup/net):'never, gain does not cover cost');
+  f+='\n\nEarnout\n  tranche = price × (1 − up-front %) × min(1, case gain ÷ your gain)\n  cumulative(m) = −(price × up-front % + takeover) + m × (gain − cost) − tranche paid by month m\n  tranche is paid in equal parts over '+fmt(v.eo)+' months\n  break-even = first month cumulative(m) ≥ 0';
+  f+='\n\nCases\n  bad = gain × (1 − '+fmt(v.drop)+'%), close '+fmt(v.slip)+' months later\n  good = gain × (1 + '+fmt(v.rise)+'%)\n  survives = bad-case break-even after close ≤ '+fmt(v.limit)+' months';
+  $('formula').textContent=f;
+}
+
+function books(v){
+  var ok=['rate','uh','buh','tool','ah','bah'].every(function(k){return isFinite(v[k])});
+  if(!ok){$('books').innerHTML='';$('booksNote').textContent='Fill the rows above to compare the two paths.';return;}
+  var ub=v.rate*v.uh,ubd=v.rate*v.buh,ab=v.tool+v.rate*v.ah,abd=v.tool+v.rate*v.bah;
+  var t='<tr><td class="lbl"></td><td class="n"><b>Base</b></td><td class="n"><b>Bad</b></td></tr>';
+  t+='<tr><td class="lbl">Accountant hours only</td><td class="n">'+fmt(ub)+'</td><td class="n">'+fmt(ubd)+'</td></tr>';
+  t+='<tr><td class="lbl">AI review, CPA signs</td><td class="n">'+fmt(ab)+'</td><td class="n">'+fmt(abd)+'</td></tr>';
+  t+='<tr class="total"><td class="lbl">Difference</td><td class="n">'+fmt(ub-ab)+'</td><td class="n">'+fmt(ubd-abd)+'</td></tr>';
+  $('books').innerHTML=t;
+  $('booksNote').textContent='If the deal falls through after diligence, you are out '+fmt(ab)+' instead of '+fmt(ub)+' in the base case, and '+fmt(abd)+' instead of '+fmt(ubd)+' in the bad case. Either way the books stay clean for the next buyer.';
+}
+
+function link(v){
+  var parts=[];for(var k in D){var val=v[k];if(val===undefined||(typeof val==='number'&&!isFinite(val)))continue;parts.push(k+'='+encodeURIComponent(val));}
+  $('link').value=location.href.split('#')[0]+'#'+parts.join('&');
+}
+
+for(var i=0;i<els.length;i++){els[i].addEventListener('input',render);els[i].addEventListener('change',render);}
+var segs=document.querySelectorAll('[data-case]');
+for(var j=0;j<segs.length;j++){segs[j].addEventListener('click',function(){shown=+this.getAttribute('data-case');for(var q=0;q<segs.length;q++)segs[q].setAttribute('aria-pressed',segs[q]===this?'true':'false');render();});}
+$('reset').addEventListener('click',function(){setAll(D);render();});
+$('clear').addEventListener('click',function(){for(var i=0;i<els.length;i++)if(els[i].tagName==='INPUT')els[i].value='';render();});
+$('copy').addEventListener('click',function(){
+  var l=$('link'),msg=$('copyMsg');
+  function fallback(){l.focus();l.select();try{document.execCommand('copy');msg.textContent='Link copied.';}catch(e){msg.textContent='Select the link and copy it.';}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l.value).then(function(){msg.textContent='Link copied.';},fallback);}else fallback();}catch(e){fallback();}
+});
+
+setAll(load());render();
+})();
+</script>
+</body>
+</html>
