@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut List in Three Plates: what unvetted private deals cost per month and per year</title>
+<style>
+:root{
+  --paper:#f4f1ea; --ink:#1d1b18; --rule:#b9b2a3; --pale:#e8e3d8; --mute:#5d574d; --red:#b3221f;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+header{border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+header h1{font-size:30px;line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:640px}
+.index{display:flex;gap:8px;margin-top:12px;font:13px var(--mono);flex-wrap:wrap}
+.index span{border:1px solid var(--ink);padding:3px 8px}
+.plate{border:2px solid var(--ink);background:#faf8f3;margin:0 0 22px;padding:16px 16px 18px;position:relative}
+.plate h2{margin:0 0 4px;font-size:21px}
+.mark{font:12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 16px}
+.q label{display:block;font-weight:600;margin-bottom:4px}
+.q small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+input[type=number],input[type=text]{width:100%;font:20px var(--mono);padding:8px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+.givens{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;border-top:1px solid var(--rule);padding-top:12px}
+.givens.six{grid-template-columns:repeat(6,1fr)}
+.givens label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.givens input{font-size:16px;padding:6px 8px;border-width:1px}
+.btns{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+button{font:14px var(--sans);padding:7px 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.cut{border-top:2px solid var(--ink);margin-top:8px}
+.row{display:grid;grid-template-columns:36px 1.1fr 1.6fr 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.row .n{font:13px var(--mono);color:var(--mute)}
+.row .l{font-weight:600}
+.row .f{font:14px var(--mono);color:var(--mute);word-break:break-word}
+.row .r{font:16px var(--mono);text-align:right;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 0 4px;flex-wrap:wrap}
+.total .f{font:14px var(--mono);color:var(--mute)}
+.red{color:var(--red);font:700 48px/1 var(--mono)}
+table{border-collapse:collapse;width:100%;font:14px var(--mono)}
+th,td{border-bottom:1px solid var(--rule);padding:6px 6px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font:600 13px var(--sans)}
+.scroll{overflow-x:auto;margin:10px 0}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.verdict{border-left:4px solid var(--ink);padding:8px 12px;background:var(--pale);margin:12px 0;font-size:15px}
+.verdict b{font-family:var(--mono)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.path{border:1px solid var(--ink);padding:12px;background:#fff}
+.path h3{margin:0 0 6px;font-size:17px}
+.path .row{grid-template-columns:1fr 1fr;gap:6px}
+.path .row .f{grid-column:1 / -1}
+.sign{margin-top:10px;border-top:1px dashed var(--ink);padding-top:8px;font-size:14px}
+.sign input{font-size:15px;padding:6px 8px;border-width:1px}
+.small{font-size:13px;color:var(--mute)}
+footer{border-top:3px solid var(--ink);padding-top:10px;font-size:13px;color:var(--mute)}
+footer p{margin:4px 0}
+@media (max-width:720px){
+  header h1{font-size:24px}
+  .qs,.paths{grid-template-columns:1fr}
+  .givens,.givens.six{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:28px 1fr;}
+  .row .f,.row .r{grid-column:2}
+  .row .r{text-align:left}
+  .red{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;font-size:11px}
+  .wrap{max-width:none;padding:0}
+  .btns,.noprint{display:none!important}
+  .plate{break-inside:avoid;padding:8px;margin-bottom:8px;background:#fff}
+  input{border:none!important;padding:0!important;font-size:12px!important;background:none!important}
+  .red{font-size:30px}
+  details{display:block}
+  details>*{display:block}
+  table{font-size:10px}
+  header h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Cut List in Three Plates</h1>
+  <p>What unvetted private deals cost you per month and per year. One row per cost. Each row shows its sum. Two questions, five assumptions, and nothing hidden.</p>
+  <div class="index"><span>Plate 1 · What you enter</span><span>Plate 2 · The sum, line by line</span><span>Plate 3 · Two ways out</span></div>
+</header>
+
+<section class="plate" id="p1">
+  <div class="mark">Plate 1 of 3</div>
+  <h2>What you enter</h2>
+  <p class="note">The worked example is already filled in for a multi-family office. Change any figure. The page recalculates as you type.</p>
+  <div class="qs">
+    <div class="q"><label for="req">1. Private deal requests per month</label><input id="req" type="number" min="0" step="1" inputmode="decimal"><small>Decks and asks from clients, counted per month.</small></div>
+    <div class="q"><label for="ticket">2. Average ticket, $</label><input id="ticket" type="number" min="0" step="100000" inputmode="decimal"><small>Typical amount a client would put into one deal.</small></div>
+  </div>
+  <div class="mark">The five givens. Every figure below follows from these plus your two answers.</div>
+  <div class="givens" style="margin-top:8px">
+    <div><label for="hrs">Hours to vet one deal</label><input id="hrs" type="number" min="0" step="1"></div>
+    <div><label for="rate">Cost per hour, $</label><input id="rate" type="number" min="0" step="10"></div>
+    <div><label for="fee">Fee on assets, %/yr</label><input id="fee" type="number" min="0" step="0.05"></div>
+    <div><label for="decl">Declined unvetted, %</label><input id="decl" type="number" min="0" max="100" step="5"></div>
+    <div><label for="leave">Declined money that leaves, %</label><input id="leave" type="number" min="0" max="100" step="5"></div>
+  </div>
+  <p class="small">Set "money that leaves" to 0 if your clients fund private deals with outside cash. The hours row stands alone. Fee rates and what counts toward your fee depend on your client agreements and local rules. Enter your own.</p>
+  <div class="btns noprint">
+    <button type="button" id="reset">Load worked example</button>
+    <button type="button" id="clear">Clear all</button>
+    <button type="button" id="print">Print or save as PDF</button>
+  </div>
+</section>
+
+<section class="plate" id="p2">
+  <div class="mark">Plate 2 of 3</div>
+  <h2>The sum, line by line</h2>
+  <p class="note">Read it top to bottom, the way you would check a quote.</p>
+  <div class="cut" id="rows"></div>
+  <div class="total">
+    <div>
+      <div class="mark">Cost of doing nothing, 12 months</div>
+      <div class="f" id="totalF"></div>
+    </div>
+    <div class="red" id="totalR"></div>
+  </div>
+  <p class="small" id="runrate"></p>
+  <details>
+    <summary>Month by month: how the lost fees stack</summary>
+    <div class="scroll"><table id="months"></table></div>
+  </details>
+  <div class="mark" style="margin-top:12px">Three cases, same givens</div>
+  <div class="scroll"><table id="cases"></table></div>
+  <div class="verdict" id="v2"></div>
+</section>
+
+<section class="plate" id="p3">
+  <div class="mark">Plate 3 of 3</div>
+  <h2>Two ways out, side by side</h2>
+  <p class="note">Both paths vet the deals you would vet. Same inputs for both. Example terms below; enter the quotes you receive.</p>
+  <div class="givens six">
+    <div><label for="firm">Outside firm, $ flat</label><input id="firm" type="number" min="0" step="1000"></div>
+    <div><label for="memo">Signed memo, $ per deal</label><input id="memo" type="number" min="0" step="500"></div>
+    <div><label for="share">Share of your first-year fee on close, %</label><input id="share" type="number" min="0" max="100" step="1"></div>
+    <div><label for="read">Your reading hours per memo</label><input id="read" type="number" min="0" step="0.5"></div>
+    <div><label for="die">Vetted deals that die, %</label><input id="die" type="number" min="0" max="100" step="5"></div>
+    <div><label for="slip">Slip, months</label><input id="slip" type="number" min="0" step="1"></div>
+  </div>
+  <div class="paths">
+    <div class="path" id="pathA"></div>
+    <div class="path" id="pathB"></div>
+  </div>
+  <div class="mark" style="margin-top:14px">Who does which step</div>
+  <div class="scroll"><table id="ai"></table></div>
+  <p class="small">A person still reviews: the analyst checks every extracted figure against the source documents, writes the risks and the conclusion, and signs. You read the memo and decide. The software pass only reads the data room and cleans the financials.</p>
+  <div class="mark" style="margin-top:12px">Three cases, per month</div>
+  <div class="scroll"><table id="pcases"></table></div>
+  <div class="verdict" id="v3"></div>
+</section>
+
+<footer>
+  <p>This page does arithmetic only. It is not investment, legal, or tax advice. Inputs stay in this browser if storage is allowed.</p>
+  <p>Credits. Furniture maker: the cut-list rows, the two questions, the shortcut path with the success share. Printmaker: the three plates and the one red year total. Multi-family office adviser: the cut to two cost rows, the named analyst on every memo, no "AI" in any heading. Euclid: the five printed givens, with every row built from them.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var D={req:8,ticket:2000000,hrs:14,rate:350,fee:0.75,decl:50,leave:25,firm:25000,memo:4000,share:10,read:3,die:50,slip:6,analyst:""};
+var F=["req","ticket","hrs","rate","fee","decl","leave","firm","memo","share","read","die","slip"];
+var KEY="cutlist-three-plates-v1";
+function $(id){return document.getElementById(id)}
+function v(id){var x=parseFloat($(id).value);return isFinite(x)?x:0}
+function m(x){var s=Math.round(Math.abs(x)).toLocaleString("en-US");return (x<0?"−$":"$")+s}
+function mm(x){return x>=1e6?"$"+(x/1e6).toFixed(1)+"M":m(x)}
+function n(x){return (Math.round(x*100)/100).toLocaleString("en-US")}
+function p(x){return n(x)+"%"}
+
+function load(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){s=null}
+  var src=s||D;
+  F.forEach(function(k){$(k).value=(src[k]!==undefined?src[k]:D[k])});
+  $("analyst").value=src.analyst||"";
+}
+function save(){
+  var o={};F.forEach(function(k){o[k]=$(k).value});o.analyst=$("analyst").value;
+  try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+
+function calc(req,g){
+  var c={req:req};
+  c.vet=req*(1-g.decl/100);
+  c.dec=req*g.decl/100;
+  c.lv=c.dec*g.leave/100;
+  c.hMo=c.vet*g.hrs*g.rate;
+  c.hYr=c.hMo*12;
+  c.fYr1=g.ticket*g.fee/100;
+  c.step=c.lv*c.fYr1/12;
+  c.fYr=c.step*78;
+  c.tot=c.hYr+c.fYr;
+  c.m12=c.hMo+12*c.step;
+  return c;
+}
+function paths(c,g){
+  var o={};
+  o.N=c.vet; o.dead=c.vet*g.die/100; o.close=o.N-o.dead;
+  o.readCost=g.read*g.rate;
+  o.shareAmt=g.share/100*g.ticket*g.fee/100;
+  o.firmMo=o.N*(g.firm+o.readCost);
+  o.memoMo=o.N*(g.memo+o.readCost)+o.close*o.shareAmt;
+  o.diyMo=o.N*g.hrs*g.rate;
+  return o;
+}
+function row(i,l,f,r){return '<div class="row"><div class="n">'+i+'</div><div class="l">'+l+'</div><div class="f">'+f+'</div><div class="r">'+r+'</div></div>'}
+function prow(l,f,r){return '<div class="row"><div class="l">'+l+'</div><div class="r">'+r+'</div><div class="f">'+f+'</div></div>'}
+
+function render(){
+  var g={};F.forEach(function(k){g[k]=v(k)});
+  var c=calc(g.req,g), b=calc(g.req*0.5,g), gd=calc(g.req*1.5,g);
+
+  // Plate 2 rows
+  var h="";
+  h+=row("01","Requests you vet yourself",n(g.req)+" × (1 − "+p(g.decl)+") = "+n(c.vet),n(c.vet)+" / month");
+  h+=row("02","Your hours",n(c.vet)+" × "+n(g.hrs)+" h × "+m(g.rate)+" = "+m(c.hMo)+" / month; × 12",m(c.hYr)+" / year");
+  h+=row("03","Requests declined unvetted",n(g.req)+" × "+p(g.decl)+" = "+n(c.dec)+"; money leaves: "+n(c.dec)+" × "+p(g.leave)+" = "+n(c.lv),n(c.lv)+" deals / month");
+  h+=row("04","Fee lost per departing deal",m(g.ticket)+" × "+p(g.fee)+" = "+m(c.fYr1)+" / year; "+n(c.lv)+" × "+m(c.fYr1)+" ÷ 12",m(c.step)+" / month, per month's departures");
+  h+=row("05","Lost fees, stacking","month m loses m × "+m(c.step)+"; year: "+m(c.step)+" × (1+2+…+12) = "+m(c.step)+" × 78",m(c.fYr)+" / year");
+  $("rows").innerHTML=h;
+  $("totalF").textContent="Row 02 + row 05 = "+m(c.hYr)+" + "+m(c.fYr);
+  $("totalR").textContent=m(c.tot);
+  $("runrate").textContent="By month 12 the problem runs at "+m(c.m12)+" a month: "+m(c.hMo)+" in hours plus 12 × "+m(c.step)+" in lost fees. It keeps running after month 12.";
+
+  var t='<thead><tr><th>Month</th><th>Deals gone so far</th><th>Lost fees this month</th><th>Your hours this month</th><th>Running total</th></tr></thead><tbody>',run=0;
+  for(var i=1;i<=12;i++){var lf=i*c.step;run+=lf+c.hMo;t+='<tr><td>'+i+'</td><td>'+n(i*c.lv)+'</td><td>'+i+' × '+m(c.step)+' = '+m(lf)+'</td><td>'+m(c.hMo)+'</td><td>'+m(run)+'</td></tr>'}
+  $("months").innerHTML=t+'</tbody>';
+
+  function crow(l,f){return '<tr><td>'+l+'</td><td>'+f(b)+'</td><td>'+f(c)+'</td><td>'+f(gd)+'</td></tr>'}
+  var ct='<thead><tr><th></th><th>Bad case: volume halves</th><th>Base: your figures</th><th>Good case: volume × 1.5</th></tr></thead><tbody>';
+  ct+=crow("Requests / month",function(x){return n(x.req)});
+  ct+=crow("Average ticket",function(){return mm(g.ticket)});
+  ct+=crow("Money that leaves",function(){return p(g.leave)});
+  ct+=crow("Hours, year",function(x){return n(x.vet)+"×"+n(g.hrs)+"h×"+m(g.rate)+"×12 = "+m(x.hYr)});
+  ct+=crow("Lost fees, year",function(x){return m(x.step)+" × 78 = "+m(x.fYr)});
+  ct+=crow("<b>Year total</b>",function(x){return "<b>"+m(x.tot)+"</b>"});
+  $("cases").innerHTML=ct+'</tbody>';
+  $("v2").innerHTML="In the bad case, volume halves to <b>"+n(b.req)+"</b> requests a month. The year cost is still <b>"+m(b.tot)+"</b>. The hours row alone is <b>"+m(b.hYr)+"</b>. With money that leaves set to 0, the year cost is <b>"+m(b.hYr)+"</b>.";
+
+  // Plate 3
+  var P=paths(c,g), PB=paths(b,g), PG=paths(gd,g);
+  var A='<h3>Outside firm, '+m(g.firm)+' flat</h3>';
+  A+=prow("Per month, base",n(P.N)+" × ("+m(g.firm)+" + "+n(g.read)+" h × "+m(g.rate)+")",m(P.firmMo));
+  A+=prow("Deal dies",m(g.firm)+" + "+m(P.readCost),m(g.firm+P.readCost));
+  A+=prow("Deal slips "+n(g.slip)+" months",m(g.firm)+" paid at start. The slip changes nothing.",m(g.firm)+" at start");
+  A+=prow("Bad case, per month",n(PB.N)+" × "+m(g.firm+P.readCost),m(PB.firmMo));
+  $("pathA").innerHTML=A;
+  var B='<h3>Signed memo, '+m(g.memo)+' + '+p(g.share)+' of first-year fee on close</h3>';
+  B+=prow("Share if it closes",p(g.share)+" × "+m(g.ticket)+" × "+p(g.fee),m(P.shareAmt));
+  B+=prow("Per month, base",n(P.N)+" × ("+m(g.memo)+" + "+m(P.readCost)+") + "+n(P.close)+" closed × "+m(P.shareAmt),m(P.memoMo));
+  B+=prow("Deal dies",m(g.memo)+" + "+m(P.readCost)+". No share.",m(g.memo+P.readCost));
+  B+=prow("Deal slips "+n(g.slip)+" months",m(g.memo)+" at start. "+m(P.shareAmt)+" paid at close, month "+n(g.slip+1)+". Same amount.",m(g.memo)+" at start");
+  B+=prow("Bad case, per month",n(PB.N)+" × "+m(g.memo+P.readCost)+" + "+n(PB.close)+" × "+m(P.shareAmt),m(PB.memoMo));
+  B+='<div class="sign"><label for="analyst"><b>Reviewing analyst who signs every memo</b></label><input id="analyst" type="text" placeholder="Name, credential"><div class="small">Ask for the name and credential before you pay. Your client sees this line.</div></div>';
+  var keep=$("analyst")?$("analyst").value:"";
+  $("pathB").innerHTML=B; $("analyst").value=keep; $("analyst").addEventListener("input",save);
+
+  var at='<thead><tr><th>Per vetted deal</th><th>Who does the reading</th><th>Base month</th><th>Bad case month</th></tr></thead><tbody>';
+  at+='<tr><td>Today, yourself: '+n(g.hrs)+' h × '+m(g.rate)+' = '+m(g.hrs*g.rate)+'. No written memo.</td><td>You</td><td>'+m(P.diyMo)+'</td><td>'+m(PB.diyMo)+'</td></tr>';
+  at+='<tr><td>Without a software pass: '+m(g.firm)+' + '+m(P.readCost)+' = '+m(g.firm+P.readCost)+'</td><td>Outside firm by hand, then you</td><td>'+m(P.firmMo)+'</td><td>'+m(PB.firmMo)+'</td></tr>';
+  at+='<tr><td>With a software (AI) pass: '+m(g.memo)+' + '+m(P.readCost)+' = '+m(g.memo+P.readCost)+' + share on close</td><td>Software reads, analyst checks and signs, then you</td><td>'+m(P.memoMo)+'</td><td>'+m(PB.memoMo)+'</td></tr>';
+  at+='<tr><td>Your hours back vs today</td><td>'+n(g.hrs)+' h → '+n(g.read)+' h</td><td>'+n(P.N*(g.hrs-g.read))+' h</td><td>'+n(PB.N*(g.hrs-g.read))+' h</td></tr>';
+  $("ai").innerHTML=at+'</tbody>';
+
+  function pr(l,f){return '<tr><td>'+l+'</td><td>'+f(PB,b)+'</td><td>'+f(P,c)+'</td><td>'+f(PG,gd)+'</td></tr>'}
+  var pt='<thead><tr><th></th><th>Bad: volume halves</th><th>Base</th><th>Good: volume × 1.5</th></tr></thead><tbody>';
+  pt+=pr("Deals vetted / month",function(x){return n(x.N)});
+  pt+=pr("Deals that die",function(x){return n(x.dead)+" ("+p(g.die)+")"});
+  pt+=pr("Outside firm",function(x){return m(x.firmMo)});
+  pt+=pr("Signed memo",function(x){return m(x.memoMo)});
+  pt+=pr("<b>Difference</b>",function(x){return "<b>"+m(x.firmMo-x.memoMo)+"</b>"});
+  pt+=pr("Dead deals alone",function(x){return n(x.dead)+" × "+m(g.firm-g.memo)+" = "+m(x.dead*(g.firm-g.memo))});
+  $("pcases").innerHTML=pt+'</tbody>';
+
+  var sf=g.share/100*g.fee/100, gap=g.firm-g.memo;
+  var tDeal=sf>0?gap/sf:Infinity;
+  var closeShare=1-g.die/100;
+  var tMo=(sf>0&&closeShare>0)?gap/(closeShare*sf):Infinity;
+  var holds=PB.memoMo<=PB.firmMo;
+  var vt;
+  if(gap<=0){
+    vt="<b>Does not hold.</b> Safer setting: the memo fee must be below the outside firm's flat fee. Enter a memo fee under <b>"+m(g.firm)+"</b>, or use the outside firm.";
+  }else if(holds){
+    vt="<b>Holds in the bad case.</b> At "+n(PB.N)+" vetted deals a month, the memo path costs <b>"+m(PB.memoMo)+"</b> against <b>"+m(PB.firmMo)+"</b>. A dead deal costs <b>"+m(g.memo)+"</b> against <b>"+m(g.firm)+"</b>. How far you can push: one closed deal stays cheaper on the memo path up to an average ticket of <b>"+(isFinite(tDeal)?mm(tDeal):"any size")+"</b>"+"; counting dead deals at "+p(g.die)+", the month stays cheaper up to <b>"+(isFinite(tMo)?mm(tMo):"any size")+"</b>. Your ticket: <b>"+mm(g.ticket)+"</b>.";
+  }else{
+    var safeShare=(closeShare>0&&g.ticket>0)?gap/(closeShare*g.ticket*g.fee/100)*100:0;
+    vt="<b>Does not hold.</b> Safer setting first: keep the success share at or below <b>"+p(Math.max(0,Math.floor(safeShare*10)/10))+"</b>, or use the outside firm for tickets above <b>"+(isFinite(tMo)?mm(tMo):"—")+"</b>. In the bad case the memo path costs <b>"+m(PB.memoMo)+"</b> against <b>"+m(PB.firmMo)+"</b>.";
+  }
+  $("v3").innerHTML=vt;
+}
+
+load();
+F.forEach(function(k){$(k).addEventListener("input",function(){render();save()})});
+$("reset").addEventListener("click",function(){F.forEach(function(k){$(k).value=D[k]});$("analyst").value="";render();save()});
+$("clear").addEventListener("click",function(){F.forEach(function(k){$(k).value=""});$("analyst").value="";render();save()});
+$("print").addEventListener("click",function(){window.print()});
+render();
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.analyst)$("analyst").value=s.analyst}catch(e){}
+})();
+</script>
+</body>
+</html>
