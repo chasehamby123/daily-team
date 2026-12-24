@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Six O'Clock Cue Sheet: what last month's after-hours calls cost you</title>
+<style>
+  :root{
+    --paper:#f6f1e7; --leaf:#fffdf8; --ink:#1d1b18; --soft:#5a534a;
+    --amber:#b8620f; --amberbg:#fbe8cf; --struck:#8a3b2a; --rule:#cfc4b2; --stage:#22201c;
+  }
+  *{box-sizing:border-box}
+  html{font-size:20px}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:20px;line-height:1.45}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 18px 40px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+  .cue{font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:0}
+  h1{font-size:40px;line-height:1.1;margin:6px 0 8px}
+  h2{font-size:28px;margin:34px 0 10px;border-top:1px solid var(--rule);padding-top:20px}
+  h3{font-size:22px;margin:0 0 8px}
+  p{margin:0 0 10px}
+  .lede{font-size:22px;color:var(--soft);max-width:44em}
+  .small{font-size:18px;color:var(--soft)}
+  .q{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  .q label{display:block;font-size:20px;font-weight:600;margin-bottom:6px}
+  .q .hint{font-size:18px;color:var(--soft);font-weight:400}
+  input[type=number]{width:100%;font:inherit;font-size:24px;padding:10px 12px;border:2px solid var(--ink);
+    background:var(--leaf);color:var(--ink);border-radius:4px;font-variant-numeric:tabular-nums}
+  input:focus{outline:3px solid var(--amber);outline-offset:2px}
+  .total{background:var(--stage);color:#f8efe0;border-radius:6px;padding:20px 20px 16px;margin:8px 0 6px}
+  .total .big{font-size:48px;font-weight:800;line-height:1.05;color:#ffc477;font-variant-numeric:tabular-nums}
+  .total p{font-size:20px}
+  .total .floor{font-size:20px;color:#f8efe0;border-top:1px solid #4a453d;padding-top:10px;margin-top:10px}
+  .row-btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  button{font:inherit;font-size:20px;padding:10px 16px;border:2px solid var(--ink);background:var(--leaf);
+    color:var(--ink);border-radius:4px;cursor:pointer}
+  button[aria-pressed=true]{background:var(--struck);color:#fff;border-color:var(--struck)}
+  .napkin{border:2px dashed var(--ink);padding:12px 14px;background:var(--leaf);margin:14px 0;font-size:20px}
+
+  /* the spread */
+  .spread{display:grid;grid-template-columns:1fr 96px 1fr;background:var(--leaf);border:2px solid var(--ink);border-radius:4px}
+  .spread .hd{padding:12px;font-weight:700;font-size:20px;border-bottom:2px solid var(--ink)}
+  .spread .hd span{display:block;font-weight:400;font-size:18px;color:var(--soft)}
+  .gut{border-left:2px solid var(--ink);border-right:2px solid var(--ink);background:var(--paper);
+    text-align:center;font-size:18px;padding:8px 4px;display:flex;align-items:center;justify-content:center;
+    color:var(--struck);font-weight:700;font-variant-numeric:tabular-nums;word-break:break-word}
+  .gut.hdg{color:var(--ink);background:var(--amberbg);border-bottom:2px solid var(--ink);flex-direction:column}
+  .cell{padding:10px 12px;border-bottom:1px solid var(--rule);font-size:20px}
+  .cell b{font-size:18px;color:var(--amber);margin-right:6px}
+  .cell.gone{background:repeating-linear-gradient(135deg,transparent 0 10px,#efe6d6 10px 12px)}
+  .cell.gone s{color:var(--struck)}
+  .tag{display:inline-block;font-size:18px;font-weight:700;padding:1px 8px;border-radius:3px;margin-top:4px}
+  .tag.auto{background:var(--ink);color:#fff}
+  .tag.you{background:var(--amber);color:#fff}
+  .tag.cut{border:2px solid var(--struck);color:var(--struck)}
+  .last .cell,.last .gut{border-bottom:0}
+  .rowwrap{display:contents}
+  .gut.note{font-weight:600;font-size:18px;line-height:1.25}
+
+  table{width:100%;border-collapse:collapse;background:var(--leaf);font-variant-numeric:tabular-nums}
+  th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;font-size:20px;vertical-align:top}
+  th{background:var(--amberbg);font-size:20px}
+  td.num{text-align:right;white-space:nowrap}
+  th.bad{background:#f1d6cf} th.good{background:#dfe9d3}
+  .scroll{overflow-x:auto}
+  .verdict{border-left:6px solid var(--amber);padding:10px 14px;background:var(--leaf);margin:12px 0;font-size:20px}
+  .verdict.fail{border-color:var(--struck)}
+  ol.assume{padding-left:28px;margin:10px 0}
+  ol.assume li{margin-bottom:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:18px;background:var(--leaf);
+    border:1px solid var(--rule);padding:12px;white-space:pre-wrap;line-height:1.5}
+  details{margin:12px 0;background:var(--leaf);border:1px solid var(--rule);padding:10px 14px}
+  summary{cursor:pointer;font-weight:700;font-size:20px}
+  footer{margin-top:40px;border-top:3px solid var(--ink);padding-top:14px;font-size:18px;color:var(--soft)}
+  footer p{font-size:18px}
+
+  @media (max-width:640px){
+    h1{font-size:32px}
+    .q,.grid2{grid-template-columns:1fr}
+    .spread{grid-template-columns:1fr 64px 1fr}
+    .cell{padding:8px;font-size:18px}
+    .total .big{font-size:48px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .big{transition:color .3s}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    body{background:#fff}
+    .row-btns,.noprint{display:none}
+    .total{background:#fff;color:#000;border:2px solid #000}
+    .total .big{color:#000}
+    .total p,.total .floor{color:#000}
+    details{display:block}
+    details>*{display:block}
+    .spread,table{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="cue">Cue sheet, after 6:00 PM</p>
+  <h1>The Six O'Clock Cue Sheet</h1>
+  <p class="lede">Your after-hours call steps today, next to the same steps with three removed and four answered for you. Two numbers from last month. The page does the rest.</p>
+</header>
+
+<section aria-labelledby="qh">
+  <h2 id="qh" style="border-top:0;padding-top:0;margin-top:0">Last month's phone</h2>
+  <div class="q">
+    <div>
+      <label for="calls">After-hours calls you missed last month<br><span class="hint">Count the voicemails and the hang-ups after 6 PM.</span></label>
+      <input id="calls" type="number" min="0" step="1" inputmode="numeric">
+    </div>
+    <div>
+      <label for="value">What one job is worth to you, in $<br><span class="hint">Example: a water heater callout at $340.</span></label>
+      <input id="value" type="number" min="0" step="1" inputmode="numeric">
+    </div>
+  </div>
+
+  <div class="total" aria-live="polite">
+    <p id="caseLabel">Base case</p>
+    <div class="big" id="monthTotal">$0</div>
+    <p id="monthLine">walked out last month.</p>
+    <p id="yearLine"></p>
+    <p class="floor" id="floorLine"></p>
+  </div>
+
+  <div class="row-btns">
+    <button id="badBtn" type="button" aria-pressed="false">Bad case: half the calls, 40% booked</button>
+    <button id="resetBtn" type="button">Reset to worked example</button>
+    <button id="clearBtn" type="button">Clear both</button>
+  </div>
+
+  <div class="napkin"><strong>On a napkin:</strong> call after 6 PM, answered on the first ring, problem and zip taken, booked into a slot you left open, summary texted to you, you confirm price and time.</div>
+</section>
+
+<section aria-labelledby="sh">
+  <h2 id="sh">Before and after, split at 6 PM</h2>
+  <p class="small">Struck cells are steps that go away. The gutter shows what each one costs you now.</p>
+  <div class="spread" id="spread" role="table" aria-label="Before and after steps">
+    <div class="hd" role="columnheader">Today<span>What you do now</span></div>
+    <div class="gut hdg" role="columnheader">6:00<br>PM</div>
+    <div class="hd" role="columnheader">After<span>Works on the phone you already have. Forward it after 6 PM.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="ch">
+  <h2 id="ch">Three cases, side by side</h2>
+  <div class="scroll"><table id="cases"></table></div>
+  <div class="verdict" id="verdict"></div>
+</section>
+
+<section aria-labelledby="ah">
+  <h2 id="ah">With and without the answering step</h2>
+  <p class="small">The four "answered for you" steps can run on AI. A person still reviews two things: the summary text each morning, and step 9, price and time. No price gets quoted to a caller until you confirm it.</p>
+  <div class="scroll"><table id="ai"></table></div>
+</section>
+
+<section aria-labelledby="fh">
+  <h2 id="fh">Two fee shapes, same inputs</h2>
+  <p class="small">Usual path: a flat monthly fee. Shortcut: a fee only on jobs that book. Put in any quote you have. The figures below are examples for the math, not an offer.</p>
+  <div class="grid2 q noprint" style="margin-top:8px">
+    <div><label for="flat">Flat fee, $ a month</label><input id="flat" type="number" min="0" step="1"></div>
+    <div><label for="per">Per booked job, $</label><input id="per" type="number" min="0" step="1"></div>
+  </div>
+  <div class="scroll"><table id="fees"></table></div>
+</section>
+
+<section aria-labelledby="xh">
+  <h2 id="xh">Assumptions, checked one by one</h2>
+  <ol class="assume">
+    <li>The calls you counted came after 6 PM, when the shop is closed.</li>
+    <li>Nobody picked up. Each one went to voicemail or rang out.</li>
+    <li>Of those callers, a share would have booked if answered. Set below.</li>
+    <li>The job value is yours, entered above.</li>
+    <li>Setup is call forwarding on the phone you have. No new app.</li>
+    <li>A share of lost callers are regulars. Each costs at least one more job next year. This is <strong>the floor</strong>, not the whole loss.</li>
+  </ol>
+  <div class="grid2 q noprint">
+    <div><label for="rate">Share that would have booked, %</label><input id="rate" type="number" min="0" max="100" step="1"></div>
+    <div><label for="reg">Share that are regulars, %</label><input id="reg" type="number" min="0" max="100" step="1"></div>
+  </div>
+  <p class="small">Call forwarding, recording, and text-message consent rules differ by state and carrier. Check yours before you turn it on.</p>
+  <details open>
+    <summary>Formula</summary>
+    <div class="formula" id="formula"></div>
+  </details>
+</section>
+
+<footer>
+  <p><strong>Credits.</strong> Lighting designer: two inputs, the side-by-side columns, the 48 px total, the 18 px floor, the assumptions list. Bookbinder: one spread split at 6 PM, blank cells with their cost in the gutter, "next time, they call someone else first." Home services owner: last month as the input, the forwarding line, the napkin. Janus: the 6 PM threshold, the two fee shapes, the regulars figure labelled as the floor.</p>
+  <p>Published by VoxxyAI.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var DEF={calls:12,value:340,rate:60,reg:25,flat:199,per:25};
+  var KEY="sixoclock-cuesheet-v1";
+  var s=Object.assign({},DEF), bad=false;
+  try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in DEF){ if(o && k in o) s[k]=o[k]; }}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+
+  var ids=["calls","value","rate","reg","flat","per"];
+  function num(v){var n=parseFloat(v);return isFinite(n)&&n>=0?n:0;}
+  function $(i){return document.getElementById(i);}
+  function money(n){var neg=n<0;n=Math.round(Math.abs(n));return (neg?"-$":"$")+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+  function one(n){return (Math.round(n*10)/10).toString();}
+
+  var VM_MIN_DAY=20, DAYS=30, REVIEW_MIN=3, SUMMARY_MIN=1;
+
+  function calc(c){
+    var jobs=c.calls*c.rate/100;
+    var month=jobs*c.value;
+    var regs=jobs*s.reg/100;
+    return {c:c,jobs:jobs,month:month,year:month*12,floor:regs*12*c.value,regsYear:regs*12,
+      flatNet:month-s.flat, perNet:month-jobs*s.per, perFee:jobs*s.per};
+  }
+  function cases(){
+    var b={name:"Bad",calls:s.calls/2,rate:40,value:s.value};
+    var m={name:"Base",calls:s.calls,rate:s.rate,value:s.value};
+    var g={name:"Good",calls:s.calls*1.5,rate:Math.min(s.rate+15,90),value:s.value};
+    return [calc(b),calc(m),calc(g)];
+  }
+
+  var rows=[
+    {q:1,b:"Phone rings after 6 PM.",a:"Phone rings after 6 PM. Forwarded.",t:"keep"},
+    {q:2,b:"It rings out.",a:"Answered on the first ring.",t:"auto"},
+    {q:3,b:"Caller leaves a voicemail, or hangs up.",a:"Asks the problem, the address, the zip code.",t:"auto"},
+    {q:4,b:"Voicemail light waits all night.",a:"Checks the zip is in your area. Books only into slots you left open.",t:"auto"},
+    {q:5,b:"You play voicemails at 6 AM.",a:"",t:"cut",g:"time"},
+    {q:6,b:"You write down name, address, problem.",a:"Texts you the summary.",t:"auto"},
+    {q:7,b:"You call back at 7 AM.",a:"",t:"cut",g:"money"},
+    {q:8,b:"No answer. Another truck is in their driveway.",a:"",t:"cut",g:"note"},
+    {q:9,b:"You confirm price and time, if they are still there.",a:"You confirm price and time.",t:"you"}
+  ];
+
+  function drawSpread(r){
+    var sp=$("spread");
+    while(sp.children.length>3) sp.removeChild(sp.lastChild);
+    rows.forEach(function(x,i){
+      var last=i===rows.length-1?" style=\"border-bottom:0\"":"";
+      var left=document.createElement("div");
+      left.className="cell"+(x.t==="cut"?" gone":""); left.setAttribute("role","cell");
+      if(last) left.style.borderBottom="0";
+      left.innerHTML="<b>Q"+x.q+"</b>"+(x.t==="cut"?"<s>"+x.b+"</s><br><span class='tag cut'>removed</span>":x.b);
+      var gut=document.createElement("div"); gut.className="gut"; gut.setAttribute("role","cell");
+      if(last) gut.style.borderBottom="0";
+      if(x.g==="time") gut.textContent=(VM_MIN_DAY*DAYS/60)+" h a month";
+      else if(x.g==="money") gut.textContent=money(r.month)+" a month";
+      else if(x.g==="note"){gut.className="gut note";gut.textContent="next time, they call someone else first";}
+      var right=document.createElement("div");
+      right.className="cell"+(x.t==="cut"?" gone":""); right.setAttribute("role","cell");
+      if(last) right.style.borderBottom="0";
+      if(x.t==="cut") right.innerHTML="<span class='small'>Nothing here. This step is gone.</span>";
+      else if(x.t==="auto") right.innerHTML="<b>Q"+x.q+"</b>"+x.a+"<br><span class='tag auto'>answered for you</span>";
+      else if(x.t==="you") right.innerHTML="<b>Q"+x.q+"</b>"+x.a+"<br><span class='tag you'>you, by name</span>";
+      else right.innerHTML="<b>Q"+x.q+"</b>"+x.a;
+      sp.appendChild(left);sp.appendChild(gut);sp.appendChild(right);
+    });
+  }
+
+  function render(){
+    var cs=cases(), base=cs[1], bc=cs[0], gc=cs[2];
+    var r=bad?bc:base;
+    $("caseLabel").textContent=bad?"Bad case: "+one(bc.c.calls)+" calls, 40% booked":"Base case: "+one(base.c.calls)+" calls, "+one(base.c.rate)+"% booked";
+    $("monthTotal").textContent=money(r.month);
+    $("monthLine").textContent="walked out last month. That is "+one(r.jobs)+" jobs at "+money(s.value)+".";
+    $("yearLine").textContent="Run that for 12 months: "+money(r.year)+" a year.";
+    $("floorLine").textContent="Plus at least "+money(r.floor)+" a year from about "+one(r.regsYear)+" regulars who stop calling you first. This is the floor, set at "+one(s.reg)+"% regulars.";
+    $("badBtn").setAttribute("aria-pressed",bad?"true":"false");
+    drawSpread(r);
+
+    var h="<tr><th>Line</th><th class='bad'>Bad</th><th>Base</th><th class='good'>Good</th></tr>";
+    function row(l,f){h+="<tr><td>"+l+"</td>"+cs.map(function(c){return "<td class='num'>"+f(c)+"</td>";}).join("")+"</tr>";}
+    row("Missed calls a month",function(c){return one(c.c.calls);});
+    row("Share that would book",function(c){return one(c.c.rate)+"%";});
+    row("Job value",function(c){return money(c.c.value);});
+    row("Jobs lost a month",function(c){return one(c.jobs);});
+    row("Lost a month",function(c){return money(c.month);});
+    row("Lost over 12 months",function(c){return money(c.year);});
+    row("Regulars, the floor, a year",function(c){return money(c.floor);});
+    row("Net after flat fee, a month",function(c){return money(c.flatNet);});
+    row("Net after per-job fee, a month",function(c){return money(c.perNet);});
+    $("cases").innerHTML=h;
+
+    var v=$("verdict");
+    var flatOk=bc.flatNet>=0, perOk=bc.perNet>=0;
+    var breakCalls=s.value>0?s.flat/(s.value*0.4):Infinity;
+    var breakValue=bc.c.calls>0?s.flat/(bc.c.calls*0.4):Infinity;
+    if(flatOk&&perOk){
+      v.className="verdict";
+      v.innerHTML="<strong>The plan survives the bad case.</strong> Flat fee nets "+money(bc.flatNet)+" a month. Per-job fee nets "+money(bc.perNet)+". "+
+        "At 40% booked, the flat fee stays above zero down to "+one(breakCalls)+" missed calls a month, or a job value of "+money(breakValue)+" at "+one(bc.c.calls)+" calls. "+
+        "The per-job fee stays above zero while a job is worth more than "+money(s.per)+", and costs $0 in a month with no bookings.";
+    } else {
+      v.className="verdict fail";
+      v.innerHTML="<strong>Safer setting first: per-job fee.</strong> It nets "+money(bc.perNet)+" in the bad case and costs $0 in a month with no bookings. "+
+        "<strong>The flat fee does not survive the bad case</strong>: it nets "+money(bc.flatNet)+". It needs at least "+one(breakCalls)+" missed calls a month at 40% booked.";
+    }
+
+    var vmH=VM_MIN_DAY*DAYS/60;
+    function aiRow(c){
+      var revMin=c.jobs*REVIEW_MIN+c.c.calls*SUMMARY_MIN;
+      return {lost:c.month,hNo:vmH,feeF:s.flat,feeP:c.perFee,hYes:revMin/60};
+    }
+    var A=aiRow(base),B=aiRow(bc);
+    var t="<tr><th>Per month</th><th>Without, base</th><th>With, base</th><th class='bad'>Without, bad</th><th class='bad'>With, bad</th></tr>";
+    t+="<tr><td>Jobs lost to the next truck</td><td class='num'>"+money(A.lost)+"</td><td class='num'>$0</td><td class='num'>"+money(B.lost)+"</td><td class='num'>$0</td></tr>";
+    t+="<tr><td>Fee, flat</td><td class='num'>$0</td><td class='num'>"+money(A.feeF)+"</td><td class='num'>$0</td><td class='num'>"+money(B.feeF)+"</td></tr>";
+    t+="<tr><td>Fee, per booked job</td><td class='num'>$0</td><td class='num'>"+money(A.feeP)+"</td><td class='num'>$0</td><td class='num'>"+money(B.feeP)+"</td></tr>";
+    t+="<tr><td>Your time on the phone</td><td class='num'>"+one(A.hNo)+" h</td><td class='num'>"+one(A.hYes)+" h</td><td class='num'>"+one(B.hNo)+" h</td><td class='num'>"+one(B.hYes)+" h</td></tr>";
+    t+="<tr><td>Reviewed by you</td><td>Every voicemail, every callback</td><td>Summary texts, step 9</td><td>Every voicemail, every callback</td><td>Summary texts, step 9</td></tr>";
+    $("ai").innerHTML=t;
+
+    var f="<tr><th>Same inputs</th><th>Flat, base</th><th class='bad'>Flat, bad</th><th>Per job, base</th><th class='bad'>Per job, bad</th></tr>";
+    f+="<tr><td>Money back</td><td class='num'>"+money(base.month)+"</td><td class='num'>"+money(bc.month)+"</td><td class='num'>"+money(base.month)+"</td><td class='num'>"+money(bc.month)+"</td></tr>";
+    f+="<tr><td>Fee</td><td class='num'>"+money(s.flat)+"</td><td class='num'>"+money(s.flat)+"</td><td class='num'>"+money(base.perFee)+"</td><td class='num'>"+money(bc.perFee)+"</td></tr>";
+    f+="<tr><td>Net a month</td><td class='num'>"+money(base.flatNet)+"</td><td class='num'>"+money(bc.flatNet)+"</td><td class='num'>"+money(base.perNet)+"</td><td class='num'>"+money(bc.perNet)+"</td></tr>";
+    f+="<tr><td>Net over 12 months</td><td class='num'>"+money(base.flatNet*12)+"</td><td class='num'>"+money(bc.flatNet*12)+"</td><td class='num'>"+money(base.perNet*12)+"</td><td class='num'>"+money(bc.perNet*12)+"</td></tr>";
+    f+="<tr><td>Month with no bookings</td><td class='num'>"+money(-s.flat)+"</td><td class='num'>"+money(-s.flat)+"</td><td class='num'>$0</td><td class='num'>$0</td></tr>";
+    $("fees").innerHTML=f;
+
+    $("formula").textContent=
+      "jobs lost     = missed calls x share booked\n"+
+      "              = "+one(r.c.calls)+" x "+one(r.c.rate)+"% = "+one(r.jobs)+"\n"+
+      "lost a month  = jobs lost x job value = "+one(r.jobs)+" x "+money(s.value)+" = "+money(r.month)+"\n"+
+      "lost a year   = lost a month x 12 = "+money(r.year)+"\n"+
+      "regulars floor= jobs lost x share regulars x 12 x job value\n"+
+      "              = "+one(r.jobs)+" x "+one(s.reg)+"% x 12 x "+money(s.value)+" = "+money(r.floor)+"\n"+
+      "flat net      = lost a month - flat fee = "+money(r.flatNet)+"\n"+
+      "per-job net   = lost a month - jobs lost x per-job fee = "+money(r.perNet)+"\n"+
+      "bad case      = half the calls, 40% booked\n"+
+      "good case     = 1.5x the calls, share booked + 15 points (max 90%)\n"+
+      "your time     = "+VM_MIN_DAY+" min a day x "+DAYS+" days without; "+REVIEW_MIN+" min per booked job + "+SUMMARY_MIN+" min per summary with";
+  }
+
+  function load(){ids.forEach(function(i){$(i).value=s[i];});}
+  ids.forEach(function(i){
+    $(i).addEventListener("input",function(e){s[i]=num(e.target.value);save();render();});
+  });
+  $("badBtn").addEventListener("click",function(){bad=!bad;render();});
+  $("resetBtn").addEventListener("click",function(){s=Object.assign({},DEF);bad=false;load();save();render();});
+  $("clearBtn").addEventListener("click",function(){s.calls=0;s.value=0;$("calls").value="";$("value").value="";save();render();$("calls").focus();});
+  load();render();
+})();
+</script>
+</body>
+</html>

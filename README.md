@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-23: Cut List in Three Plates
+### 2026-12-24: The Six O'Clock Cue Sheet
 
-<a href="days/2026-12-23/"><img src="days/2026-12-23/team.png" alt="Team for 2026-12-23: Furniture maker · Printmaker · Multi-family office adviser · Euclid" width="100%"></a>
+<a href="days/2026-12-24/"><img src="days/2026-12-24/team.png" alt="Team for 2026-12-24: Lighting designer · Bookbinder · Home services owner · Janus" width="100%"></a>
 
-**Task:** Cost-of-inaction calculator: the buyer's current volumes and rates give what the problem costs per month and per year, with each step of the sum shown.
+**Task:** Before-and-after map: today's process as a list of steps becomes a side-by-side view marking the steps that could be removed or automated.
 
-**Decision:** The page takes an adviser's monthly private deal requests and average ticket, applies five visible assumptions, and shows what unvetted deals cost per month and per year, one row at a time, then sets the usual diligence path beside a $4,...
+**Decision:** The page takes two numbers from a home services owner, shows his after-hours call steps today next to the same steps with three removed and four answered for him, and totals what last month's missed calls cost him, monthly and over a year.
 
-<a href="days/2026-12-23/"><img src="days/2026-12-23/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-24/"><img src="days/2026-12-24/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-23/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-24/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-24](days/2026-12-24/) | <a href="days/2026-12-24/"><img src="days/2026-12-24/artifact-1.png" alt="The Six O'Clock Cue Sheet" width="160"></a> | The Six O'Clock Cue Sheet | Lighting designer · Bookbinder · Home services owner · Janus |
 | [2026-12-23](days/2026-12-23/) | <a href="days/2026-12-23/"><img src="days/2026-12-23/artifact-1.png" alt="Cut List in Three Plates" width="160"></a> | Cut List in Three Plates | Furniture maker · Printmaker · Multi-family office adviser · Euclid |
 | [2026-12-22](days/2026-12-22/) | <a href="days/2026-12-22/"><img src="days/2026-12-22/artifact-1.png" alt="The Buyer's Chair, lettered as The Ledger Line" width="160"></a> | The Buyer's Chair, lettered as The Ledger Line | Sign painter · Costume designer · Owner preparing to sell · Leonardo da Vinci |
 | [2026-12-21](days/2026-12-21/) | <a href="days/2026-12-21/"><img src="days/2026-12-21/artifact-1.png" alt="The Rework Card" width="160"></a> | The Rework Card | Textile designer · Comic artist · Revenue cycle manager · Penelope |
 | [2026-12-20](days/2026-12-20/) | <a href="days/2026-12-20/"><img src="days/2026-12-20/artifact-1.png" alt="The Callback Clock" width="160"></a> | The Callback Clock | Librarian · Stonemason · Insurance agency owner · Phoenix |
 | [2026-12-19](days/2026-12-19/) | <a href="days/2026-12-19/"><img src="days/2026-12-19/artifact-1.png" alt="The Test Call Sheet" width="160"></a> | The Test Call Sheet | Locksmith · Cobbler · Clinic owner · Robinson Crusoe |
 | [2026-12-18](days/2026-12-18/) | <a href="days/2026-12-18/"><img src="days/2026-12-18/artifact-1.png" alt="repayment first" width="160"></a> | repayment first | Blacksmith · Packaging designer · Private credit fund manager · Entropy |
-| [2026-12-17](days/2026-12-17/) | <a href="days/2026-12-17/"><img src="days/2026-12-17/artifact-1.png" alt="Fit Before Fee" width="160"></a> | Fit Before Fee | Beekeeper · Clockmaker · Founder raising a growth round · Ebenezer Scrooge |
 
-[All 78 days](ARCHIVE.md)
+[All 79 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
