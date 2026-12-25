@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 79 days recorded.
+Every daily team and the asset it made, newest first. 80 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-25](days/2026-12-25/) | The Crossing Month | Radio producer · Creative coder · Retiring owner with no successor · Florence Nightingale | No more than five inputs. | [asset](days/2026-12-25/artifact-1.html) |
 | [2026-12-24](days/2026-12-24/) | The Six O'Clock Cue Sheet | Lighting designer · Bookbinder · Home services owner · Janus | All text at 18 px or larger. | [asset](days/2026-12-24/artifact-1.html) |
 | [2026-12-23](days/2026-12-23/) | Cut List in Three Plates | Furniture maker · Printmaker · Multi-family office adviser · Euclid | No animation. | [asset](days/2026-12-23/artifact-1.html) |
 | [2026-12-22](days/2026-12-22/) | The Buyer's Chair, lettered as The Ledger Line | Sign painter · Costume designer · Owner preparing to sell · Leonardo da Vinci | Three colors at most. | [asset](days/2026-12-22/artifact-1.html) |
