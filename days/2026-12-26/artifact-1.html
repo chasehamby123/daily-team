@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unlabelled Case: downside check for a teaser's add-backs</title>
+<style>
+:root{
+  --wall:#f2efe8;--paper:#fbfaf6;--ink:#1d1c1a;--mute:#6b675f;--grey:#9a968c;
+  --case:#e5e1d8;--line:#cfc9bd;--ox:#7b2b1e;--oxbg:#f4e3dc;--ok:#2d5a3d;--okbg:#e0ebe1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--wall)}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--sans);background:var(--wall)}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 48px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+h1{font-family:var(--serif);font-weight:normal;font-size:40px;line-height:1.1;margin:0 0 10px}
+h2{font-family:var(--serif);font-weight:normal;font-size:24px;margin:0 0 4px}
+.lede{font-size:18px;max-width:46em;margin:0 0 16px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 16px;max-width:46em}
+section{background:var(--paper);border:1px solid var(--line);padding:24px;margin:0 0 24px}
+.num{font-variant-numeric:tabular-nums}
+button{font:15px var(--sans);background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:8px 14px;cursor:pointer;border-radius:0}
+button:hover{background:var(--ink);color:var(--paper)}
+button.link{border:none;background:none;color:var(--ox);padding:4px 6px;text-decoration:underline}
+button.link:hover{background:none;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+#alerts{margin:0 0 24px}
+.alert{border-left:6px solid var(--ox);background:var(--oxbg);padding:12px 16px;margin:0 0 8px;font-size:15px}
+.alert.first{font-size:18px}
+.alert.note{border-left-color:var(--grey);background:var(--case)}
+.alert.error{border-left-color:var(--ox);background:#fff;border:2px solid var(--ox);border-left-width:6px}
+.alert b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+label{display:block;font-size:13px;color:var(--mute);margin:0 0 4px}
+input[type=number],input[type=text],select{font:16px var(--sans);width:100%;padding:8px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0}
+input:focus,select:focus,button:focus{outline:2px solid var(--ox);outline-offset:1px}
+.unit{font-size:12px;color:var(--grey)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.group{margin:0 0 20px}
+.group-title{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px;margin:0 0 12px}
+.tablewrap{overflow-x:auto;margin:0 0 12px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:normal}
+#abTable{min-width:720px}
+#abTable td{padding:6px}
+#abTable .amt{width:110px}
+#abTable .tag{width:140px}
+#abTable .sig{width:140px}
+#abTable .st{width:200px;font-size:13px}
+tr.ab-empty td{background:var(--case);color:var(--grey)}
+tr.ab-empty input,tr.ab-empty select{background:#eeebe4;color:var(--mute);border-style:dashed}
+tr.ab-out .st{color:var(--mute)}
+tr.ab-in .st{color:var(--ok)}
+.st-tag{display:inline-block;border:1px solid currentColor;padding:2px 6px;font-size:12px;line-height:1.3}
+.totals{font-size:15px;line-height:1.7}
+.totals .num{font-weight:600}
+.emptycase{border:2px dashed var(--line);padding:24px;text-align:center;color:var(--mute);background:var(--case)}
+#card{background:#fff;border:2px solid var(--ink)}
+.rec{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.path{border:1px solid var(--line);padding:16px;background:var(--paper);display:flex;flex-direction:column}
+.path .role{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.path .pname{font-family:var(--serif);font-size:20px;margin:2px 0 4px}
+.path .price{font-size:14px;color:var(--mute);margin:0 0 12px}
+.verdict{padding:8px 12px;margin:0 0 12px;font-size:15px}
+.verdict.yes{background:var(--okbg);border-left:5px solid var(--ok)}
+.verdict.no{background:var(--oxbg);border-left:5px solid var(--ox)}
+.safer{border:2px solid var(--ox);padding:10px 12px;margin:0 0 12px;font-size:15px;background:#fff}
+.safer b,.push b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.push{border:1px solid var(--ok);padding:10px 12px;margin:12px 0 0;font-size:14px;background:#fff}
+.push ul,.safer ul{margin:4px 0 0;padding-left:18px}
+.cases th,.cases td{padding:6px 8px;font-size:14px}
+.cases td.v{text-align:right}
+.cases tr.er td{font-weight:600;font-size:15px}
+.neg{color:var(--ox)}
+.worst{margin:12px 0 0}
+.worst .big{font-size:18px}
+.worst .small{font-size:14px;color:var(--grey)}
+.cap{display:inline-block;padding:3px 8px;font-size:13px;margin-top:8px;border:1px solid}
+.cap.yes{color:var(--ok)}
+.cap.no{color:var(--ox)}
+details{margin:8px 0 0;font-size:13px;color:var(--mute)}
+summary{cursor:pointer;color:var(--ox)}
+details .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--wall);padding:8px;margin-top:4px;white-space:pre-wrap;color:var(--ink)}
+.ending{border-top:2px solid var(--ink);margin-top:20px;padding-top:16px}
+.ending .lead{font-family:var(--serif);font-size:40px;line-height:1.15;margin:0 0 8px}
+.ending .rest{font-size:15px;color:var(--mute)}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ledger ul{list-style:none;margin:0;padding:0}
+.ledger li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ledger li .w{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.ledger li.struck span.t{text-decoration:line-through;color:var(--grey)}
+.ledger li.off span.t{color:var(--grey)}
+.ledger .auto{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:0 4px;margin-left:4px}
+.ledger-out{font-size:18px;margin:16px 0 8px}
+.open{font-size:14px;color:var(--mute);border-left:3px solid var(--grey);padding-left:10px}
+.ai td.v{text-align:right}
+.review{font-size:15px}
+.review ul{margin:4px 0 0;padding-left:20px}
+.qline{font-size:16px;line-height:1.8}
+.qline .big{font-size:24px;font-family:var(--serif)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:0 0 8px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+@media (max-width:720px){
+  h1{font-size:32px}
+  .paths,.ledger{grid-template-columns:1fr}
+  .ending .lead{font-size:30px}
+  section{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  button,.verdict{transition:background-color .15s}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+@media print{
+  html,body{background:#fff}
+  .controls,.noprint,button{display:none !important}
+  section{border:1px solid #999;break-inside:avoid;page-break-inside:avoid}
+  #card{border:2px solid #000}
+  .paths{grid-template-columns:1fr 1fr}
+  input,select{border:none;padding:0;background:none}
+  .wrap{padding:0}
+  details .f{background:#f2f2f2}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Downside check for a teaser's adjusted EBITDA</p>
+  <h1>The Unlabelled Case</h1>
+  <p class="lede">An add-back with no reason gets no number. Enter the teaser's figures. The page returns the worst case, the expected result, and whether the loss is capped, for paying at close and for an earnout, side by side.</p>
+  <div class="controls">
+    <button type="button" id="btnExample">Load worked example</button>
+    <button type="button" id="btnClear">Clear all</button>
+    <button type="button" id="btnPrint">Print card</button>
+    <button type="button" id="btnCopy">Copy card as text</button>
+    <span id="copyMsg" class="hint" aria-live="polite"></span>
+  </div>
+</header>
+
+<div id="alerts" aria-live="polite"></div>
+
+<section id="caseSec">
+  <h2>1. The case: what the teaser adds back</h2>
+  <p class="sub">Each row is one add-back the banker uses to lift reported EBITDA. A row with no reason stays on the wall in grey and counts as zero. A row shows as clean only when it has a reason, a one-time tag, and a named signer.</p>
+  <div class="grid group">
+    <div><label for="reported">Reported EBITDA <span class="unit">$M, last full year</span></label><input type="number" id="reported" step="0.01" min="0" data-k="reported"></div>
+  </div>
+  <div id="abWrap"></div>
+  <button type="button" id="btnAddRow" class="noprint">Add an add-back row</button>
+  <div class="totals" id="totals" style="margin-top:16px"></div>
+</section>
+
+<section>
+  <h2>2. Deal terms</h2>
+  <p class="sub">The same inputs feed both columns. Close odds differ because sellers take an earnout less often.</p>
+  <div class="group">
+    <div class="group-title">Price and gain</div>
+    <div class="grid">
+      <div><label for="multiple">Purchase multiple <span class="unit">x EBITDA</span></label><input type="number" id="multiple" step="0.1" min="0" data-k="multiple"></div>
+      <div><label for="gain">Gain if it closes and earnings hold <span class="unit">$M over the hold</span></label><input type="number" id="gain" step="0.1" data-k="gain"></div>
+    </div>
+  </div>
+  <div class="group">
+    <div class="group-title">Diligence spend, lost if the deal dies</div>
+    <div class="grid">
+      <div><label for="ai">AI read of the CIM <span class="unit">$k</span></label><input type="number" id="ai" step="1" min="0" data-k="ai"></div>
+      <div><label for="qoe">Quality of earnings report <span class="unit">$k</span></label><input type="number" id="qoe" step="1" min="0" data-k="qoe"></div>
+      <div><label for="legal">Legal diligence <span class="unit">$k</span></label><input type="number" id="legal" step="1" min="0" data-k="legal"></div>
+    </div>
+  </div>
+  <div class="group">
+    <div class="group-title">Odds and delay</div>
+    <div class="grid">
+      <div><label for="oddsPay">Close odds, pay at close <span class="unit">%</span></label><input type="number" id="oddsPay" step="1" min="0" max="100" data-k="oddsPay"></div>
+      <div><label for="oddsEarn">Close odds, earnout <span class="unit">%</span></label><input type="number" id="oddsEarn" step="1" min="0" max="100" data-k="oddsEarn"></div>
+      <div><label for="swing">Odds swing for bad and good cases <span class="unit">percentage points</span></label><input type="number" id="swing" step="1" min="0" max="50" data-k="swing"></div>
+      <div><label for="slip">Close slips in the bad case <span class="unit">months</span></label><input type="number" id="slip" step="1" min="0" data-k="slip"></div>
+      <div><label for="monthly">Deal-team time per month of slip <span class="unit">$k</span></label><input type="number" id="monthly" step="1" min="0" data-k="monthly"></div>
+    </div>
+  </div>
+  <p class="hint">Earnout terms, escrow and tax treatment depend on local law and your documents. Enter your own figures. This page is arithmetic, not investment, legal, or tax advice.</p>
+</section>
+
+<section id="card" aria-live="polite">
+  <h2>3. Result card</h2>
+  <div id="cardBody"></div>
+</section>
+
+<section>
+  <h2>4. Pre-screen ledger</h2>
+  <p class="sub">Reasons to pursue on the left, reasons to walk on the right. Weights are fixed on a 1 to 3 scale and cannot be changed here. Where a pursue line and a walk line weigh the same, both are struck out. What remains is the lean.</p>
+  <div class="ledger" id="ledger"></div>
+  <div class="ledger-out" id="ledgerOut"></div>
+  <p class="open">Open point from the principal: fixed weights stop anyone scoring a line down to keep a deal alive. A person still picks which manual lines apply. Lines marked auto come from the case table and cannot be ticked by hand.</p>
+</section>
+
+<section>
+  <h2>5. Where AI does part of the work</h2>
+  <p class="sub">An AI pass reads the CIM and tags each add-back as recurring, one-time, or unsupported. That lets you walk before paying for a QoE. Cost per deal, with and without it:</p>
+  <div class="grid group noprint-keep">
+    <div><label for="revHours">Associate review of the tags <span class="unit">hours per deal</span></label><input type="number" id="revHours" step="1" min="0" data-k="revHours"></div>
+    <div><label for="revRate">Associate cost <span class="unit">$ per hour</span></label><input type="number" id="revRate" step="10" min="0" data-k="revRate"></div>
+  </div>
+  <div class="tablewrap"><table class="ai" id="aiTable"></table></div>
+  <div id="aiFormula"></div>
+  <div class="review">
+    <p style="margin:12px 0 0"><b>A person still reviews:</b></p>
+    <ul>
+      <li>Every AI tag. A named associate signs it before the row can show as clean.</li>
+      <li>Any row with no reason. The AI does not write reasons on the banker's behalf.</li>
+      <li>The QoE scope, once the deal goes past the pre-screen.</li>
+      <li>The final price and the earnout terms, with counsel.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>6. How often this comes up</h2>
+  <p class="sub">Two questions. The gap above is one teaser. It repeats every quarter.</p>
+  <div class="grid group">
+    <div><label for="teasers">Teasers you screen per quarter <span class="unit">count</span></label><input type="number" id="teasers" step="1" min="0" data-k="teasers"></div>
+    <div><label for="dealSize">Typical deal size <span class="unit">$M enterprise value</span></label><input type="number" id="dealSize" step="1" min="0" data-k="dealSize"></div>
+  </div>
+  <div class="grid group">
+    <div><label for="flagShare">Assumption: share of teasers with unexplained add-backs above 15% <span class="unit">%</span></label><input type="number" id="flagShare" step="1" min="0" max="100" data-k="flagShare"></div>
+  </div>
+  <div id="qualOut"></div>
+</section>
+
+<footer>
+  <p><b>Credits.</b> Museum curator: the grey case for unexplained add-backs, the 30% gap warning placed first, the two questions, and a card that prints and forwards as it is. Stand-up comedian: the worst-case line that closes the card, and a unit and formula on every figure. Private equity principal: the earnout column on the same inputs, with its lower close odds. Benjamin Franklin: the fixed-weight ledger, the struck pairs, and the bad-case numbers.</p>
+  <p>Published by OuterHaven Advisory.</p>
+  <p>All figures are user inputs and arithmetic on them. Nothing here is investment, legal, or tax advice. Inputs are saved in this browser only when storage is available.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var KEY='unlabelled-case-v1';
+var FIELDS=['reported','multiple','gain','ai','qoe','legal','oddsPay','oddsEarn','swing','slip','monthly','revHours','revRate','teasers','dealSize','flagShare'];
+var EXAMPLE={
+  reported:3.8,multiple:7,gain:9,ai:8,qoe:160,legal:260,oddsPay:35,oddsEarn:25,swing:10,slip:6,monthly:15,
+  revHours:6,revRate:150,teasers:150,dealSize:35,flagShare:25,
+  rows:[
+    {amt:300,reason:'Family members on payroll, leaving at sale',tag:'onetime',signer:'R. Okafor'},
+    {amt:330,reason:'Single lawsuit settled in 2025',tag:'onetime',signer:'R. Okafor'},
+    {amt:220,reason:'Strategy consulting project (booked three years running)',tag:'recurring',signer:'R. Okafor'},
+    {amt:200,reason:'',tag:'unsupported',signer:''},
+    {amt:150,reason:'Rebrand launch costs',tag:'recurring',signer:'R. Okafor'}
+  ],
+  ledger:{p2:false,p3:true,p4:true,p5:true,c3:false,c4:false,c5:false}
+};
+var LEDGER={
+  pros:[
+    {id:'p1',t:'Add-back gap under 15% of reported EBITDA',w:3,auto:true},
+    {id:'p2',t:'Top customer under 20% of revenue',w:2},
+    {id:'p3',t:'Revenue repeats year to year (contracts or subscriptions)',w:2},
+    {id:'p4',t:'Seller open to an earnout',w:1},
+    {id:'p5',t:'Fits the fund thesis',w:1}
+  ],
+  cons:[
+    {id:'c1',t:'Unexplained add-backs above 15% of the add-back total',w:3,auto:true},
+    {id:'c2',t:'At least one add-back tagged recurring',w:2,auto:true},
+    {id:'c3',t:'Top customer above 30% of revenue',w:2},
+    {id:'c4',t:'Banker will not share monthly figures',w:1},
+    {id:'c5',t:'Founder leaves at close',w:1}
+  ]
+};
+var state={rows:[],ledger:{}};
+
+function $(id){return document.getElementById(id);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function save(){
+  try{
+    var o={rows:state.rows,ledger:state.ledger};
+    FIELDS.forEach(function(k){o[k]=$(k).value;});
+    localStorage.setItem(KEY,JSON.stringify(o));
+  }catch(e){}
+}
+function load(){
+  try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){}
+  return null;
+}
+function apply(o){
+  FIELDS.forEach(function(k){$(k).value=(o[k]===undefined||o[k]===null)?'':o[k];});
+  state.rows=clone(o.rows||[]);
+  state.ledger=clone(o.ledger||{});
+  renderRows();
+  update();
+}
+function num(k){var v=String($(k).value).trim();if(v==='')return NaN;var n=parseFloat(v);return isFinite(n)?n:NaN;}
+function z(x){return isFinite(x)?x:0;}
+function money(m){
+  if(!isFinite(m))return '\u2013';
+  var a=Math.abs(m),s=m<0?'\u2212':'';
+  if(a>=1)return s+'$'+a.toFixed(2)+'M';
+  var k=a*1000;
+  if(k<10&&k>0&&Math.round(k)!==k)return s+'$'+k.toFixed(1)+'k';
+  return s+'$'+Math.round(k).toLocaleString('en-US')+'k';
+}
+function pct(x){return isFinite(x)?(x*100).toFixed(1)+'%':'\u2013';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+
+/* ---------- add-back table ---------- */
+function rowStatus(r){
+  var reason=(r.reason||'').trim(),sig=(r.signer||'').trim();
+  if(!reason)return{cls:'ab-empty',txt:'No explanation given. Not counted.',counted:false};
+  if(r.tag==='unsupported')return{cls:'ab-out',txt:'Tagged unsupported. Not counted.',counted:false};
+  if(r.tag==='recurring')return{cls:'ab-out',txt:'Shows up every year. Not counted.',counted:false};
+  if(!sig)return{cls:'ab-out',txt:'One-time, unsigned. Not counted yet.',counted:false};
+  return{cls:'ab-in',txt:'Counted. Signed by '+sig+'.',counted:true};
+}
+function renderRows(){
+  var w=$('abWrap');
+  if(!state.rows.length){
+    w.innerHTML='<div class="emptycase">The case is empty. No add-backs entered, so reported and adjusted EBITDA match. Add a row for each item the banker adds back.</div>';
+    return;
+  }
+  var h='<div class="tablewrap"><table id="abTable"><thead><tr><th class="amt">Amount <span class="unit">$k</span></th><th>Reason given in the teaser</th><th class="tag">AI tag</th><th class="sig">Signed by</th><th class="st">Status</th><th class="noprint"><span class="unit">Row</span></th></tr></thead><tbody>';
+  state.rows.forEach(function(r,i){
+    var st=rowStatus(r);
+    h+='<tr class="'+st.cls+'" data-i="'+i+'">'+
+      '<td><input type="number" step="1" min="0" aria-label="Amount in thousands of dollars, row '+(i+1)+'" data-f="amt" value="'+esc(r.amt===undefined?'':r.amt)+'"></td>'+
+      '<td><input type="text" aria-label="Reason, row '+(i+1)+'" placeholder="No reason given" data-f="reason" value="'+esc(r.reason||'')+'"></td>'+
+      '<td><select aria-label="AI tag, row '+(i+1)+'" data-f="tag">'+
+        '<option value="onetime"'+(r.tag==='onetime'?' selected':'')+'>One-time</option>'+
+        '<option value="recurring"'+(r.tag==='recurring'?' selected':'')+'>Recurring</option>'+
+        '<option value="unsupported"'+(r.tag==='unsupported'?' selected':'')+'>Unsupported</option>'+
+      '</select></td>'+
+      '<td><input type="text" aria-label="Signer, row '+(i+1)+'" placeholder="Name" data-f="signer" value="'+esc(r.signer||'')+'"></td>'+
+      '<td class="st"><span class="st-tag">'+esc(st.txt)+'</span></td>'+
+      '<td class="noprint"><button type="button" class="link" data-del="'+i+'">Remove</button></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  w.innerHTML=h;
+}
+$('abWrap').addEventListener('input',function(e){
+  var t=e.target,tr=t.closest('tr');if(!tr||!t.dataset.f)return;
+  var i=+tr.dataset.i,f=t.dataset.f,r=state.rows[i];
+  r[f]=(f==='amt')?t.value:t.value;
+  var st=rowStatus(r);
+  tr.className=st.cls;
+  tr.querySelector('.st').innerHTML='<span class="st-tag">'+esc(st.txt)+'</span>';
+  update();
+});
+$('abWrap').addEventListener('change',function(e){if(e.target.tagName==='SELECT'){var ev=new Event('input',{bubbles:true});e.target.dispatchEvent(ev);}});
+$('abWrap').addEventListener('click',function(e){
+  var d=e.target.getAttribute('data-del');if(d===null)return;
+  state.rows.splice(+d,1);renderRows();update();
+});
+$('btnAddRow').addEventListener('click',function(){
+  state.rows.push({amt:'',reason:'',tag:'onetime',signer:''});renderRows();update();
+  var ins=$('abWrap').querySelectorAll('tr:last-child input');if(ins[0])ins[0].focus();
+});
+
+/* ---------- model ---------- */
+function compute(){
+  var S={};FIELDS.forEach(function(k){S[k]=num(k);});
+  var rows=state.rows.map(function(r){var a=parseFloat(r.amt);return{amt:isFinite(a)?a/1000:0,r:r,st:rowStatus(r)};});
+  var total=0,fail=0,unexpl=0,counted=0,noReason=0,unsigned=0,recurring=0;
+  rows.forEach(function(x){
+    total+=x.amt;
+    var reason=(x.r.reason||'').trim();
+    if(!reason||x.r.tag!=='onetime')fail+=x.amt;
+    if(!reason||x.r.tag==='unsupported')unexpl+=x.amt;
+    if(x.st.counted)counted+=x.amt;
+    if(!reason)noReason++;
+    if(!(x.r.signer||'').trim())unsigned++;
+    if(x.r.tag==='recurring')recurring++;
+  });
+  var m={S:S,total:total,fail:fail,unexpl:unexpl,counted:counted,noReason:noReason,unsigned:unsigned,recurring:recurring,nrows:rows.length};
+  m.missing=[];
+  if(!(S.reported>0))m.missing.push('reported EBITDA');
+  if(!(S.multiple>0))m.missing.push('purchase multiple');
+  if(!isFinite(S.gain))m.missing.push('gain if it closes');
+  if(!isFinite(S.oddsPay))m.missing.push('close odds, pay at close');
+  if(!isFinite(S.oddsEarn))m.missing.push('close odds, earnout');
+  m.ok=m.missing.length===0;
+  m.R=z(S.reported);m.adjusted=m.R+total;m.clean=m.R+counted;
+  m.gap=m.R>0?total/m.R:NaN;
+  m.fBase=total>0?fail/total:0;
+  m.unexplShare=total>0?unexpl/total:0;
+  if(!m.ok)return m;
+  var M=S.multiple,G=S.gain,D=(z(S.ai)+z(S.qoe)+z(S.legal))/1000;
+  var sw=z(S.swing)/100,slip=z(S.slip),mon=z(S.monthly)/1000;
+  m.D=D;m.M=M;m.G=G;m.mon=mon;m.slip=slip;
+  function path(key,odds,closeAB){
+    var o=clamp(odds/100,0,1);
+    var defs=[
+      {n:'Bad',o:clamp(o-sw,0,1),f:1,s:slip},
+      {n:'Base',o:o,f:m.fBase,s:Math.round(slip/2)},
+      {n:'Good',o:clamp(o+sw,0,1),f:m.fBase/2,s:0}
+    ];
+    defs.forEach(function(c){c.sc=c.s*mon;c.E=c.o*G-(1-c.o)*D-c.o*closeAB*M*c.f-c.sc;});
+    var scBad=slip*mon;
+    var p={key:key,closeAB:closeAB,cases:defs,o:o};
+    p.price=(m.R+closeAB)*M;
+    p.worstA=D+scBad;
+    p.overpay=closeAB*M;
+    p.worstB=closeAB*M+scBad;
+    p.worst=Math.max(p.worstA,p.worstB);
+    p.capped=closeAB*M<=D+1e-9;
+    p.bad=defs[0];
+    p.survives=p.capped&&p.bad.E>=0;
+    var ob=p.bad.o,net=G-closeAB*M;
+    p.oddsFloor=(net+D)>0?(D+scBad)/(net+D):NaN;
+    p.dMax=ob<1?(ob*net-scBad)/(1-ob):NaN;
+    p.gFloor=ob>0?((1-ob)*D+scBad)/ob+closeAB*M:NaN;
+    var capAB=D/M,expAB=ob>0?(ob*G-(1-ob)*D-scBad)/(ob*M):-1;
+    p.capAB=capAB;p.expAB=expAB;
+    p.saferAB=Math.max(0,Math.min(capAB,expAB));
+    p.oddsNeeded=(G-0*M+D)>0?(D+scBad)/(G+D):NaN;
+    return p;
+  }
+  m.pay=path('pay',S.oddsPay,total);
+  m.earn=path('earn',S.oddsEarn,0);
+  return m;
+}
+
+/* ---------- alerts ---------- */
+function renderAlerts(m){
+  var a=[];
+  if(!(m.S.reported>0))a.push('<div class="alert error first"><b>Error</b>Enter reported EBITDA. Nothing below is computed without it.</div>');
+  if(isFinite(m.gap)&&m.gap>0.30)a.push('<div class="alert first"><b>Gap warning</b>Adjusted EBITDA is '+pct(m.gap)+' above reported. The teaser adds '+money(m.total)+' to '+money(m.R)+'. Read every add-back below before any number further down.</div>');
+  if(m.noReason)a.push('<div class="alert"><b>Unlabelled</b>'+m.noReason+(m.noReason===1?' add-back has':' add-backs have')+' no reason. Shown in grey, counted as zero.</div>');
+  if(m.unsigned)a.push('<div class="alert note"><b>Unsigned</b>'+m.unsigned+(m.unsigned===1?' row has':' rows have')+' no signer. No row shows as clean until a named person signs its tag.</div>');
+  if(!m.nrows&&m.S.reported>0)a.push('<div class="alert note"><b>Empty case</b>No add-backs entered. Reported and adjusted match, so both columns give the same price.</div>');
+  if(m.missing.length&&m.S.reported>0)a.push('<div class="alert note"><b>Missing</b>Still needed for the result card: '+m.missing.join(', ')+'.</div>');
+  $('alerts').innerHTML=a.join('');
+  var t='';
+  if(m.R>0||m.nrows){
+    t='Reported <span class="num">'+money(m.R)+'</span> + add-backs claimed <span class="num">'+money(m.total)+'</span> = teaser adjusted <span class="num">'+money(m.adjusted)+'</span>.<br>'+
+      'Reported <span class="num">'+money(m.R)+'</span> + add-backs counted <span class="num">'+money(m.counted)+'</span> = clean <span class="num">'+money(m.clean)+'</span>.<br>'+
+      'Unexplained share of add-backs: <span class="num">'+pct(m.unexplShare)+'</span>. Share expected to fail (recurring, unsupported, or no reason): <span class="num">'+pct(m.fBase)+'</span>.'+
+      '<details><summary>Formula</summary><div class="f">clean = reported + sum(rows with reason, one-time tag, signer)\nunexplained share = sum(rows with no reason or tagged unsupported) / all add-backs\nfail share = sum(rows not tagged one-time, or with no reason) / all add-backs</div></details>';
+  }
+  $('totals').innerHTML=t;
+}
+
+/* ---------- card ---------- */
+function casesTable(p,m){
+  var c=p.cases;
+  function row(label,f,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+'</td>'+c.map(function(x){return '<td class="v num">'+f(x)+'</td>';}).join('')+'</tr>';}
+  var h='<div class="tablewrap"><table class="cases"><thead><tr><th>Input / result</th><th style="text-align:right">Bad</th><th style="text-align:right">Base</th><th style="text-align:right">Good</th></tr></thead><tbody>';
+  h+=row('Close odds',function(x){return pct(x.o);});
+  h+=row('Add-backs in price that fail',function(x){return p.closeAB>0?pct(x.f):'none in price';});
+  h+=row('Slip <span class="unit">months</span>',function(x){return x.s;});
+  h+=row('Expected result',function(x){return '<span class="'+(x.E<0?'neg':'')+'">'+money(x.E)+'</span>';},'er');
+  h+='</tbody></table></div>';
+  var b=c[0],s=c[1];
+  h+='<details><summary>Formula</summary><div class="f">expected = odds \u00d7 gain \u2212 (1 \u2212 odds) \u00d7 diligence \u2212 odds \u00d7 add-backs in price \u00d7 multiple \u00d7 fail share \u2212 slip months \u00d7 monthly cost\n\nbase: '+s.o.toFixed(2)+' \u00d7 '+money(m.G)+' \u2212 '+(1-s.o).toFixed(2)+' \u00d7 '+money(m.D)+' \u2212 '+s.o.toFixed(2)+' \u00d7 '+money(p.closeAB)+' \u00d7 '+m.M+' \u00d7 '+s.f.toFixed(3)+' \u2212 '+s.s+' \u00d7 '+money(m.mon)+' = '+money(s.E)+
+    '\nbad:  '+b.o.toFixed(2)+' \u00d7 '+money(m.G)+' \u2212 '+(1-b.o).toFixed(2)+' \u00d7 '+money(m.D)+' \u2212 '+b.o.toFixed(2)+' \u00d7 '+money(p.closeAB)+' \u00d7 '+m.M+' \u00d7 1 \u2212 '+b.s+' \u00d7 '+money(m.mon)+' = '+money(b.E)+'\n\nBad: odds minus the swing, every add-back in the price fails, full slip. Good: odds plus the swing, half the base fail share, no slip.</div></details>';
+  return h;
+}
+function pathBlock(p,m){
+  var isPay=p.key==='pay';
+  var h='<div class="path" style="order:'+(p.order||0)+'">';
+  h+='<div class="role">'+(isPay?'Usual path':'Shortcut')+'</div>';
+  h+='<div class="pname">'+(isPay?'Pay at close on the teaser number':'Pay on reported, earnout on add-backs')+'</div>';
+  h+='<div class="price num">'+(isPay?
+      'Price '+money(p.price)+' = '+m.M+'x \u00d7 '+money(m.R+m.total)+' adjusted.':
+      'Price '+money(p.price)+' = '+m.M+'x \u00d7 '+money(m.R)+' reported. Earnout up to '+money(m.total*m.M)+', paid only on add-backs that show up in the trailing twelve months.')+'</div>';
+  if(!p.survives){
+    h+='<div class="safer"><b>Safer setting first</b>';
+    if(p.capAB<p.closeAB-1e-9||!p.capped){
+      if(p.expAB>=0){
+        h+='Count no more than <span class="num">'+money(p.saferAB)+'</span> of add-backs in the price at close. Move the rest into an earnout. At that level the overpay stays within diligence spend and the bad case holds.';
+      }else{
+        h+='Even with no add-backs in the price, the bad case is below zero. Use the earnout terms and raise bad-case close odds above <span class="num">'+pct(p.oddsNeeded)+'</span>, or walk before the QoE.';
+      }
+      h+='<details><summary>Formula</summary><div class="f">cap limit = diligence / multiple = '+money(m.D)+' / '+m.M+' = '+money(p.capAB)+'\nbad-case limit = (bad odds \u00d7 gain \u2212 (1 \u2212 bad odds) \u00d7 diligence \u2212 slip cost) / (bad odds \u00d7 multiple) = '+money(p.expAB)+'\nsafer = lower of the two = '+money(p.saferAB)+'</div></details>';
+    }else{
+      h+='The loss is capped, but the bad case is below zero. Bad-case close odds need to reach <span class="num">'+pct(p.oddsFloor)+'</span>, or diligence spend needs to fall below <span class="num">'+money(Math.max(0,p.dMax))+'</span>, or walk before the QoE.';
+    }
+    h+='</div>';
+    h+='<div class="verdict no">Does not survive the bad case. '+(p.capped?'Expected result in the bad case is '+money(p.bad.E)+'.':'The loss is not capped.')+'</div>';
+  }else{
+    h+='<div class="verdict yes">Survives the bad case. The loss is capped and the bad-case expected result is '+money(p.bad.E)+'.</div>';
+  }
+  h+=casesTable(p,m);
+  var big=p.worstB>=p.worstA?{t:'Closes, every add-back in the price fails',v:p.worstB}:{t:'Dies after full diligence',v:p.worstA};
+  var small=p.worstB>=p.worstA?{t:'Dies after full diligence',v:p.worstA}:{t:'Closes, every add-back in the price fails',v:p.worstB};
+  h+='<div class="worst"><div class="big">Worst case: '+big.t+': <span class="num"><b>'+money(big.v)+'</b></span></div><div class="small">'+small.t+': <span class="num">'+money(small.v)+'</span></div>';
+  h+='<span class="cap '+(p.capped?'yes':'no')+'">Loss capped: '+(p.capped?'yes, at '+money(p.worstA):'no')+'</span>';
+  h+='<details><summary>Formula</summary><div class="f">dies after diligence = AI + QoE + legal + slip \u00d7 monthly = '+money(m.D)+' + '+m.slip+' \u00d7 '+money(m.mon)+' = '+money(p.worstA)+'\ncloses, add-backs fail = add-backs in price \u00d7 multiple + slip cost = '+money(p.closeAB)+' \u00d7 '+m.M+' + '+money(m.slip*m.mon)+' = '+money(p.worstB)+'\ncapped when add-backs in price \u00d7 multiple \u2264 diligence</div></details></div>';
+  if(p.survives){
+    h+='<div class="push"><b>How far it can be pushed</b><ul>';
+    h+='<li>Bad-case close odds can fall from <span class="num">'+pct(p.bad.o)+'</span> to <span class="num">'+pct(p.oddsFloor)+'</span>.</li>';
+    if(isFinite(p.dMax))h+='<li>Diligence spend can rise from <span class="num">'+money(m.D)+'</span> to <span class="num">'+money(p.dMax)+'</span>.</li>';
+    if(isFinite(p.gFloor))h+='<li>The gain can fall from <span class="num">'+money(m.G)+'</span> to <span class="num">'+money(p.gFloor)+'</span>.</li>';
+    h+='</ul>Each limit holds the other inputs fixed. Past it, the bad-case expected result turns negative.</div>';
+  }
+  h+='</div>';
+  return h;
+}
+function recText(m){
+  if(m.unexplShare>0.15)return 'Use the earnout column. Unexplained add-backs are '+pct(m.unexplShare)+' of the add-back total, above the 15% line.';
+  if(m.earn.survives&&!m.pay.survives)return 'Use the earnout column. Paying at close does not survive the bad case.';
+  if(m.pay.survives&&!m.earn.survives)return 'Paying at close holds and the earnout does not. Unexplained add-backs are '+pct(m.unexplShare)+', under the 15% line.';
+  if(!m.pay.survives&&!m.earn.survives)return 'Neither column survives the bad case. Start with the safer settings shown in each column.';
+  var better=m.pay.cases[1].E>=m.earn.cases[1].E?'pay at close':'earnout';
+  return 'Both columns hold. Base expected result: pay at close '+money(m.pay.cases[1].E)+', earnout '+money(m.earn.cases[1].E)+'. The '+better+' column is higher.';
+}
+function endingLine(m){
+  if(m.total>0){
+    return {lead:'Worst case on the usual path: you pay '+money(m.pay.overpay)+' for earnings that never existed.',
+      rest:'Price '+money(m.pay.price)+' at '+m.M+'x on '+money(m.adjusted)+'. All '+money(m.total)+' of add-backs fail. With a '+m.slip+'-month slip, '+money(m.pay.worst)+' lost, '+(m.pay.capped?'capped':'not capped')+'. On the earnout path the same case costs '+money(m.earn.worst)+', '+(m.earn.capped?'capped':'not capped')+'.'};
+  }
+  return {lead:'Worst case: the deal dies after diligence and you lose '+money(m.pay.worstA)+'.',rest:'No add-backs in the price, so both paths share this worst case.'};
+}
+var lastText='';
+function renderCard(m){
+  var b=$('cardBody');
+  if(!m.ok){
+    b.innerHTML='<div class="emptycase">Nothing computed yet. Still needed: '+m.missing.join(', ')+'. Or load the worked example.</div>';
+    lastText='The Unlabelled Case: result not computed. Missing: '+m.missing.join(', ')+'.';
+    return;
+  }
+  var pay=m.pay,earn=m.earn;
+  earn.order=(earn.survives&&!pay.survives)?0:1;
+  pay.order=earn.order===0?1:0;
+  var h='<div class="rec"><b>'+esc(recText(m))+'</b><br><span class="hint num">Teaser: reported '+money(m.R)+', adjusted '+money(m.adjusted)+', clean '+money(m.clean)+'. Multiple '+m.M+'x. Gain if it closes '+money(m.G)+'. Diligence '+money(m.D)+'.</span></div>';
+  h+='<div class="paths">'+pathBlock(pay,m)+pathBlock(earn,m)+'</div>';
+  var e=endingLine(m);
+  h+='<div class="ending"><p class="lead">'+esc(e.lead)+'</p><p class="rest num">'+esc(e.rest)+'</p></div>';
+  b.innerHTML=h;
+  function caseLine(p){return p.cases.map(function(c){return c.n+' '+money(c.E)+' (odds '+pct(c.o)+')';}).join(', ');}
+  lastText=['The Unlabelled Case: downside check',
+    'Reported EBITDA '+money(m.R)+'. Teaser adjusted '+money(m.adjusted)+' (gap '+pct(m.gap)+'). Clean '+money(m.clean)+'.',
+    'Unexplained add-backs: '+pct(m.unexplShare)+' of '+money(m.total)+'.',
+    recText(m),'',
+    'Pay at close: price '+money(pay.price)+'. Expected: '+caseLine(pay)+'. Worst '+money(pay.worst)+'. Capped: '+(pay.capped?'yes':'no')+'. Survives bad case: '+(pay.survives?'yes':'no')+'.',
+    'Earnout: price '+money(earn.price)+' plus earnout up to '+money(m.total*m.M)+'. Expected: '+caseLine(earn)+'. Worst '+money(earn.worst)+'. Capped: '+(earn.capped?'yes':'no')+'. Survives bad case: '+(earn.survives?'yes':'no')+'.','',
+    e.lead,e.rest,'','Arithmetic on user inputs. Not investment, legal, or tax advice.'].join('\n');
+}
+
+/* ---------- ledger ---------- */
+function renderLedger(m){
+  var autoVal={p1:isFinite(m.gap)&&m.nrows>0?m.gap<0.15:(m.R>0&&m.total===0),c1:m.unexplShare>0.15,c2:m.recurring>0};
+  function on(it){return it.auto?!!autoVal[it.id]:!!state.ledger[it.id];}
+  var pros=LEDGER.pros.filter(on),cons=LEDGER.cons.filter(on),struck={};
+  [3,2,1].forEach(function(w){
+    var a=pros.filter(function(x){return x.w===w;}),b=cons.filter(function(x){return x.w===w;});
+    var n=Math.min(a.length,b.length);
+    for(var i=0;i<n;i++){struck[a[i].id]=1;struck[b[i].id]=1;}
+  });
+  function list(items,title){
+    var h='<div><div class="group-title">'+title+'</div><ul>';
+    items.forEach(function(it){
+      var c=on(it),cls=struck[it.id]?'struck':(c?'':'off');
+      h+='<li class="'+cls+'"><input type="checkbox" id="lg_'+it.id+'" data-lg="'+it.id+'"'+(c?' checked':'')+(it.auto?' disabled':'')+'><label for="lg_'+it.id+'" style="margin:0;color:inherit;font-size:15px"><span class="t">'+esc(it.t)+'</span>'+(it.auto?'<span class="auto">auto</span>':'')+'</label><span class="w">weight '+it.w+'</span></li>';
+    });
+    return h+'</ul></div>';
+  }
+  $('ledger').innerHTML=list(LEDGER.pros,'Reasons to pursue')+list(LEDGER.cons,'Reasons to walk');
+  var ps=pros.filter(function(x){return !struck[x.id];}).reduce(function(s,x){return s+x.w;},0);
+  var cs=cons.filter(function(x){return !struck[x.id];}).reduce(function(s,x){return s+x.w;},0);
+  var lean=ps>cs?'The ledger leans to pursue.':(cs>ps?'The ledger leans to walk at the teaser number. Pursue only on the earnout terms.':'The ledger is even. The result card decides.');
+  $('ledgerOut').innerHTML='After striking equal pairs: pursue <span class="num">'+ps+'</span>, walk <span class="num">'+cs+'</span>. '+lean+
+    '<details><summary>Formula</summary><div class="f">For each weight 3, 2, 1: strike min(pursue lines, walk lines) from each side.\nlean = sum of remaining pursue weights vs sum of remaining walk weights.</div></details>';
+}
+$('ledger').addEventListener('change',function(e){
+  var id=e.target.getAttribute('data-lg');if(!id)return;
+  state.ledger[id]=e.target.checked;update();
+});
+
+/* ---------- AI ---------- */
+function renderAI(m){
+  var S=m.S,ai=z(S.ai)/1000,qoe=z(S.qoe)/1000,legal=z(S.legal)/1000;
+  var rev=z(S.revHours)*z(S.revRate)/1e6,sc=z(S.slip)*z(S.monthly)/1000;
+  var wB=ai+rev,wBad=ai+rev+qoe+legal+sc,oB=qoe+legal,oBad=qoe+legal+sc;
+  $('aiTable').innerHTML='<thead><tr><th>Path</th><th style="text-align:right">Base case <span class="unit">problem caught</span></th><th style="text-align:right">Bad case <span class="unit">problem missed, close slips</span></th></tr></thead><tbody>'+
+    '<tr><td>With AI pass, then associate review</td><td class="v num">'+money(wB)+'</td><td class="v num">'+money(wBad)+'</td></tr>'+
+    '<tr><td>Without AI, learn it from the QoE</td><td class="v num">'+money(oB)+'</td><td class="v num">'+money(oBad)+'</td></tr>'+
+    '<tr><td>Difference</td><td class="v num">'+money(oB-wB)+' saved</td><td class="v num">'+money(wBad-oBad)+' extra</td></tr></tbody>';
+  $('aiFormula').innerHTML='<details><summary>Formula</summary><div class="f">with AI, base = AI pass + review hours \u00d7 rate = '+money(ai)+' + '+money(rev)+' = '+money(wB)+' (walk before QoE)\nwith AI, bad = AI pass + review + QoE + legal + slip cost = '+money(wBad)+'\nwithout AI, base = QoE + legal = '+money(oB)+' (deal dies once the QoE lands)\nwithout AI, bad = QoE + legal + slip cost = '+money(oBad)+'</div></details>';
+}
+
+/* ---------- qualifying ---------- */
+function renderQual(m){
+  var S=m.S,t=S.teasers,ds=S.dealSize,sh=z(S.flagShare)/100;
+  if(!isFinite(t)||!isFinite(ds)){
+    $('qualOut').innerHTML='<div class="emptycase">Answer both questions to see the yearly view.</div>';return;
+  }
+  var yr=t*4,fl=yr*sh,exp=fl*ds,ovs=m.adjusted>0?m.total/m.adjusted:0,ov=ds*ovs;
+  $('qualOut').innerHTML='<div class="qline num">Teasers per year: '+t+' \u00d7 4 = '+yr+'.<br>'+
+    'With unexplained add-backs above 15%: '+yr+' \u00d7 '+pct(sh)+' = '+Math.round(fl)+', about '+Math.round(fl/4)+' each quarter.<br>'+
+    'Yearly exposure: '+Math.round(fl)+' \u00d7 '+money(ds)+' = <span class="big">'+money(exp)+'</span> of deal value arriving with add-backs nobody has explained.<br>'+
+    'Overpay if one of them closes at the teaser number: '+money(ds)+' \u00d7 '+pct(ovs)+' (this case\'s add-backs over adjusted) = <b>'+money(ov)+'</b>.</div>'+
+    '<details><summary>Formula</summary><div class="f">yearly exposure = teasers per quarter \u00d7 4 \u00d7 share above 15% \u00d7 typical deal size\noverpay per close = deal size \u00d7 add-backs / adjusted EBITDA</div></details>';
+}
+
+/* ---------- main ---------- */
+function update(){
+  var m=compute();
+  renderAlerts(m);renderCard(m);renderLedger(m);renderAI(m);renderQual(m);
+  save();
+}
+FIELDS.forEach(function(k){$(k).addEventListener('input',update);});
+$('btnExample').addEventListener('click',function(){apply(EXAMPLE);});
+$('btnClear').addEventListener('click',function(){var o={rows:[],ledger:{}};FIELDS.forEach(function(k){o[k]='';});apply(o);});
+function openDetails(){Array.prototype.forEach.call(document.querySelectorAll('details'),function(d){d.setAttribute('open','');});}
+window.addEventListener('beforeprint',openDetails);
+$('btnPrint').addEventListener('click',function(){openDetails();window.print();});
+$('btnCopy').addEventListener('click',function(){
+  var msg=$('copyMsg');
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=lastText;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    msg.textContent=ok?'Card copied as text.':'Copy blocked here. Use Print card instead.';
+  }
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(lastText).then(function(){msg.textContent='Card copied as text.';},fallback);
+    }else fallback();
+  }catch(e){fallback();}
+});
+apply(load()||EXAMPLE);
+})();
+</script>
+</body>
+</html>

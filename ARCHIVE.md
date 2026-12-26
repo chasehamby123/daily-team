@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 80 days recorded.
+Every daily team and the asset it made, newest first. 81 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-26](days/2026-12-26/) | The Unlabelled Case | Museum curator · Stand-up comedian · Private equity principal · Benjamin Franklin | No more than two levels of heading. | [asset](days/2026-12-26/artifact-1.html) |
 | [2026-12-25](days/2026-12-25/) | The Crossing Month | Radio producer · Creative coder · Retiring owner with no successor · Florence Nightingale | No more than five inputs. | [asset](days/2026-12-25/artifact-1.html) |
 | [2026-12-24](days/2026-12-24/) | The Six O'Clock Cue Sheet | Lighting designer · Bookbinder · Home services owner · Janus | All text at 18 px or larger. | [asset](days/2026-12-24/artifact-1.html) |
 | [2026-12-23](days/2026-12-23/) | Cut List in Three Plates | Furniture maker · Printmaker · Multi-family office adviser · Euclid | No animation. | [asset](days/2026-12-23/artifact-1.html) |

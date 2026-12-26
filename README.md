@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-25: The Crossing Month
+### 2026-12-26: The Unlabelled Case
 
-<a href="days/2026-12-25/"><img src="days/2026-12-25/team.png" alt="Team for 2026-12-25: Radio producer · Creative coder · Retiring owner with no successor · Florence Nightingale" width="100%"></a>
+<a href="days/2026-12-26/"><img src="days/2026-12-26/team.png" alt="Team for 2026-12-26: Museum curator · Stand-up comedian · Private equity principal · Benjamin Franklin" width="100%"></a>
 
-**Task:** Capacity planner: current volume, growth rate, and staff hours give the month the buyer's team runs out of capacity.
+**Task:** Downside check: a plan's cost, likely gain, and odds give the worst case, the expected result, and whether the loss is capped.
 
-**Decision:** The page takes five inputs and returns the month a retiring owner's team runs out of hours for paying work, under a one-date exit and under a twelve-month handover, with one sentence, one chart, and the month by which to make one hire.
+**Decision:** The page takes a teaser's reported EBITDA, each add-back with its stated reason, the purchase multiple, diligence cost, and close odds, and returns the worst case, the expected result, and whether the loss is capped, for a pay-at-close p...
 
-<a href="days/2026-12-25/"><img src="days/2026-12-25/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-26/"><img src="days/2026-12-26/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-25/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-26/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-26](days/2026-12-26/) | <a href="days/2026-12-26/"><img src="days/2026-12-26/artifact-1.png" alt="The Unlabelled Case" width="160"></a> | The Unlabelled Case | Museum curator · Stand-up comedian · Private equity principal · Benjamin Franklin |
 | [2026-12-25](days/2026-12-25/) | <a href="days/2026-12-25/"><img src="days/2026-12-25/artifact-1.png" alt="The Crossing Month" width="160"></a> | The Crossing Month | Radio producer · Creative coder · Retiring owner with no successor · Florence Nightingale |
 | [2026-12-24](days/2026-12-24/) | <a href="days/2026-12-24/"><img src="days/2026-12-24/artifact-1.png" alt="The Six O'Clock Cue Sheet" width="160"></a> | The Six O'Clock Cue Sheet | Lighting designer · Bookbinder · Home services owner · Janus |
 | [2026-12-23](days/2026-12-23/) | <a href="days/2026-12-23/"><img src="days/2026-12-23/artifact-1.png" alt="Cut List in Three Plates" width="160"></a> | Cut List in Three Plates | Furniture maker · Printmaker · Multi-family office adviser · Euclid |
 | [2026-12-22](days/2026-12-22/) | <a href="days/2026-12-22/"><img src="days/2026-12-22/artifact-1.png" alt="The Buyer's Chair, lettered as The Ledger Line" width="160"></a> | The Buyer's Chair, lettered as The Ledger Line | Sign painter · Costume designer · Owner preparing to sell · Leonardo da Vinci |
 | [2026-12-21](days/2026-12-21/) | <a href="days/2026-12-21/"><img src="days/2026-12-21/artifact-1.png" alt="The Rework Card" width="160"></a> | The Rework Card | Textile designer · Comic artist · Revenue cycle manager · Penelope |
 | [2026-12-20](days/2026-12-20/) | <a href="days/2026-12-20/"><img src="days/2026-12-20/artifact-1.png" alt="The Callback Clock" width="160"></a> | The Callback Clock | Librarian · Stonemason · Insurance agency owner · Phoenix |
-| [2026-12-19](days/2026-12-19/) | <a href="days/2026-12-19/"><img src="days/2026-12-19/artifact-1.png" alt="The Test Call Sheet" width="160"></a> | The Test Call Sheet | Locksmith · Cobbler · Clinic owner · Robinson Crusoe |
 
-[All 80 days](ARCHIVE.md)
+[All 81 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
