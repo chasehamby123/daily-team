@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Drydown List: documents to prepare before a reconciliation rollout</title>
+<style>
+:root{
+  --paper:#f6f1e6;
+  --blotter:#fffdf8;
+  --ink:#2a2521;
+  --ink-2:#5b524a;
+  --rule:#ddd2bf;
+  --amber:#a86a12;
+  --amber-soft:#f1dfbd;
+  --sage:#4f6b4a;
+  --sage-soft:#dfe8d9;
+  --rust:#9a3d24;
+  --rust-soft:#f3dcd3;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:36px;--s7:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+.serif{font-family:ui-serif,Georgia,"Times New Roman",serif}
+.wrap{max-width:980px;margin:0 auto;padding:var(--s5) var(--s4) var(--s7)}
+h1,h2,h3{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:40px;letter-spacing:-.01em}
+h2{font-size:24px;margin-bottom:var(--s3)}
+h3{font-size:18px}
+p{margin:0 0 var(--s3)}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:var(--s2)}
+.lede{font-size:18px;color:var(--ink-2);max-width:640px;margin-top:var(--s3)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--s5);margin-top:var(--s5);align-items:start}
+.card{background:var(--blotter);border:1px solid var(--rule);border-radius:6px;padding:var(--s4)}
+.q label{display:block;font-size:15px;font-weight:600;margin-bottom:var(--s1)}
+.q .hint{display:block;font-weight:400;font-size:13px;color:var(--ink-2)}
+.q input{margin-bottom:var(--s4)}
+input[type=number]{
+  width:100%;font:inherit;font-size:22px;padding:var(--s2) var(--s3);
+  border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink)
+}
+input[type=number]:focus,input[type=checkbox]:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.strip{border-left:6px solid var(--amber);background:linear-gradient(90deg,var(--amber-soft),var(--blotter) 70%)}
+.headline p{font-size:18px}
+.headline .big{font-family:ui-serif,Georgia,serif;font-size:26px;line-height:1.25;margin-bottom:var(--s3)}
+.headline .bad{color:var(--rust)}
+.muted{color:var(--ink-2);font-size:14px}
+.section{margin-top:var(--s6)}
+.bar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+button{
+  font:inherit;font-size:15px;padding:var(--s2) var(--s4);border-radius:4px;cursor:pointer;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper)
+}
+button.ghost{background:transparent;color:var(--ink)}
+.group{margin-bottom:var(--s4);border:1px solid var(--rule);border-radius:6px;background:var(--blotter);overflow:hidden}
+.ghead{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:baseline;padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule);background:var(--amber-soft)}
+.ghead .note{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);min-width:76px}
+.ghead .gdate{font-size:14px;text-align:right}
+.ghead .glong{grid-column:2/4;font-size:13px;color:var(--ink-2);margin-top:-6px}
+.g1 .ghead{background:#f7e9cf}.g2 .ghead{background:#efe3cc}.g3 .ghead{background:#e8ddca}.g4 .ghead{background:#e2d8c9}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px dashed var(--rule);align-items:start}
+.item:last-child{border-bottom:0}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--sage)}
+.item .name{font-weight:600}
+.item .mon{font-size:14px;color:var(--ink-2);font-style:italic}
+.item .dur{font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.item.done{background:var(--sage-soft)}
+.item.done .name{text-decoration:line-through;text-decoration-color:var(--sage)}
+.item .when{font-size:12px;color:var(--sage)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.case h3{margin-bottom:var(--s2)}
+.case.bad{border-top:4px solid var(--rust)}
+.case.base{border-top:4px solid var(--amber)}
+.case.good{border-top:4px solid var(--sage)}
+.case ul{margin:0 0 var(--s3);padding-left:18px;font-size:14px;color:var(--ink-2)}
+.case p{font-size:15px}
+.verdict{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:6px}
+.verdict.ok{background:var(--sage-soft)}
+.verdict.no{background:var(--rust-soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.two p{font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.mini label{font-size:14px;font-weight:600;display:block}
+.mini input{font-size:18px}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--blotter);border:1px solid var(--rule);border-radius:6px;padding:var(--s4);white-space:pre-wrap;overflow-x:auto}
+.review li{margin-bottom:var(--s1)}
+footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+footer p{margin-bottom:var(--s2)}
+#sheet{display:none}
+@media (max-width:760px){
+  h1{font-size:32px}
+  .top,.cases,.two,.mini{grid-template-columns:1fr}
+  .ghead{grid-template-columns:1fr}
+  .ghead .gdate{text-align:left}
+  .ghead .glong{grid-column:auto;margin-top:0}
+  .item{grid-template-columns:28px 1fr}
+  .item .dur{grid-column:2;text-align:left}
+}
+@media (prefers-reduced-motion:no-preference){
+  .item{transition:background-color .2s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .screen{display:none!important}
+  #sheet{display:block;color:#000}
+  #sheet h1{font-size:18pt;margin-bottom:4pt}
+  #sheet h2{font-size:12pt;margin:10pt 0 4pt}
+  #sheet p{margin:0 0 4pt}
+  #sheet table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #sheet th,#sheet td{border-bottom:.5pt solid #999;padding:3pt 4pt;text-align:left;vertical-align:top}
+  #sheet .sign{display:grid;grid-template-columns:2fr 1fr;gap:10pt;margin-top:14pt}
+  #sheet .line{border-bottom:.75pt solid #000;height:22pt}
+  #sheet .cap{font-size:8.5pt;color:#333}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap screen">
+  <header>
+    <p class="kicker">Reconciliation rollout checklist</p>
+    <h1>The Drydown List</h1>
+    <p class="lede">Twelve documents to prepare before automated reconciliation goes live. Four groups, from top note to base. Tick each one when it is ready.</p>
+
+    <div class="top">
+      <section class="card q" aria-labelledby="qh">
+        <h2 id="qh">Two questions</h2>
+        <label for="n">Entities you reconcile each month
+          <span class="hint">A count. No client names.</span></label>
+        <input id="n" type="number" min="0" step="1" inputmode="numeric">
+        <label for="h">Senior hours per entity, each month
+          <span class="hint">Review time today, before any change.</span></label>
+        <input id="h" type="number" min="0" step="0.5" inputmode="decimal">
+        <p class="muted" id="store">Ticks and counts stay in this browser.</p>
+      </section>
+
+      <section class="card strip headline" aria-live="polite" aria-labelledby="rh">
+        <h2 id="rh" class="muted" style="font-size:14px;font-family:inherit;text-transform:uppercase;letter-spacing:.08em">Result, base case</h2>
+        <p class="big" id="r-hours"></p>
+        <p id="r-today"></p>
+        <p id="r-date"></p>
+        <p class="bad" id="r-bad"></p>
+        <p class="muted" id="r-count"></p>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="ch">
+      <h2 id="ch">The list</h2>
+      <p class="muted">Each line shows how long the document takes and the monthly step it removes. Each group header shows its slowest open document and the date the group is ready.</p>
+      <div class="bar">
+        <button type="button" id="print">Print cover sheet</button>
+        <button type="button" class="ghost" id="clear">Clear ticks</button>
+        <button type="button" class="ghost" id="reset">Restore worked example</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section class="section" aria-labelledby="kh">
+      <h2 id="kh">Three cases</h2>
+      <p class="muted">Same two answers. The bad case halves volume, drops the match rate by 25 points and adds a 6-month slip.</p>
+      <div class="cases" id="cases"></div>
+      <div class="verdict" id="verdict"></div>
+    </section>
+
+    <section class="section" aria-labelledby="ah">
+      <h2 id="ah">With and without AI drafting</h2>
+      <p class="muted">The usual path: a senior reviews every line. The shortcut: AI drafts the chart of accounts mapping from 12 months of ledgers and pre-matches bank lines. A senior then reviews exceptions only.</p>
+      <div class="two" id="ai"></div>
+      <div class="card review" style="margin-top:var(--s3)">
+        <h3 style="margin-bottom:var(--s2)">A person still reviews</h3>
+        <ul>
+          <li>The chart of accounts mapping. A named senior signs it before first use.</li>
+          <li>Every bank line the AI does not match. These are the exceptions in the log.</li>
+          <li>The month-end sign-off for each entity. This is the sign-off time below.</li>
+        </ul>
+      </div>
+      <div class="mini" style="margin-top:var(--s3)">
+        <div><label for="m">Base match rate, %</label><input id="m" type="number" min="0" max="99" step="1"></div>
+        <div><label for="so">Sign-off time per entity, hours</label><input id="so" type="number" min="0" step="0.1"></div>
+        <div><label for="rate">Your advisory rate per hour, $</label><input id="rate" type="number" min="0" step="10"></div>
+      </div>
+      <p class="muted" style="margin-top:var(--s2)">Rates and match levels are firm-specific. Enter your own.</p>
+    </section>
+
+    <section class="section" aria-labelledby="ph">
+      <h2 id="ph">Paying for a rollout: fixed fee or share of hours</h2>
+      <p class="muted">Enter any quote you hold. The figures below are an example quote. The share uses the hours on this page times your own rate. It never needs billing records. This section does not print.</p>
+      <div class="mini">
+        <div><label for="fee">Fixed fee, $</label><input id="fee" type="number" min="0" step="500"></div>
+        <div><label for="sh">Share of hours value, %</label><input id="sh" type="number" min="0" max="100" step="1"></div>
+        <div><label for="cap">Share cap, $</label><input id="cap" type="number" min="0" step="1000"></div>
+      </div>
+      <div class="two" id="pay" style="margin-top:var(--s3)"></div>
+    </section>
+
+    <section class="section" aria-labelledby="fh">
+      <h2 id="fh">Formula</h2>
+      <div class="formula" id="formula"></div>
+      <p class="muted" style="margin-top:var(--s3)">Durations are typical planning figures. Data processing, consent and record-retention rules differ by jurisdiction and professional body. Confirm each document's content and timing with your own adviser. This page gives no legal or investment advice.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Credits.</strong> Perfumer: two inputs, no name fields, the four groups, one date per header. Beekeeper: a duration on every line, the pilot date, the bad case, the two payment paths. Accounting firm partner: the hours figure, the advisory rate default, the printed cover sheet. Sisyphus: the monthly line under each document, the AI mapping with a named senior.</p>
+    <p>Published by VoxxyAI. This page makes 0 network requests.</p>
+  </footer>
+</div>
+
+<section id="sheet" aria-hidden="true"></section>
+
+<script>
+(function(){
+"use strict";
+var K="drydown-list-v1";
+var G=[
+ {note:"Top note",name:"Client consent",items:[
+  {id:"c1",t:"Data processing agreement",d:24,m:"Covers every month's ledger transfer, signed once."},
+  {id:"c2",t:"Engagement letter addendum",d:10,m:"No re-asking scope at each close."},
+  {id:"c3",t:"Client notice of automated matching",d:7,m:"Clients stop asking who touched their books."}]},
+ {note:"Heart",name:"Source data",items:[
+  {id:"s1",t:"Bank feed authority",d:3,m:"Statements arrive; no monthly download."},
+  {id:"s2",t:"Twelve months of ledgers, exported",d:10,m:"Supplier patterns learned once, not monthly."},
+  {id:"s3",t:"Chart of accounts mapping, senior-signed",d:14,m:"Stops re-coding the same suppliers each close."}]},
+ {note:"Base",name:"Sign-off",items:[
+  {id:"o1",t:"Engagement risk assessment for the audit file",d:21,m:"One file note replaces monthly memos."},
+  {id:"o2",t:"Review procedure for AI matches",d:10,m:"Seniors check exceptions, not every line."},
+  {id:"o3",t:"Pilot scope memo: entity count and dates",d:5,m:"Fixes which entities run; no monthly debate."}]},
+ {note:"Drydown",name:"Staff",items:[
+  {id:"t1",t:"Named reviewers and a backup",d:5,m:"A named senior signs each month."},
+  {id:"t2",t:"Training plan, two sessions",d:11,m:"Juniors clear the queue without asking seniors."},
+  {id:"t3",t:"Exception log template",d:4,m:"Stops rebuilding the log from memory."}]}
+];
+var today=new Date();today.setHours(0,0,0,0);
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function example(){
+  var t={};t.s1=iso(today);t.t3=iso(today);
+  return {n:40,h:6,m:85,so:0.6,rate:220,fee:18000,sh:15,cap:48000,ticks:t};
+}
+var S=example(),canStore=true;
+try{var raw=localStorage.getItem(K);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){for(var k in p){S[k]=p[k]}if(!S.ticks)S.ticks={}}}}catch(e){canStore=false}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){canStore=false;note()}}
+function note(){if(!canStore)document.getElementById("store").textContent="Storage is blocked in this browser. Ticks last until you close the tab."}
+
+var $=function(id){return document.getElementById(id)};
+var F=["n","h","m","so","rate","fee","sh","cap"];
+function num(v){v=parseFloat(v);return isFinite(v)&&v>=0?v:0}
+function N(x){return Math.round(x).toLocaleString("en-US")}
+function N1(x){return (Math.round(x*10)/10).toLocaleString("en-US")}
+function $$(x){return "$"+N(x)}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function addMonths(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x}
+function fd(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}
+function fiso(s){var p=s.split("-");return fd(new Date(+p[0],+p[1]-1,+p[2]))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function buildList(){
+  var h="";
+  G.forEach(function(g,gi){
+    h+='<div class="group g'+(gi+1)+'"><div class="ghead"><span class="note">'+g.note+'</span><h3>'+g.name+'</h3><span class="gdate" id="gd'+gi+'"></span><span class="glong" id="gl'+gi+'"></span></div>';
+    g.items.forEach(function(it){
+      h+='<label class="item" id="row-'+it.id+'"><input type="checkbox" data-id="'+it.id+'"><span><span class="name">'+esc(it.t)+'</span><br><span class="mon">'+esc(it.m)+'</span><br><span class="when" id="w-'+it.id+'"></span></span><span class="dur">'+it.d+' days</span></label>';
+    });
+    h+='</div>';
+  });
+  $("list").innerHTML=h;
+  $("list").addEventListener("change",function(e){
+    var id=e.target.getAttribute("data-id");if(!id)return;
+    if(e.target.checked)S.ticks[id]=iso(today);else delete S.ticks[id];
+    save();render();
+  });
+}
+
+function calc(n,h,m,so,rate){
+  var review=Math.min(h,h*(1-m)+so);
+  var saved=Math.max(0,n*(h-review));
+  return {n:n,m:m,review:review,saved:saved,value:saved*rate,manual:n*h,ai:n*review};
+}
+
+function schedule(){
+  var cur=new Date(today),out=[];
+  G.forEach(function(g){
+    var open=g.items.filter(function(i){return !S.ticks[i.id]}),L=null;
+    open.forEach(function(i){if(!L||i.d>L.d)L=i});
+    cur=addDays(cur,L?L.d:0);
+    out.push({date:new Date(cur),longest:L,open:open.length});
+  });
+  return {groups:out,pilot:cur,days:Math.round((cur-today)/864e5)};
+}
+
+function render(){
+  F.forEach(function(f){S[f]=num($(f).value)});
+  var n=S.n,h=S.h,m=Math.min(S.m,99)/100,so=S.so,rate=S.rate;
+  var mBad=Math.max(0,m-0.25),mGood=Math.min(0.99,m+0.07);
+  var nBad=Math.round(n*0.5),nGood=Math.round(n*1.25),slip=6;
+  var base=calc(n,h,m,so,rate),bad=calc(nBad,h,mBad,so,rate),good=calc(nGood,h,mGood,so,rate);
+  var sc=schedule(),weeks=Math.round(sc.days/7),badDate=addMonths(sc.pilot,slip);
+  var ticked=0;G.forEach(function(g){g.items.forEach(function(i){if(S.ticks[i.id])ticked++})});
+
+  // checklist state
+  G.forEach(function(g,gi){
+    var s=sc.groups[gi];
+    $("gd"+gi).textContent=s.open?("Ready by "+fd(s.date)):"Ready";
+    $("gl"+gi).textContent=s.open?("Slowest open: "+s.longest.t+", "+s.longest.d+" days."):"All 3 documents are ticked.";
+    g.items.forEach(function(i){
+      var on=!!S.ticks[i.id];
+      $("row-"+i.id).classList.toggle("done",on);
+      $("row-"+i.id).querySelector("input").checked=on;
+      $("w-"+i.id).textContent=on?("Ticked "+fiso(S.ticks[i.id])):"";
+    });
+  });
+
+  var valid=h>0&&n>0;
+  if(!valid){
+    $("r-hours").textContent="Enter at least 1 entity and more than 0 hours to see the result.";
+    ["r-today","r-bad"].forEach(function(x){$(x).textContent=""});
+  }else{
+    $("r-hours").textContent="Your seniors get back "+N(base.saved)+" hours a month, worth "+$$(base.value)+".";
+    $("r-today").textContent="Today "+N(base.manual)+" senior hours a month go to reconciliation, and that cost returns at every close.";
+    $("r-bad").textContent="In the bad case your seniors get back "+N(bad.saved)+" hours a month, worth "+$$(bad.value)+", and the pilot starts on "+fd(badDate)+".";
+  }
+  $("r-date").textContent=sc.days>0?("At this pace your pilot starts on "+fd(sc.pilot)+", "+weeks+" weeks from today."):"All 12 documents are ready, so your pilot can start today, 0 weeks from now.";
+  $("r-count").textContent="You have ticked "+ticked+" of 12 documents.";
+
+  // cases
+  function card(cls,title,c,inputs,slipM){
+    var start=slipM?fd(addMonths(sc.pilot,slipM)):fd(sc.pilot);
+    return '<div class="card case '+cls+'"><h3>'+title+'</h3><ul>'+inputs.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'+
+      '<p>Review drops to '+N1(c.review)+' hours per entity, so your seniors get back '+N(c.saved)+' hours a month.</p>'+
+      '<p>Those hours are worth '+$$(c.value)+' a month at '+$$(rate)+' an hour.</p>'+
+      '<p>The pilot starts on '+start+'.</p></div>';
+  }
+  $("cases").innerHTML=
+    card("bad","Bad",bad,[N(nBad)+" entities (half)",N(h)+" hours per entity today",Math.round(mBad*100)+"% match rate","6-month slip"],slip)+
+    card("base","Base",base,[N(n)+" entities",N1(h)+" hours per entity today",Math.round(m*100)+"% match rate","No slip"],0)+
+    card("good","Good",good,[N(nGood)+" entities (a quarter more)",N1(h)+" hours per entity today",Math.round(mGood*100)+"% match rate","No slip"],0);
+
+  var v=$("verdict"),breakM=h>0?so/h:1;
+  if(valid&&bad.saved>0){
+    v.className="verdict ok";
+    v.innerHTML="<p><strong>The plan survives the bad case.</strong> It still returns "+N(bad.saved)+" hours a month, worth "+$$(bad.value)+".</p>"+
+      "<p>You could push the match rate down to "+Math.ceil(breakM*100)+"% before the hours saved reach 0. Volume does not break it: even 1 entity saves "+N1(h-calc(1,h,mBad,so,rate).review)+" hours a month at the bad-case match rate.</p>";
+  }else if(valid){
+    var target=h/2>so?1-(h/2-so)/h:null;
+    v.className="verdict no";
+    v.innerHTML="<p><strong>Safer setting first:</strong> run the pilot on "+Math.max(1,Math.min(5,nBad||1))+" entities"+(target!==null?(" and do not widen it until the match rate reaches "+Math.ceil(target*100)+"%, which halves review time"):"")+".</p>"+
+      "<p>The plan does not survive the bad case. At "+Math.round(mBad*100)+"% match it returns "+N(bad.saved)+" hours a month, because sign-off time of "+N1(so)+" hours meets the "+N1(h)+" hours of review it replaces.</p>";
+  }else{v.className="verdict";v.innerHTML=""}
+
+  // AI with/without
+  $("ai").innerHTML=
+    '<div class="card"><h3>Usual path: no AI</h3><p>Base case: seniors spend '+N(base.manual)+' hours a month, which costs '+$$(base.manual*rate)+' at your rate.</p><p>Bad case: seniors spend '+N(bad.manual)+' hours a month, which costs '+$$(bad.manual*rate)+'.</p></div>'+
+    '<div class="card"><h3>Shortcut: AI drafts, senior reviews</h3><p>Base case: seniors spend '+N(base.ai)+' hours a month, which costs '+$$(base.ai*rate)+', saving '+N(base.saved)+' hours.</p><p>Bad case: seniors spend '+N(bad.ai)+' hours a month, which costs '+$$(bad.ai*rate)+', saving '+N(bad.saved)+' hours.</p></div>';
+
+  // payment paths
+  var fee=S.fee,sh=S.sh/100,cap=S.cap;
+  function feeText(c,sl,label){
+    if(c.value<=0)return label+": the "+$$(fee)+" fee does not pay back, because 0 hours are saved.";
+    return label+": the "+$$(fee)+" fee "+(sl?"sits unused for "+sl+" months, then ":"")+"pays back "+N1(fee/c.value)+" months after go-live.";
+  }
+  function shareText(c,sl,label){
+    var mo=sh*c.value;
+    if(mo<=0)return label+": you pay $0 a month, because 0 hours are saved.";
+    return label+": you pay "+$$(mo)+" a month"+(sl?", $0 during the "+sl+"-month slip,":",")+" and reach the "+$$(cap)+" cap in about "+N(cap/mo)+" months. Over the first 24 months you pay "+$$(Math.min(cap,mo*(24-sl)))+".";
+  }
+  var beN=(h-calc(1,h,mBad,so,rate).review)*rate*12;
+  var beText=beN>0?"At the bad-case match rate, the fee pays back within 12 months of go-live from "+N(Math.ceil(fee/beN))+" entities upward.":"At the bad-case match rate, no entity count pays the fee back.";
+  $("pay").innerHTML=
+    '<div class="card"><h3>Fixed fee</h3><p>'+feeText(base,0,"Base case")+'</p><p>'+feeText(bad,slip,"Bad case")+'</p><p class="muted">'+beText+'</p></div>'+
+    '<div class="card"><h3>Share of hours value</h3><p>'+shareText(base,0,"Base case")+'</p><p>'+shareText(bad,slip,"Bad case")+'</p><p class="muted">If the rollout stalls, the share path costs $0, while the fixed fee is already paid.</p></div>';
+
+  // formula
+  $("formula").textContent=
+    "review hours per entity = H × (1 − match) + sign-off\n"+
+    "  base: "+N1(h)+" × (1 − "+m.toFixed(2)+") + "+N1(so)+" = "+N1(base.review)+"\n"+
+    "hours back per month = entities × (H − review hours)\n"+
+    "  base: "+N(n)+" × ("+N1(h)+" − "+N1(base.review)+") = "+N(base.saved)+"\n"+
+    "value per month = hours back × advisory rate\n"+
+    "  base: "+N(base.saved)+" × "+$$(rate)+" = "+$$(base.value)+"\n"+
+    "bad case = half the entities, match − 25 points, start + 6 months\n"+
+    "good case = entities × 1.25, match + 7 points (max 99%)\n"+
+    "pilot date = today + slowest open document in each group, groups in order\n"+
+    "fee payback (months) = fee ÷ value per month\n"+
+    "share per month = share % × value per month, until the cap";
+
+  sheet(base,bad,sc,ticked,badDate);
+  save();
+}
+
+function sheet(base,bad,sc,ticked,badDate){
+  var rows="";
+  G.forEach(function(g,gi){
+    var s=sc.groups[gi];
+    rows+='<tr><th colspan="3">'+g.note+": "+g.name+" — "+(s.open?"ready by "+fd(s.date):"ready")+'</th></tr>';
+    g.items.forEach(function(i){
+      rows+="<tr><td>"+esc(i.t)+"</td><td>"+i.d+" days</td><td>"+(S.ticks[i.id]?"Ticked "+fiso(S.ticks[i.id]):"Open")+"</td></tr>";
+    });
+  });
+  $("sheet").innerHTML=
+    "<h1 class='serif'>Reconciliation rollout: audit-file cover sheet</h1>"+
+    "<p class='cap'>Printed "+fd(today)+". Counts only. No client names are recorded on this sheet.</p>"+
+    "<h2>Result</h2>"+
+    "<p>The firm reconciles "+N(S.n)+" entities a month at "+N1(S.h)+" senior hours each, which is "+N(base.manual)+" hours a month.</p>"+
+    "<p>In the base case seniors get back "+N(base.saved)+" hours a month, worth "+$$(base.value)+" at "+$$(S.rate)+" an hour.</p>"+
+    "<p>In the bad case seniors get back "+N(bad.saved)+" hours a month, worth "+$$(bad.value)+", with the pilot starting on "+fd(badDate)+".</p>"+
+    "<p>"+(sc.days>0?"At the current pace the pilot starts on "+fd(sc.pilot)+", "+Math.round(sc.days/7)+" weeks from the print date.":"All documents are ready, so the pilot can start 0 weeks from the print date.")+" "+ticked+" of 12 documents are ticked.</p>"+
+    "<h2>Documents</h2><table><thead><tr><th>Document</th><th>Duration</th><th>Status</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+    "<h2>Review and sign-off</h2>"+
+    "<p class='cap'>A named senior reviews the AI-drafted chart of accounts mapping before first use, every unmatched bank line, and each month-end sign-off.</p>"+
+    "<div class='sign'><div><div class='line'></div><p class='cap'>Chart of accounts mapping reviewed by (name)</p></div><div><div class='line'></div><p class='cap'>Date</p></div></div>"+
+    "<div class='sign'><div><div class='line'></div><p class='cap'>Partner signature</p></div><div><div class='line'></div><p class='cap'>Date</p></div></div>";
+}
+
+function fill(){F.forEach(function(f){$(f).value=S[f]})}
+buildList();fill();note();
+F.forEach(function(f){$(f).addEventListener("input",render)});
+$("print").addEventListener("click",function(){window.print()});
+$("clear").addEventListener("click",function(){S.ticks={};render()});
+$("reset").addEventListener("click",function(){S=example();fill();render()});
+render();
+})();
+</script>
+</body>
+</html>
