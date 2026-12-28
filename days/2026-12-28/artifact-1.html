@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cheque Card: stalled LP pipeline check</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#3a3e44;color:#1d232b;font:11px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{position:relative;width:560px;height:400px;perspective:1200px}
+.face{position:absolute;inset:0;background:#f5f0e6;border-radius:6px;padding:9px 12px;display:none;flex-direction:column;gap:5px;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.card[data-side=front] #front,.card[data-side=back] #back,.card[data-side=data] #data{display:flex;animation:turn .32s ease-out}
+@keyframes turn{from{transform:rotateY(-80deg);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.face{animation:none!important}}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:1px solid #8c6d34;padding-bottom:4px}
+h1{font:600 18px/1 Georgia,"Iowan Old Style","Times New Roman",serif;margin:0;letter-spacing:.01em}
+h2{font:600 14px/1.1 Georgia,"Iowan Old Style","Times New Roman",serif;margin:0}
+.sub{margin:2px 0 0;color:#5a5f66;font-size:10px}
+.qs{display:flex;gap:8px}
+.qs label{display:flex;flex-direction:column;font-size:9px;color:#5a5f66;gap:1px}
+input,textarea{font:10.5px ui-monospace,Menlo,Consolas,monospace;border:1px solid #b9ae98;background:#fffdf8;color:#1d232b;padding:1px 3px;border-radius:2px}
+.qs input{width:66px;font-size:12px}
+.top{display:grid;grid-template-columns:1.15fr 1fr 1.1fr;gap:6px}
+.stamp{border:2px dashed #9c2f25;padding:3px 6px;color:#9c2f25}
+.cell{border:1px solid #cfc5b1;padding:3px 6px;background:#fbf8f1}
+.k{text-transform:uppercase;font-size:8.5px;letter-spacing:.04em;color:#5a5f66}
+.stamp .k{color:#9c2f25}
+.big{font:700 24px/1.05 ui-monospace,Menlo,Consolas,monospace}
+.mid{font:700 17px/1.15 ui-monospace,Menlo,Consolas,monospace}
+.s{font-size:9.5px;color:#4a4f56}
+.stamp .s{color:#7d2a22}
+.verdict{margin:0;padding:3px 6px;background:#e6efe3;border-left:3px solid #2f5d3a;font-size:10px}
+.verdict.fail{background:#f6e2de;border-left-color:#9c2f25}
+.verdict button{margin-left:6px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.case{border-top:3px solid #1d232b;padding:2px 5px 3px;background:#fbf8f1}
+.case.bad{border-color:#9c2f25}.case.good{border-color:#2f5d3a}
+h3{margin:0;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.in{font-size:8.5px;color:#5a5f66;margin:1px 0 2px}
+dl{display:grid;grid-template-columns:1fr auto;margin:0;column-gap:4px}
+dt{font-size:9.5px}dd{margin:0;font:600 10px ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.path{border:1px solid #cfc5b1;padding:3px 6px}
+.path.sc{border-color:#8c6d34}
+.path table{width:100%;border-collapse:collapse;font-size:9.5px}
+.path td{padding:0 2px 0 0}.path td.n{text-align:right;font:600 10px ui-monospace,Menlo,Consolas,monospace}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:8.5px;color:#5a5f66}
+.nav{display:flex;gap:4px;flex-shrink:0}
+button{font:inherit;font-size:10px;border:1px solid #1d232b;background:#1d232b;color:#f5f0e6;padding:2px 7px;border-radius:2px;cursor:pointer}
+button.ghost{background:transparent;color:#1d232b}
+button.on{background:#8c6d34;border-color:#8c6d34;color:#fff}
+.bk{display:grid;grid-template-columns:1fr 200px;gap:8px;flex:1;min-height:0}
+.listwrap{display:flex;flex-direction:column;min-height:0}
+#drop{margin:0;padding:0;list-style:none;overflow:auto;flex:1;border-top:1px solid #cfc5b1}
+#drop li{display:grid;grid-template-columns:16px 1fr auto;gap:4px;padding:2px 0;border-bottom:1px solid #e2d9c6;font-size:10px}
+#drop .r{font:600 10px ui-monospace,Menlo,Consolas,monospace;color:#8c6d34}
+#drop .w{font-size:9px;color:#4a4f56}
+#drop .tag{font-size:8.5px;color:#8c6d34}
+#drop .h{text-align:right;font:600 10px ui-monospace,Menlo,Consolas,monospace}
+#drop .lab{display:block;font-size:8.5px;color:#9c2f25;text-transform:uppercase}
+.locked{opacity:.35;filter:grayscale(1)}
+.lockmsg{font-size:9.5px;color:#9c2f25;margin:2px 0}
+.side{display:flex;flex-direction:column;gap:5px;font-size:9.5px}
+.side label{display:flex;flex-direction:column;gap:1px;font-weight:600}
+.side input{width:100%;font-size:11px}
+table.ai{border-collapse:collapse;width:100%;font-size:9.5px}
+table.ai th,table.ai td{border-bottom:1px solid #e2d9c6;padding:1px 2px;text-align:left}
+table.ai td.n{font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.seg{display:flex;gap:3px;align-items:center;font-size:9px;color:#5a5f66}
+.credits{font-size:8.5px;color:#5a5f66;border-top:1px solid #cfc5b1;padding-top:3px;margin:0}
+.dg{display:grid;grid-template-columns:1.1fr 1fr;gap:8px}
+textarea{width:100%;height:132px;font-size:9px;resize:vertical}
+.step{border-left:3px solid #8c6d34;padding:2px 6px;background:#fbf8f1;font-size:9.5px;margin:4px 0 0}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.sg label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:9px}
+.sg input{width:48px}
+.ct{border-collapse:collapse;font-size:9px;margin-top:4px;width:100%}
+.ct td,.ct th{padding:1px 2px;text-align:left}
+.ct input{width:40px}
+.err{color:#9c2f25;font-size:9px;min-height:11px;margin:2px 0}
+.fx{font-size:9px;color:#33383f;margin:0;padding-left:14px}
+.fx li{margin:0}
+.row{display:flex;gap:4px;margin-top:3px}
+@media (max-width:600px){
+ body{padding:8px;align-items:flex-start}
+ .card{width:calc(100vw - 16px);height:calc((100vw - 16px)*1.41)}
+ .hd{flex-wrap:wrap}
+ .top{grid-template-columns:1fr 1fr}.stamp{grid-column:1/3}
+ .bk,.dg{grid-template-columns:1fr}
+ .case{padding:2px 3px}
+}
+@media print{
+ @page{size:148mm 105mm;margin:0}
+ body{background:#fff;display:block;padding:0}
+ .card{width:auto;height:auto;perspective:none}
+ .face{display:flex!important;position:relative;width:148mm;height:105mm;box-shadow:none;border-radius:0;overflow:hidden;animation:none!important;break-after:page;page-break-after:always}
+ .nav,.verdict button{display:none}
+}
+</style>
+</head>
+<body>
+<div class="card" id="card" data-side="front">
+
+<section class="face" id="front" aria-label="Front of the card">
+ <div class="hd">
+  <div><h1>The Cheque Card</h1><p class="sub">Filter the LP list by cheque size and track record. Then count what is stuck.</p></div>
+  <div class="qs">
+   <label>1. Fund target, $M<input id="q-target" type="number" min="0" step="5" data-k="target"></label>
+   <label>2. Months since launch<input id="q-months" type="number" min="0" step="1" data-k="months"></label>
+  </div>
+ </div>
+ <div class="top">
+  <div class="stamp"><div class="k">Capital on stalled names</div><div class="big" id="o-risk">-</div><div class="s" id="o-risk-s"></div></div>
+  <div class="cell"><div class="k">Partner hours on names that will not close</div><div class="mid" id="o-hours">-</div><div class="s" id="o-hours-s"></div></div>
+  <div class="cell"><div class="k">Filter, run first</div><div class="s" id="o-filter"></div></div>
+ </div>
+ <p class="verdict" id="o-verdict"></p>
+ <div class="cases" id="o-cases"></div>
+ <div class="paths" id="o-paths"></div>
+ <div class="ft"><span>At risk = sum of indicated cheques on kept names past their stage age. All formulas on the Data side.</span><span class="nav"><button class="ghost" data-go="data">Data</button><button data-go="back">Turn over</button></span></div>
+</section>
+
+<section class="face" id="back" aria-label="Back of the card">
+ <div class="hd">
+  <h2 id="b-title">Names to stop calling</h2>
+  <div class="seg">Word on the list: <button class="ghost" data-label="Drop">Drop</button><button class="ghost" data-label="Pause">Pause</button></div>
+  <span class="nav"><button class="ghost" data-go="data">Data</button><button data-go="front">Turn over</button></span>
+ </div>
+ <div class="bk">
+  <div class="listwrap">
+   <p class="lockmsg" id="lockmsg">Greyed out until the IR head signs off in Reviewed by.</p>
+   <ol id="drop"></ol>
+  </div>
+  <div class="side">
+   <label>Reviewed by (IR head, required)<input id="rev" type="text" placeholder="Name and date" autocomplete="off"></label>
+   <div><div class="k">Fill track record: cost per pass</div>
+    <table class="ai" id="o-ai"></table></div>
+   <div class="s">The model reads 13F filings, pension board minutes and annual reports. It fills the cheque and the source line. A person checks each source and signs off before any name goes on the list. The model does not cut names.</div>
+   <div class="s">Drop or Pause is still open. Pause keeps the calls going.</div>
+  </div>
+ </div>
+ <p class="credits">Translator: the 148 &times; 105 mm card, two questions, the at-risk figure on the front. Locksmith: the ranked list on the back and the shortcut beside the usual path. Fund manager raising capital: cheque floor and track record first, stage-normal ages, your numbers before any fee. Don Quixote: rank by cheques written, not stated interest. Published by OuterHaven Advisory. Not investment, legal or tax advice. Fee terms and placement-agent rules depend on your agreements and jurisdiction. Enter your own.</p>
+</section>
+
+<section class="face" id="data" aria-label="Data side">
+ <div class="hd">
+  <h2>Data: paste the LP list</h2>
+  <span class="nav"><button class="ghost" data-go="back">Back</button><button data-go="front">Front</button></span>
+ </div>
+ <div class="dg">
+  <div>
+   <div class="k">Step 1. CSV, cheques in $M</div>
+   <textarea id="csv" data-k="csv" spellcheck="false" aria-label="LP list as CSV"></textarea>
+   <div class="err" id="err"></div>
+   <div class="row"><button class="ghost" id="reset">Reset example</button><button class="ghost" id="clear">Clear</button></div>
+   <p class="step"><b>Step 2. Fill track record (AI-read).</b> Run a model over 13F filings, pension board minutes and annual reports. It fills largest_cheque_24m and a source line marked "AI:". This page reads no files and makes no network calls. Blank cheque means no record.</p>
+  </div>
+  <div>
+   <div class="sg">
+    <label>Cheque floor, $M<input type="number" step="0.5" min="0" data-k="floor"></label>
+    <label>Raise length, months<input type="number" step="1" min="1" data-k="raise"></label>
+    <label>First close, % of target<input type="number" step="5" min="0" data-k="fc"></label>
+    <label>Partner h / name / month<input type="number" step="0.1" min="0" data-k="h"></label>
+    <label>Mgmt fee, %/yr (your LPA)<input type="number" step="0.1" min="0" data-k="fee"></label>
+    <label>Usual: retainer, $k/mo<input type="number" step="1" min="0" data-k="ret"></label>
+    <label>Usual: success fee, %<input type="number" step="0.1" min="0" data-k="usual"></label>
+    <label>Shortcut: success fee, %<input type="number" step="0.1" min="0" data-k="sc"></label>
+    <label>Analyst cost, $/h<input type="number" step="5" min="0" data-k="rate"></label>
+    <label>By hand, h / name<input type="number" step="0.05" min="0" data-k="hand"></label>
+    <label>AI review, h / name<input type="number" step="0.01" min="0" data-k="revh"></label>
+    <label>AI misread, bad case %<input type="number" step="5" min="0" data-k="mis"></label>
+    <label>Age: intro, days<input type="number" step="1" min="0" data-k="thr.intro"></label>
+    <label>Age: data room, days<input type="number" step="1" min="0" data-k="thr.dataroom"></label>
+    <label>Age: diligence, days<input type="number" step="1" min="0" data-k="thr.diligence"></label>
+    <label>Age: soft circle, days<input type="number" step="1" min="0" data-k="thr.soft"></label>
+   </div>
+   <table class="ct">
+    <tr><th>Case</th><th>Stalled lost %</th><th>Soft walk %</th><th>Slip, mo</th></tr>
+    <tr><td>Bad</td><td><input type="number" data-k="cases.bad.0"></td><td><input type="number" data-k="cases.bad.1"></td><td><input type="number" data-k="cases.bad.2"></td></tr>
+    <tr><td>Base</td><td><input type="number" data-k="cases.base.0"></td><td><input type="number" data-k="cases.base.1"></td><td><input type="number" data-k="cases.base.2"></td></tr>
+    <tr><td>Good</td><td><input type="number" data-k="cases.good.0"></td><td><input type="number" data-k="cases.good.1"></td><td><input type="number" data-k="cases.good.2"></td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="k">Formulas</div>
+ <ol class="fx">
+  <li>Screened out: indicated cheque &lt; floor, or largest cheque written in 24 months &lt; floor.</li>
+  <li>Stalled: kept, and days in stage &gt; stage age. Live: kept and within stage age.</li>
+  <li>At risk = sum of indicated cheques on stalled names. Months left = max(1, raise length &minus; months since launch).</li>
+  <li>Closes = live total &minus; soft walk &times; live soft circles + (1 &minus; stalled lost) &times; at risk.</li>
+  <li>Fees missed = fund target &times; mgmt fee &times; slip &divide; 12.</li>
+  <li>Dead-name hours = (screened + stalled names) &times; partner h per name per month &times; (months left + slip).</li>
+  <li>Usual cost = retainer &times; (months left + slip) + usual success fee &times; closes. Shortcut cost = shortcut success fee &times; closes.</li>
+  <li>First close = target &times; first close %. Survives when bad-case closes &ge; first close. Headroom = bad closes &minus; first close.</li>
+  <li>Track record by hand = names &times; hand h (bad: &times; 1.5). AI-read = names &times; review h (bad: + misread % &times; names &times; hand h).</li>
+  <li>Wrong cut = largest screened indicated cheque &times; mgmt fee, per year.</li>
+ </ol>
+</section>
+
+</div>
+<script>
+(function(){
+var EX_CSV=[
+"name,stage,days_in_stage,indicated_cheque,largest_cheque_24m,source",
+"Northfield State Pension,diligence,50,20,35,AI: board minutes 2026-09",
+"Brantwood University Endowment,soft circle,44,10,15,AI: annual report FY26",
+"Keel & Marsh Family Office,intro,62,5,2,AI: 13F 2026-Q2",
+"Ostrava Re Insurance,data room,38,15,25,AI: annual report 2025",
+"Calder Foundation,soft circle,18,8,12,AI: annual report 2025",
+"Rhyne Capital Fund of Funds,diligence,96,12,20,AI: 13F 2026-Q3",
+"Vellam Wealth Platform,intro,20,3,4,IR call notes",
+"Pemberly County Retirement,data room,70,10,18,AI: board minutes 2026-06",
+"Salt Lane Holdings,soft circle,25,6,9,AI: 13F 2026-Q3",
+"Torvik Sovereign Fund,intro,15,25,60,AI: annual report 2025",
+"Ashgrove Family Office,data room,52,4,6,IR call notes",
+"Meridian Firefighters Pension,diligence,40,15,22,AI: board minutes 2026-10",
+"Hollis Trust Co,soft circle,61,7,3,AI: 13F 2026-Q2",
+"Greywater Endowment,intro,88,5,8,AI: annual report FY26",
+"Lindqvist Single Family Office,intro,10,10,,",
+"Cobalt Bay Insurance,diligence,30,12,16,AI: annual report 2025"
+].join("\n");
+var DEF={target:150,months:11,floor:5,raise:18,fc:40,h:1.2,fee:2,ret:25,usual:2,sc:1.5,rate:120,hand:0.5,revh:0.05,mis:30,
+ thr:{intro:30,dataroom:45,diligence:75,soft:30},
+ cases:{bad:[100,50,6],base:[70,10,2],good:[40,0,0]},csv:EX_CSV};
+var KEY="chequecard.v1";
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var st=clone(DEF),label="Drop";
+try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);st=Object.assign(clone(DEF),p);st.thr=Object.assign(clone(DEF.thr),p.thr||{});st.cases=Object.assign(clone(DEF.cases),p.cases||{});}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function n(x){x=parseFloat(x);return isFinite(x)?x:0}
+function getK(k){var o=st;k.split(".").forEach(function(p){o=o==null?undefined:o[p]});return o}
+function setK(k,v){var ps=k.split("."),o=st;for(var i=0;i<ps.length-1;i++)o=o[ps[i]];o[ps[ps.length-1]]=v}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fM(x){return "$"+x.toFixed(1)+"M"}
+function fD(d){var a=Math.abs(d);return a>=1e6?"$"+(d/1e6).toFixed(2)+"M":a>=1e3?"$"+Math.round(d/1e3)+"k":"$"+Math.round(d)}
+function fH(h){return (h<10?h.toFixed(1):String(Math.round(h)))+" h"}
+var STN={intro:"intro",dataroom:"data room",diligence:"diligence",soft:"soft circle"};
+
+function cells(line){var out=[],cur="",q=false;for(var i=0;i<line.length;i++){var c=line[i];if(c=='"'){q=!q}else if(c==","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(function(x){return x.trim()})}
+function num(s){if(s==null)return NaN;s=String(s).replace(/[$,\s]/g,"").replace(/m$/i,"");return s===""?NaN:parseFloat(s)}
+function stageKey(s){s=(s||"").toLowerCase().replace(/[^a-z]/g,"");if(s.indexOf("soft")>=0)return"soft";if(s.indexOf("data")>=0)return"dataroom";if(s.indexOf("dilig")>=0||s==="dd")return"diligence";if(s.indexOf("intro")>=0)return"intro";return null}
+function parse(text){
+ var lines=String(text||"").split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean),rows=[],errs=[];
+ if(!lines.length)return{rows:rows,errs:errs};
+ var cols=["name","stage","days_in_stage","indicated_cheque","largest_cheque_24m","source"],idx={},start=0,h=cells(lines[0].toLowerCase());
+ cols.forEach(function(c,i){idx[c]=i});
+ if(h.indexOf("name")>=0&&h.indexOf("stage")>=0){start=1;cols.forEach(function(c){var j=h.indexOf(c);idx[c]=j})}
+ for(var i=start;i<lines.length;i++){
+  var c=cells(lines[i]),name=c[idx.name],sk=stageKey(c[idx.stage]),d=num(c[idx.days_in_stage]),ind=num(c[idx.indicated_cheque]),tr=idx.largest_cheque_24m>=0?num(c[idx.largest_cheque_24m]):NaN;
+  if(!name||!isFinite(d)||!isFinite(ind)){errs.push("line "+(i+1));continue}
+  var unk=!sk;rows.push({name:name,stage:sk||"intro",unk:unk,days:d,ind:ind,track:isFinite(tr)?tr:NaN,src:idx.source>=0?(c[idx.source]||""):""});
+ }
+ return{rows:rows,errs:errs};
+}
+function analyse(rows,F){
+ var a={screen:[],stalled:[],live:[],floorN:0,trackN:0,risk:0,liveTot:0,softLive:0,keptTot:0};
+ rows.forEach(function(r){
+  var thr=n(st.thr[r.stage]),x=Object.assign({},r,{thr:thr});
+  if(r.ind<F){x.status="floor";a.floorN++;a.screen.push(x)}
+  else if(!(r.track>=F)){x.status="track";a.trackN++;a.screen.push(x)}
+  else if(r.days>thr){x.status="stalled";a.stalled.push(x);a.risk+=r.ind;a.keptTot+=r.ind}
+  else{x.status="live";a.live.push(x);a.liveTot+=r.ind;a.keptTot+=r.ind;if(r.stage==="soft")a.softLive+=r.ind}
+ });
+ return a;
+}
+function caseOf(a,key,M){
+ var c=st.cases[key],ps=n(c[0])/100,pw=n(c[1])/100,slip=n(c[2]);
+ var closed=Math.max(0,a.liveTot-pw*a.softLive+(1-ps)*a.risk);
+ var dead=a.screen.length+a.stalled.length,months=M+slip;
+ return{ps:ps,pw:pw,slip:slip,closed:closed,
+  missed:n(st.target)*1e6*n(st.fee)/100*slip/12,
+  deadH:dead*n(st.h)*months,
+  usual:n(st.ret)*1000*months+n(st.usual)/100*closed*1e6,
+  sc:n(st.sc)/100*closed*1e6};
+}
+
+function render(){
+ var P=parse(st.csv),rows=P.rows;
+ $("err").textContent=P.errs.length?(P.errs.length+" row(s) skipped, check "+P.errs.slice(0,4).join(", ")+". Needs name, stage, days, indicated cheque."):(rows.some(function(r){return r.unk})?"Unknown stage read as intro on some rows.":"");
+ var F=n(st.floor),M=Math.max(1,n(st.raise)-n(st.months)),T=n(st.target),FC=T*n(st.fc)/100;
+ var a=analyse(rows,F);
+ if(!rows.length){
+  $("o-risk").textContent="-";$("o-risk-s").textContent="No names yet.";$("o-hours").textContent="-";$("o-hours-s").textContent="";
+  $("o-filter").textContent="Paste an LP list on the Data side.";
+  var v=$("o-verdict");v.className="verdict fail";v.textContent="No result. The card needs at least one name.";
+  $("o-cases").innerHTML="";$("o-paths").innerHTML="";$("drop").innerHTML="";$("o-ai").innerHTML="";lock();return;
+ }
+ var C={bad:caseOf(a,"bad",M),base:caseOf(a,"base",M),good:caseOf(a,"good",M)};
+ var kept=a.stalled.length+a.live.length,dead=a.screen.length+a.stalled.length;
+ $("o-risk").textContent=fM(a.risk);
+ $("o-risk-s").textContent=a.stalled.length+" of "+kept+" kept names past stage age. Raise is in month "+n(st.months)+", "+M+" left.";
+ $("o-hours").textContent=fH(C.base.deadH);
+ $("o-hours-s").textContent=dead+" names \u00d7 "+n(st.h)+" h \u00d7 "+(M+C.base.slip)+" months, base case. These names were never live or are past stage age.";
+ $("o-filter").textContent=rows.length+" names pasted. "+a.screen.length+" screened out: "+a.floorN+" under the "+fM(F)+" floor, "+a.trackN+" with no cheque that size in 24 months. "+kept+" kept, "+fM(a.keptTot)+" indicated.";
+
+ var v=$("o-verdict"),bc=C.bad.closed;
+ if(bc>=FC){
+  v.className="verdict";
+  v.innerHTML="<b>Bad case survives.</b> Kept names close "+fM(bc)+" against a "+fM(FC)+" first close. Another "+fM(bc-FC)+" could walk before it breaks.";
+ }else{
+  var safe=null;
+  for(var f=F-0.5;f>=0;f-=0.5){var a2=analyse(rows,f),c2=caseOf(a2,"bad",M);if(c2.closed>=FC){safe={f:f,closed:c2.closed,add:(a2.live.length+a2.stalled.length)-kept};break}}
+  v.className="verdict fail";
+  if(safe){v.innerHTML="<b>Safer setting first: cheque floor "+fM(safe.f)+".</b> It keeps "+safe.add+" more names and the bad case closes "+fM(safe.closed)+" against "+fM(FC)+". At "+fM(F)+" the bad case closes "+fM(bc)+" and does not survive. <button id='usesafe'>Use "+fM(safe.f)+"</button>";
+   $("usesafe").onclick=function(){st.floor=safe.f;sync();render();save()};}
+  else v.innerHTML="<b>Bad case does not survive.</b> It closes "+fM(bc)+" against a "+fM(FC)+" first close. No floor setting closes the "+fM(FC-bc)+" gap. Add names or set a smaller first close.";
+ }
+
+ var lab={bad:"Bad",base:"Base",good:"Good"},h="";
+ ["bad","base","good"].forEach(function(k){var c=C[k];
+  h+="<div class='case "+k+"'><h3>"+lab[k]+"</h3><p class='in'>Stalled lost "+Math.round(c.ps*100)+"% \u00b7 soft circles walk "+Math.round(c.pw*100)+"% \u00b7 slip "+c.slip+" mo</p><dl>"+
+  "<dt>Closes</dt><dd>"+fM(c.closed)+"</dd><dt>vs first close</dt><dd>"+(c.closed>=FC?"+":"")+fM(c.closed-FC)+"</dd><dt>Fees missed in slip</dt><dd>"+fD(c.missed)+"</dd><dt>Dead-name hours</dt><dd>"+fH(c.deadH)+"</dd></dl></div>";});
+ $("o-cases").innerHTML=h;
+
+ var big=a.screen.slice().sort(function(x,y){return y.ind-x.ind})[0];
+ var wrong=big?fD(big.ind*1e6*n(st.fee)/100)+"/yr if "+esc(big.name)+" ("+fM(big.ind)+") was cut by mistake. IR sign-off is the check.":"No names screened out.";
+ $("o-paths").innerHTML=
+  "<div class='path'><h3>Usual path</h3><p class='in'>Agent on "+fD(n(st.ret)*1000)+"/month retainer plus "+n(st.usual)+"% on close works all "+rows.length+" names.</p><table>"+
+  "<tr><td>Base</td><td class='n'>"+fD(C.base.usual)+"</td><td class='n'>"+fH(C.base.deadH)+"</td></tr>"+
+  "<tr><td>Bad</td><td class='n'>"+fD(C.bad.usual)+"</td><td class='n'>"+fH(C.bad.deadH)+"</td></tr>"+
+  "<tr><td>If nothing closes</td><td class='n'>"+fD(n(st.ret)*1000*(M+C.bad.slip))+"</td><td class='n'>"+fH(C.bad.deadH)+"</td></tr></table></div>"+
+  "<div class='path sc'><h3>Shortcut: filter first</h3><p class='in'>"+n(st.sc)+"% only on capital that closes from the "+kept+" kept names. "+dead+" names off the call sheet.</p><table>"+
+  "<tr><td>Base</td><td class='n'>"+fD(C.base.sc)+"</td><td class='n'>0 h</td></tr>"+
+  "<tr><td>Bad</td><td class='n'>"+fD(C.bad.sc)+"</td><td class='n'>0 h</td></tr>"+
+  "<tr><td>If nothing closes</td><td class='n'>$0</td><td class='n'>0 h</td></tr></table><p class='in'>Bad-case risk: "+wrong+"</p></div>";
+
+ // back
+ var list=a.screen.concat(a.stalled).map(function(r){r.sunk=r.days/30*n(st.h);return r}).sort(function(x,y){return y.sunk-x.sunk});
+ $("b-title").textContent=(label==="Drop"?"Names to stop calling":"Names to pause")+", ranked by partner hours spent";
+ $("drop").innerHTML=list.map(function(r,i){
+  var why=r.status==="floor"?"Indicated "+fM(r.ind)+" is under the "+fM(F)+" floor.":r.status==="track"?(isFinite(r.track)&&r.track>0?"Largest cheque in 24 months "+fM(r.track)+", under the floor.":"No cheque on record in 24 months."):r.days+" days in "+STN[r.stage]+". Normal is "+r.thr+". "+fM(r.ind)+" at risk.";
+  var src=r.src?(/^ai:/i.test(r.src)?"AI-read \u00b7 "+r.src.replace(/^ai:\s*/i,""):"Entered \u00b7 "+r.src):"No source";
+  return "<li><span class='r'>"+(i+1)+"</span><span><b>"+esc(r.name)+"</b> <span class='w'>"+esc(why)+"</span><br><span class='tag'>"+esc(src)+"</span></span><span class='h'><span class='lab'>"+label+"</span>"+fH(r.sunk)+"</span></li>";
+ }).join("")||"<li><span></span><span>No names to "+label.toLowerCase()+". Every kept name is within stage age.</span><span></span></li>";
+
+ var N=rows.length,hb=N*n(st.hand),hbB=hb*1.5,ai=N*n(st.revh),aiB=ai+n(st.mis)/100*N*n(st.hand),r=n(st.rate);
+ $("o-ai").innerHTML="<tr><th>"+N+" names</th><th>Base</th><th>Bad</th></tr>"+
+  "<tr><td>By hand</td><td class='n'>"+fH(hb)+" \u00b7 "+fD(hb*r)+"</td><td class='n'>"+fH(hbB)+" \u00b7 "+fD(hbB*r)+"</td></tr>"+
+  "<tr><td>AI-read + review</td><td class='n'>"+fH(ai)+" \u00b7 "+fD(ai*r)+"</td><td class='n'>"+fH(aiB)+" \u00b7 "+fD(aiB*r)+"</td></tr>";
+ lock();
+ document.querySelectorAll("[data-label]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-label")===label)});
+}
+function lock(){var ok=$("rev").value.trim().length>0;$("drop").classList.toggle("locked",!ok);$("lockmsg").style.display=ok?"none":"block"}
+
+function sync(){document.querySelectorAll("[data-k]").forEach(function(el){var v=getK(el.getAttribute("data-k"));el.value=v==null?"":v})}
+document.querySelectorAll("[data-k]").forEach(function(el){
+ el.addEventListener("input",function(){var k=el.getAttribute("data-k");setK(k,el.tagName==="TEXTAREA"?el.value:(el.value===""?"":parseFloat(el.value)));render();save()});
+});
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){$("card").setAttribute("data-side",b.getAttribute("data-go"))})});
+document.querySelectorAll("[data-label]").forEach(function(b){b.addEventListener("click",function(){label=b.getAttribute("data-label");render()})});
+$("rev").addEventListener("input",lock);
+$("reset").addEventListener("click",function(){st=clone(DEF);sync();render();save()});
+$("clear").addEventListener("click",function(){st.csv="";sync();render();save()});
+sync();render();
+})();
+</script>
+</body>
+</html>
