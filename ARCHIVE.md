@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 83 days recorded.
+Every daily team and the asset it made, newest first. 84 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2026-12-29](days/2026-12-29/) | Before and After the Room | Cobbler · Tailor · Investment banker · Scheherazade | Saves the input in the browser and restores it on reload. | [asset](days/2026-12-29/artifact-1.html) |
 | [2026-12-28](days/2026-12-28/) | The Cheque Card | Translator · Locksmith · Fund manager raising capital · Don Quixote | Fits in a postcard-sized area. | [asset](days/2026-12-28/artifact-1.html) |
 | [2026-12-27](days/2026-12-27/) | The Drydown List | Perfumer · Beekeeper · Accounting firm partner · Sisyphus | Every result appears in a full sentence as well as a number. | [asset](days/2026-12-27/artifact-1.html) |
 | [2026-12-26](days/2026-12-26/) | The Unlabelled Case | Museum curator · Stand-up comedian · Private equity principal · Benjamin Franklin | No more than two levels of heading. | [asset](days/2026-12-26/artifact-1.html) |

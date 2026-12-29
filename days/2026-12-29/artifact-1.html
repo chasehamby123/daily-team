@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and After the Room: buyer meeting prep sheet</title>
+<style>
+:root{
+  --paper:#f5f1e8; --card:#fffdf8; --ink:#1c2330; --muted:#5b6170;
+  --navy:#1f3350; --leather:#7a4a2a; --thread:#a8774f; --line:#d9d0bf;
+  --bad:#8a2a1e; --good:#2f5a34; --base:#1f3350;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans)}
+header.top{padding:18px 20px 10px;border-bottom:2px solid var(--navy);background:var(--card)}
+header.top h1{font:600 26px/1.15 var(--serif);margin:0 0 4px;color:var(--navy)}
+header.top p{margin:0;color:var(--muted);max-width:60em}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:16px}
+.stitch{border:1.5px dashed var(--thread);border-radius:6px;padding:12px;margin:10px 0}
+h2{font:600 18px/1.2 var(--serif);margin:0 0 8px;color:var(--navy)}
+h3{font:600 14px/1.2 var(--sans);margin:12px 0 6px;color:var(--leather);text-transform:uppercase;letter-spacing:.04em}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;font:15px var(--sans);color:var(--ink);background:#fff;border:1px solid #c9bfab;border-radius:4px;padding:7px 8px}
+textarea{min-height:58px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 10px}
+.help{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:600 14px var(--sans);border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:4px;padding:8px 12px;cursor:pointer}
+button.ghost{background:transparent;color:var(--navy)}
+button:disabled{background:#b8bcc4;border-color:#b8bcc4;color:#fff;cursor:not-allowed}
+.status{font-size:12.5px;color:var(--muted);margin-top:6px}
+.q{background:#eef1f6;border-left:4px solid var(--navy);padding:8px 12px;border-radius:4px}
+/* sheet */
+#sheet{background:#fff;border:1px solid #bfb6a4;padding:18px 20px;font-size:14px}
+#sheet .shead{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+#sheet .shead h2{margin:0;font-size:19px;color:var(--ink)}
+#sheet .meta{font-size:12.5px;color:var(--muted)}
+#sheet .gap{font:600 12.5px var(--mono);text-align:right;white-space:nowrap}
+#sheet .draft{font:600 12px var(--sans);color:var(--bad);border:1px solid var(--bad);display:inline-block;padding:2px 6px;margin:8px 0 0;letter-spacing:.03em}
+#sheet .signed{font:600 12px var(--sans);color:var(--good);margin:8px 0 0}
+#sheet ol.agenda{list-style:none;padding:0;margin:10px 0}
+#sheet ol.agenda li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #e6e0d4}
+#sheet .t{font:600 13px var(--mono);color:var(--leather)}
+#sheet .it b{display:block}
+#sheet ul.nums{margin:4px 0 8px;padding-left:18px}
+#sheet ul.nums li{margin:2px 0}
+#sheet .next{border-top:1.5px solid var(--ink);padding-top:6px;margin-top:6px}
+#sheet .sign{margin-top:10px;font-size:12.5px;color:var(--muted)}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{font:600 13px var(--sans);border-bottom:2px solid var(--ink)}
+.tbl .sub td{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;text-align:left}
+.c-bad{color:var(--bad)} .c-base{color:var(--base)} .c-good{color:var(--good)}
+.scroll{overflow-x:auto}
+.verdict{margin:10px 0 0;padding:8px 12px;border-radius:4px;background:#eef3ee;border-left:4px solid var(--good)}
+.verdict.fail{background:#f7ecea;border-left-color:var(--bad)}
+.formula{font:12.5px/1.5 var(--mono);background:#f3efe6;border:1px solid var(--line);border-radius:4px;padding:8px 10px;white-space:pre-wrap;margin-top:8px}
+.big{font:600 22px var(--serif);color:var(--navy)}
+.pass{color:var(--good);font-weight:600} .failt{color:var(--bad);font-weight:600}
+footer{max-width:1240px;margin:0 auto;padding:10px 16px 30px;font-size:12.5px;color:var(--muted)}
+footer p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff}
+  body *{visibility:hidden}
+  #sheet,#sheet *{visibility:visible}
+  #sheet{position:absolute;left:0;top:0;width:100%;border:0;padding:0;font-size:12.5px}
+  #sheet .draft{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Before and After the Room</h1>
+  <p>One buyer, one meeting. Fill in the left side before the meeting. The right side is a one-page 30-minute agenda and the numbers to bring. After the meeting, record what the buyer said. It saves in this browser and opens the next round already filled in.</p>
+</header>
+
+<main>
+<div class="grid">
+  <!-- LEFT: before and after -->
+  <div>
+    <section class="card">
+      <h2>Before the room</h2>
+      <div class="row">
+        <div>
+          <label for="buyer">Buyer name</label>
+          <input id="buyer" data-k="buyer" data-s="r" autocomplete="off">
+        </div>
+        <div>
+          <label for="round">Round</label>
+          <select id="round"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </div>
+        <div>
+          <label for="saved">Saved buyers</label>
+          <select id="saved"><option value="">None</option></select>
+        </div>
+      </div>
+      <p class="help">Each buyer saves under its own name. A new round starts with the last round's figures and notes.</p>
+      <div class="row">
+        <div>
+          <label for="btype">Buyer type</label>
+          <select id="btype" data-k="btype" data-s="r"><option>Strategic</option><option>Sponsor</option><option>Family office</option><option>Other</option></select>
+        </div>
+        <div>
+          <label for="mdate">Meeting date</label>
+          <input id="mdate" type="date" data-k="mdate" data-s="r">
+        </div>
+      </div>
+      <label for="recap">Where last round left off</label>
+      <textarea id="recap" data-k="recap" data-s="r"></textarea>
+      <label for="goal">Buyer's goal</label>
+      <textarea id="goal" data-k="goal" data-s="r"></textarea>
+      <div class="row">
+        <div><label for="ceiling">Buyer ceiling ($M)</label><input id="ceiling" type="number" step="0.1" data-k="ceiling" data-s="r"></div>
+        <div><label for="rlow">Asking range low ($M)</label><input id="rlow" type="number" step="0.1" data-k="rlow" data-s="r"></div>
+        <div><label for="rhigh">Asking range high ($M)</label><input id="rhigh" type="number" step="0.1" data-k="rhigh" data-s="r"></div>
+        <div><label for="ebitda">LTM EBITDA ($M)</label><input id="ebitda" type="number" step="0.1" data-k="ebitda" data-s="r"></div>
+      </div>
+      <label for="timeline">Buyer's timeline</label>
+      <input id="timeline" data-k="timeline" data-s="r">
+      <label for="objection">Last objection</label>
+      <textarea id="objection" data-k="objection" data-s="r"></textarea>
+      <label for="nextstep">One next step to ask for</label>
+      <input id="nextstep" data-k="nextstep" data-s="r">
+      <label for="tranche">What they see next time, if they come back</label>
+      <input id="tranche" data-k="tranche" data-s="r">
+      <p class="help">The next data room folder, a quarter close, or a site visit. It stays on your sheet. Nothing is sent to the buyer.</p>
+      <label for="extra">Other numbers to bring (one per line)</label>
+      <textarea id="extra" data-k="extra" data-s="r"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>After the room</h2>
+      <p class="help">Fill in within the hour. These notes open the next round.</p>
+      <label for="a_moved">What moved</label>
+      <textarea id="a_moved" data-k="a_moved" data-s="r"></textarea>
+      <label for="a_stuck">What did not move</label>
+      <textarea id="a_stuck" data-k="a_stuck" data-s="r"></textarea>
+      <label for="a_said">What the buyer said, in their words</label>
+      <textarea id="a_said" data-k="a_said" data-s="r"></textarea>
+      <div class="btns">
+        <button type="button" id="nextRound">Start next round from these notes</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT: sheet -->
+  <div>
+    <section class="card">
+      <div id="sheet" aria-live="polite"></div>
+      <label for="signoff">MD sign-off (name)</label>
+      <input id="signoff" data-k="signoff" data-s="r" placeholder="Name of the MD who checked every number">
+      <p class="help">The sheet stays a draft until a name is entered. Then it prints on one page.</p>
+      <div class="btns">
+        <button type="button" id="printBtn" disabled>Print the sheet</button>
+        <button type="button" class="ghost" id="clearBtn">Clear this round</button>
+        <button type="button" class="ghost" id="exampleBtn">Load the worked example</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+  </div>
+</div>
+
+<section class="card">
+  <h2>What a quiet buyer costs, by the month</h2>
+  <div class="q">
+    <div class="row">
+      <div><label for="ev">Question 1. Mandate enterprise value ($M)</label><input id="ev" type="number" step="1" data-k="ev" data-s="d"></div>
+      <div><label for="quiet">Question 2. Weeks this buyer has been quiet</label><input id="quiet" type="number" step="1" min="0" data-k="quiet" data-s="d"></div>
+    </div>
+  </div>
+  <h3>Your settings</h3>
+  <p class="help">Fee rate comes from your engagement letter. Team cost and hourly cost come from your firm. Enter your own. This page does arithmetic. It is not investment, legal, or tax advice.</p>
+  <div class="row">
+    <div><label for="feerate">Success fee (% of EV)</label><input id="feerate" type="number" step="0.1" data-k="feerate" data-s="d"></div>
+    <div><label for="teamcost">Deal team cost per month ($)</label><input id="teamcost" type="number" step="1000" data-k="teamcost" data-s="d"></div>
+    <div><label for="nbuyers">Buyers in the process</label><input id="nbuyers" type="number" step="1" min="1" data-k="nbuyers" data-s="d"></div>
+    <div><label for="rounds">Rounds planned</label><input id="rounds" type="number" step="1" min="1" data-k="rounds" data-s="d"></div>
+    <div><label for="rate">Prep cost per hour ($)</label><input id="rate" type="number" step="10" data-k="rate" data-s="d"></div>
+    <div><label for="hhand">Prep hours by hand, per pack</label><input id="hhand" type="number" step="0.1" data-k="hhand" data-s="d"></div>
+    <div><label for="hdraft">Prep hours from draft, with review</label><input id="hdraft" type="number" step="0.05" data-k="hdraft" data-s="d"></div>
+    <div><label for="model">AI model calls per pack ($)</label><input id="model" type="number" step="1" data-k="model" data-s="d"></div>
+  </div>
+
+  <div class="stitch" id="perMonth"></div>
+
+  <h3>Three cases</h3>
+  <div class="scroll"><table class="tbl" id="cases"></table></div>
+  <div id="verdict"></div>
+  <div class="formula" id="caseFormula"></div>
+</section>
+
+<section class="card">
+  <h2>Prep by hand, or from a draft</h2>
+  <p class="help">Same inputs. The usual path is three hours per buyer per round. The shortcut is a draft built from this form, wording tidied by an AI tool if you use one, then reviewed.</p>
+  <div class="scroll"><table class="tbl" id="paths"></table></div>
+  <div id="pathNote"></div>
+  <h3>What a person still reviews</h3>
+  <ul>
+    <li>Buyer ceiling and asking range, checked against the model.</li>
+    <li>The gap figure at minute twenty.</li>
+    <li>The next-tranche line: the buyer must be cleared to see it.</li>
+    <li>Every number on the sheet, signed by the MD before printing.</li>
+  </ul>
+  <div class="formula" id="pathFormula"></div>
+</section>
+
+<section class="card">
+  <h2>Test set: three hand-built agendas</h2>
+  <p class="help">Built by hand for a strategic buyer, a sponsor, and a family office. The page checks its draft against them on every load. Still open: the team has not agreed whether you should also run three by hand on your own deal before using the draft.</p>
+  <div class="scroll"><table class="tbl" id="tests"></table></div>
+</section>
+</main>
+
+<footer>
+  <p>Credits. Cobbler: the before-and-after form, the saved rounds, and the cost checks. Tailor: the gap at minute twenty, its figure top right, and the three hand-built test cases. Investment banker (buyer): print only, no send, one next step. Scheherazade: the closing line that names what the buyer sees if they come back.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var PREFIX = "oh-room:buyer:", LAST = "oh-room:last";
+var storageOK = true;
+
+var EXAMPLE = {
+  deal:{ev:60, quiet:5, feerate:2, teamcost:40000, nbuyers:8, rounds:3, rate:250, hhand:3, hdraft:0.67, model:35},
+  round:{
+    buyer:"Harbor Ridge Capital", btype:"Sponsor", mdate:"",
+    recap:"Round 1: management presentation done. Buyer asked for revenue by customer.",
+    goal:"Add-on to its specialty packaging platform. Wants the plant under its own ops team within 90 days of close.",
+    ceiling:54, rlow:60, rhigh:66, ebitda:7.5,
+    timeline:"Sign by end of March, close by June",
+    objection:"Top customer is 31% of revenue.",
+    nextstep:"Buyer confirms whether $54M is firm before the management call.",
+    tranche:"Q4 close and top-10 customer contract terms, data room folder 4.",
+    extra:"Top customer share: 31% of revenue\nTop-10 contracts running past 2028: 7 of 10\nCapex, last 3 years: $1.1M, $0.9M, $1.4M",
+    a_moved:"", a_stuck:"", a_said:"", signoff:""
+  },
+  roundNo:"2"
+};
+
+var $ = function(id){return document.getElementById(id);};
+var fields = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+var store = {rounds:{}, deal:{}, current:"1"};
+var committedName = "";
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0;}
+function money(x){var s=Math.round(Math.abs(x)).toLocaleString("en-US");return (x<0?"\u2212$":"$")+s;}
+function fmtM(m){return (m<0?"\u2212$":"$")+Math.abs(m).toFixed(1)+"M";}
+function fmtMoneyBig(x){return Math.abs(x)>=1e6?fmtM(x/1e6):money(x);}
+
+/* storage, always wrapped */
+function sGet(k){try{return localStorage.getItem(k);}catch(e){storageOK=false;return null;}}
+function sSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){storageOK=false;return false;}}
+function sDel(k){try{localStorage.removeItem(k);}catch(e){storageOK=false;}}
+function sKeys(){var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PREFIX)===0)out.push(k.slice(PREFIX.length));}}catch(e){storageOK=false;}return out.sort();}
+
+function readScope(s){var o={};fields.forEach(function(f){if(f.dataset.s===s)o[f.dataset.k]=f.value;});return o;}
+function writeScope(s,o){fields.forEach(function(f){if(f.dataset.s===s){var v=o&&o[f.dataset.k];f.value=(v==null?"":v);}});}
+
+function save(){
+  var name=committedName.trim();
+  if(!name)return;
+  store.rounds[store.current]=readScope("r");
+  store.deal=readScope("d");
+  var ok=sSet(PREFIX+name,JSON.stringify(store));
+  sSet(LAST,name);
+  setStatus(ok?"Saved in this browser under \u201c"+name+"\u201d, round "+store.current+".":"Storage is blocked in this browser. The page works, but nothing will be kept after reload.");
+  refreshSaved();
+}
+function setStatus(t){$("status").textContent=t;}
+
+function loadBuyer(name){
+  var raw=sGet(PREFIX+name);
+  if(!raw)return false;
+  try{store=JSON.parse(raw);}catch(e){return false;}
+  if(!store.rounds)store.rounds={};
+  committedName=name;
+  writeScope("d",store.deal||{});
+  var cur=store.current||"1";
+  $("round").value=cur;
+  writeScope("r",store.rounds[cur]||{buyer:name});
+  $("buyer").value=name;
+  return true;
+}
+
+function loadExample(){
+  store={rounds:{},deal:EXAMPLE.deal,current:EXAMPLE.roundNo};
+  store.rounds[EXAMPLE.roundNo]=JSON.parse(JSON.stringify(EXAMPLE.round));
+  committedName=EXAMPLE.round.buyer;
+  writeScope("d",EXAMPLE.deal);
+  writeScope("r",EXAMPLE.round);
+  $("round").value=EXAMPLE.roundNo;
+}
+
+function carryForward(prev){
+  var r=JSON.parse(JSON.stringify(prev||{}));
+  var recap=[];
+  if(prev){
+    if(prev.a_moved)recap.push("Moved: "+prev.a_moved);
+    if(prev.a_stuck)recap.push("Held: "+prev.a_stuck);
+  }
+  if(recap.length)r.recap=recap.join(" ");
+  if(prev&&prev.a_said)r.objection=prev.a_said;
+  r.a_moved="";r.a_stuck="";r.a_said="";r.signoff="";r.mdate="";
+  return r;
+}
+
+function switchRound(n){
+  store.rounds[store.current]=readScope("r");
+  store.current=n;
+  if(store.rounds[n]){writeScope("r",store.rounds[n]);}
+  else{
+    var p=store.rounds[String(Number(n)-1)];
+    var r=carryForward(p||readScope("r"));
+    r.buyer=committedName;
+    writeScope("r",r);
+  }
+  $("buyer").value=committedName;
+  save();render();
+}
+
+function refreshSaved(){
+  var sel=$("saved"),names=sKeys(),cur=committedName;
+  sel.innerHTML='<option value="">'+(names.length?"Choose":"None")+'</option>'+names.map(function(n){return '<option'+(n===cur?" selected":"")+'>'+esc(n)+'</option>';}).join("");
+}
+
+/* sheet model, also used by tests */
+function gapOf(r){return num(r.ceiling)-num(r.rlow);}
+function gapText(g){return g<0?"Gap "+fmtM(-g)+" short":"Clears range low by "+fmtM(g);}
+function buildSheet(r,roundNo){
+  var g=gapOf(r),eb=num(r.ebitda);
+  var mult=function(m){return eb>0?(m/eb).toFixed(1)+"x":"n/a";};
+  var gapItem=g<0
+    ? "Their ceiling "+fmtM(num(r.ceiling))+" against the range "+fmtM(num(r.rlow))+"\u2013"+fmtM(num(r.rhigh))+". Gap "+fmtM(-g)+". Decide what closes it: price, structure, or scope."
+    : "Their ceiling "+fmtM(num(r.ceiling))+" clears the range low "+fmtM(num(r.rlow))+" by "+fmtM(g)+". Hold the range. Do not offer to meet lower.";
+  var items=[
+    {t:"0\u20135",h:"Open",d:r.recap||("Recap where round "+(Number(roundNo)-1||1)+" left off.")},
+    {t:"5\u201320",h:"Buyer goal",d:(r.goal||"State the buyer's goal.")+(r.timeline?" Timeline: "+r.timeline+".":"")+(r.objection?" Answer the last objection: "+r.objection:"")},
+    {t:"20\u201325",h:"The gap",d:gapItem},
+    {t:"25\u201330",h:"Next step and what comes next",d:"Ask for: "+(r.nextstep||"one next step")+" If they come back: "+(r.tranche||"name what they see next time.")}
+  ];
+  var nums=[
+    "Buyer ceiling: "+fmtM(num(r.ceiling))+" ("+mult(num(r.ceiling))+" LTM EBITDA)",
+    "Asking range: "+fmtM(num(r.rlow))+"\u2013"+fmtM(num(r.rhigh))+" ("+mult(num(r.rlow))+"\u2013"+mult(num(r.rhigh))+")",
+    "Gap: "+(g<0?fmtM(g):"+"+fmtM(g)),
+    "LTM EBITDA: "+fmtM(eb)
+  ];
+  String(r.extra||"").split("\n").forEach(function(l){l=l.trim();if(l)nums.push(l);});
+  return {gap:g,items:items,nums:nums,last:items[3].d};
+}
+
+function render(){
+  var r=readScope("r"),d=readScope("d"),roundNo=store.current||$("round").value;
+  var s=buildSheet(r,roundNo),signed=String(r.signoff||"").trim();
+  var h='<div class="shead"><div><h2>'+esc(r.buyer||"Buyer")+'</h2><div class="meta">'+esc(r.btype)+' \u00b7 Round '+esc(roundNo)+(r.mdate?' \u00b7 '+esc(r.mdate):'')+' \u00b7 30 minutes</div></div>'+
+    '<div class="gap">'+esc(gapText(s.gap))+'</div></div>';
+  h+=signed?'<div class="signed">Signed off: '+esc(signed)+'</div>':'<div class="draft">DRAFT \u2014 MD SIGN-OFF REQUIRED</div>';
+  h+='<h3>Agenda</h3><ol class="agenda">'+s.items.map(function(it){return '<li><span class="t">'+it.t+'</span><span class="it"><b>'+esc(it.h)+'</b>'+esc(it.d)+'</span></li>';}).join("")+'</ol>';
+  h+='<h3>Numbers to bring</h3><ul class="nums">'+s.nums.map(function(n){return '<li>'+esc(n)+'</li>';}).join("")+'</ul>';
+  h+='<div class="next"><b>One next step:</b> '+esc(r.nextstep||"")+'</div>';
+  h+='<div class="sign">For the banker only. Not for the buyer or the client.</div>';
+  $("sheet").innerHTML=h;
+  $("printBtn").disabled=!signed;
+  renderCases(d);
+}
+
+function cases(d){
+  var ev=num(d.ev),fee=ev*1e6*num(d.feerate)/100,C=num(d.teamcost),N=Math.max(1,Math.round(num(d.nbuyers))),R=Math.max(1,Math.round(num(d.rounds)));
+  var rate=num(d.rate),hh=num(d.hhand),hd=num(d.hdraft),m=num(d.model);
+  var baseSlip=num(d.quiet)/4.33;
+  var spec={
+    bad:{slip:Math.max(6,3*baseSlip),buyers:Math.floor(N/2)||1,hand:hh*1.33,draft:hd*2.25,model:m*2},
+    base:{slip:baseSlip,buyers:N,hand:hh,draft:hd,model:m},
+    good:{slip:0,buyers:N,hand:hh*0.85,draft:hd*0.75,model:m}
+  };
+  var out={};
+  Object.keys(spec).forEach(function(k){
+    var c=spec[k];
+    c.rounds=R+Math.ceil(c.slip/2);
+    c.packs=c.buyers*c.rounds;
+    c.prepHand=c.packs*c.hand*rate;
+    c.prepDraft=c.packs*(c.draft*rate+c.model);
+    c.burn=C*c.slip;
+    c.fee=fee;
+    c.net=fee-c.burn-c.prepDraft;
+    c.netHand=fee-c.burn-c.prepHand;
+    c.breakMonths=C>0?(fee-c.prepDraft)/C:Infinity;
+    out[k]=c;
+  });
+  out.fee=fee;out.C=C;out.baseSlip=baseSlip;out.rate=rate;
+  return out;
+}
+
+function renderCases(d){
+  var c=cases(d),K=["bad","base","good"],L={bad:"Bad",base:"Base",good:"Good"};
+  var row=function(label,f){return '<tr><td>'+label+'</td>'+K.map(function(k){return '<td class="c-'+k+'">'+f(c[k])+'</td>';}).join("")+'</tr>';};
+  var t='<thead><tr><th></th>'+K.map(function(k){return '<th class="c-'+k+'">'+L[k]+'</th>';}).join("")+'</tr></thead><tbody>';
+  t+='<tr class="sub"><td colspan="4">Inputs that drive it</td></tr>';
+  t+=row("Months past plan",function(x){return x.slip.toFixed(1);});
+  t+=row("Buyers still in",function(x){return x.buyers;});
+  t+=row("Rounds",function(x){return x.rounds;});
+  t+=row("Prep hours per pack (draft)",function(x){return x.draft.toFixed(2);});
+  t+=row("Model calls per pack",function(x){return money(x.model);});
+  t+='<tr class="sub"><td colspan="4">Result</td></tr>';
+  t+=row("Success fee at close",function(x){return fmtMoneyBig(x.fee);});
+  t+=row("Team time burned",function(x){return money(x.burn);});
+  t+=row("Prep cost (draft path)",function(x){return money(x.prepDraft);});
+  t+=row("<b>Fee left after both</b>",function(x){return '<b>'+fmtMoneyBig(x.net)+'</b>';});
+  t+='</tbody>';
+  $("cases").innerHTML=t;
+
+  var b=c.bad,v=$("verdict");
+  if(b.net>0){
+    v.innerHTML='<p class="verdict"><b>The mandate survives the bad case.</b> With '+b.slip.toFixed(1)+' months of slip and '+b.buyers+' buyers left, '+fmtMoneyBig(b.net)+' of the fee remains. It breaks at about '+b.breakMonths.toFixed(1)+' months past plan at '+money(c.C)+' a month.</p>';
+  }else{
+    var safeC=b.slip>0?(c.fee-b.prepDraft)/b.slip:0;
+    v.innerHTML='<p class="verdict fail"><b>Safer setting first:</b> keep team cost under '+money(Math.max(0,safeC))+' a month, or hold slip under '+Math.max(0,b.breakMonths).toFixed(1)+' months. <b>The mandate does not survive the bad case as entered.</b> Team time and prep exceed the fee by '+fmtMoneyBig(-b.net)+'.</p>';
+  }
+  var quietCost=c.C*c.baseSlip;
+  $("perMonth").innerHTML='<div class="big">'+money(c.C)+' per month past plan</div><p class="help" style="margin-top:4px">That is team time spent while the '+fmtMoneyBig(c.fee)+' fee waits for close. This buyer has been quiet '+num(d.quiet)+' weeks, about '+c.baseSlip.toFixed(1)+' months, or '+money(quietCost)+' of team time already.</p>';
+  $("caseFormula").textContent=
+    "Fee        = EV \u00d7 fee rate = "+num(d.ev)+"M \u00d7 "+num(d.feerate)+"% = "+fmtMoneyBig(c.fee)+"\n"+
+    "Base slip  = weeks quiet \u00f7 4.33 = "+c.baseSlip.toFixed(1)+" months\n"+
+    "Bad slip   = the larger of 6 months or 3 \u00d7 base slip. Good slip = 0\n"+
+    "Bad buyers = half of the buyers in the process\n"+
+    "Rounds     = rounds planned + slip \u00f7 2, rounded up\n"+
+    "Burned     = team cost per month \u00d7 slip months\n"+
+    "Prep       = buyers \u00d7 rounds \u00d7 (hours per pack \u00d7 hourly cost + model calls)\n"+
+    "Fee left   = fee \u2212 burned \u2212 prep\n"+
+    "Break      = (fee \u2212 prep) \u00f7 team cost per month";
+
+  var p='<thead><tr><th></th><th>By hand (usual)</th><th>From draft (shortcut)</th></tr></thead><tbody>';
+  ["base","bad"].forEach(function(k){
+    var x=c[k];
+    p+='<tr class="sub"><td colspan="3">'+L[k]+' case \u00b7 '+x.packs+' packs ('+x.buyers+' buyers \u00d7 '+x.rounds+' rounds)</td></tr>';
+    p+='<tr><td>Hours per pack</td><td>'+x.hand.toFixed(2)+'</td><td>'+x.draft.toFixed(2)+'</td></tr>';
+    p+='<tr><td>Total hours</td><td>'+Math.round(x.packs*x.hand)+'</td><td>'+Math.round(x.packs*x.draft)+'</td></tr>';
+    p+='<tr><td>AI model calls</td><td>'+money(0)+'</td><td>'+money(x.packs*x.model)+'</td></tr>';
+    p+='<tr><td><b>Prep cost</b></td><td><b>'+money(x.prepHand)+'</b></td><td><b>'+money(x.prepDraft)+'</b></td></tr>';
+    p+='<tr><td>Fee left after slip and prep</td><td>'+fmtMoneyBig(x.netHand)+'</td><td>'+fmtMoneyBig(x.net)+'</td></tr>';
+  });
+  p+='</tbody>';
+  $("paths").innerHTML=p;
+  var saved=c.base.packs*(c.base.hand-c.base.draft);
+  $("pathNote").innerHTML='<p class="verdict'+(c.bad.prepDraft<c.bad.prepHand?'':' fail')+'">Base case: the draft saves about '+Math.round(saved)+' hours across the process. Bad case, with review running longer and two drafts per pack: '+(c.bad.prepDraft<c.bad.prepHand?'the draft still costs less, '+money(c.bad.prepDraft)+' against '+money(c.bad.prepHand)+'.':'the draft costs more than hand prep. Prep by hand for this deal.')+'</p>';
+  $("pathFormula").textContent=
+    "By hand    = packs \u00d7 hours by hand \u00d7 hourly cost\n"+
+    "From draft = packs \u00d7 (review hours \u00d7 hourly cost + model calls)\n"+
+    "Bad case   = hand hours \u00d7 1.33, review hours \u00d7 2.25, model calls \u00d7 2";
+}
+
+/* hand-built test set */
+var TESTS=[
+  {name:"Strategic",r:{ceiling:82,rlow:75,rhigh:85,ebitda:10,nextstep:"Board date confirmed.",tranche:"Site visit to the Ohio plant."},expGap:7,expGapText:"clears the range low $75.0M by $7.0M"},
+  {name:"Sponsor",r:{ceiling:54,rlow:60,rhigh:66,ebitda:7.5,nextstep:"Confirm $54M is firm.",tranche:"Q4 close and top-10 contracts."},expGap:-6,expGapText:"Gap $6.0M"},
+  {name:"Family office",r:{ceiling:38,rlow:40,rhigh:44,ebitda:5,nextstep:"Meet the founder.",tranche:"Five-year capex plan."},expGap:-2,expGapText:"Gap $2.0M"}
+];
+function renderTests(){
+  var h='<thead><tr><th>Buyer</th><th>Ceiling vs range</th><th>Expected gap</th><th>Draft gap</th><th>Minute 20 item</th><th>Closing line</th></tr></thead><tbody>';
+  TESTS.forEach(function(t){
+    var s=buildSheet(t.r,2);
+    var g1=Math.abs(s.gap-t.expGap)<1e-9,g2=s.items[2].d.indexOf(t.expGapText)>=0,g3=s.last.indexOf(t.r.tranche)>=0;
+    var m=function(ok){return ok?'<span class="pass">Pass</span>':'<span class="failt">Fail</span>';};
+    h+='<tr><td>'+t.name+'</td><td>'+fmtM(t.r.ceiling)+' vs '+fmtM(t.r.rlow)+'\u2013'+fmtM(t.r.rhigh)+'</td><td>'+fmtM(t.expGap)+'</td><td>'+fmtM(s.gap)+' '+m(g1)+'</td><td>'+m(g2)+'</td><td>'+m(g3)+'</td></tr>';
+  });
+  $("tests").innerHTML=h+'</tbody>';
+}
+
+/* wiring */
+fields.forEach(function(f){
+  if(f.id==="buyer")return;
+  f.addEventListener("input",function(){save();render();});
+  f.addEventListener("change",function(){save();render();});
+});
+$("buyer").addEventListener("input",render);
+$("buyer").addEventListener("change",function(){
+  var n=$("buyer").value.trim();
+  if(!n)return;
+  if(n!==committedName&&sGet(PREFIX+n)){loadBuyer(n);render();refreshSaved();setStatus("Loaded saved buyer \u201c"+n+"\u201d.");return;}
+  committedName=n;
+  if(!sGet(PREFIX+n)){var r=readScope("r");store={rounds:{},deal:readScope("d"),current:$("round").value};store.rounds[store.current]=r;}
+  save();render();
+});
+$("round").addEventListener("change",function(){switchRound($("round").value);});
+$("saved").addEventListener("change",function(){var n=this.value;if(n&&loadBuyer(n)){sSet(LAST,n);render();refreshSaved();setStatus("Loaded saved buyer \u201c"+n+"\u201d.");}});
+$("nextRound").addEventListener("click",function(){var n=Math.min(6,Number(store.current||1)+1);$("round").value=String(n);switchRound(String(n));});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("clearBtn").addEventListener("click",function(){
+  var keep=committedName;
+  fields.forEach(function(f){if(f.dataset.s==="r"&&f.id!=="buyer"){f.value=f.tagName==="SELECT"?f.options[0].value:"";}});
+  $("buyer").value=keep;save();render();
+});
+$("exampleBtn").addEventListener("click",function(){loadExample();save();render();});
+
+document.addEventListener("DOMContentLoaded",function(){
+  var last=sGet(LAST);
+  if(!(last&&loadBuyer(last))){loadExample();save();}
+  else setStatus("Restored \u201c"+last+"\u201d, round "+store.current+", from this browser.");
+  if(!storageOK)setStatus("Storage is blocked in this browser. The page works, but nothing will be kept after reload.");
+  refreshSaved();render();renderTests();
+});
+})();
+</script>
+</body>
+</html>
