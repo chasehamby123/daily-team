@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Capital Route: cost per raise attempt, stop by stop</title>
+<style>
+:root{
+  --paper:#f4f1ea; --card:#fffdf8; --ink:#1b2430; --muted:#5b6473;
+  --line:#1f3a5f; --line-soft:#d7dde6; --red:#b8402a; --brass:#9a7428;
+  --ok:#2f6b3d; --bad:#b8402a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+header h1{font-size:2.1rem;line-height:1.15;margin:0 0 4px;color:var(--line);letter-spacing:-.01em}
+header .sub{margin:0 0 6px;font-size:1.05rem}
+header .case{display:inline-block;margin:6px 0 0;padding:4px 10px;border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:.9rem}
+h2{font-size:1.3rem;margin:32px 0 8px;color:var(--line);border-bottom:3px solid var(--line);padding-bottom:4px}
+h3{font-size:1.05rem;margin:0}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:.9rem}
+.num,.big,.formula,td,.out{font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:8px;padding:14px}
+.headline{background:var(--line);color:#fff;border-radius:8px;padding:16px;margin-top:16px}
+.headline .k{margin:0;font-size:.9rem;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+.headline .big{font-size:2.4rem;font-weight:700;margin:2px 0;font-family:var(--mono)}
+.headline .formula{color:#d6e0ee}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.kpi .v{font-size:1.5rem;font-weight:700;font-family:var(--mono)}
+.kpi.hot{border-left:6px solid var(--red)}
+.kpi.dev{border-left:6px solid var(--brass)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.f{display:block;margin:6px 0}
+.f>span:first-child{display:block;font-size:.85rem;color:var(--muted)}
+.in{display:flex;align-items:stretch;border:1px solid #b9c2cf;border-radius:6px;background:#fff;overflow:hidden;max-width:260px}
+.in input{flex:1;min-width:0;border:0;padding:7px 8px;font:inherit;font-family:var(--mono);background:transparent;color:var(--ink)}
+.in em{font-style:normal;padding:7px 9px;background:#eef1f5;color:var(--muted);font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.in input:focus{outline:2px solid var(--line);outline-offset:-2px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}
+.chk input{width:18px;height:18px}
+.stack{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:8px 0;border:1px solid var(--line-soft)}
+.stack div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.verdict{border-left:6px solid var(--line);margin:10px 0}
+.verdict p{margin:6px 0}
+.safer{background:#fbeee9;border:1px solid #e7c1b6;border-radius:6px;padding:8px 10px}
+.holds{color:var(--ok);font-weight:700}
+.breaks{color:var(--bad);font-weight:700}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card);font-size:.92rem}
+th,td{border-bottom:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top}
+thead th{background:#e8ecf2;color:var(--line)}
+tr.grp th{background:var(--line);color:#fff;font-size:.9rem}
+tr.grp.b th{background:#2f5a5f}
+td .formula{display:block}
+td.v{font-family:var(--mono)}
+tr.tot td{font-weight:700}
+.route{list-style:none;margin:12px 0 0;padding:0 0 0 28px;position:relative}
+.route::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:5px;background:var(--line);border-radius:3px}
+.stop{position:relative;margin:0 0 12px}
+.stop::before{content:"";position:absolute;left:-26px;top:16px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--line)}
+.stop.hot::before{border-color:var(--red);background:var(--red)}
+.stop.hot .card{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.stop-h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.who{font-size:.85rem;color:var(--muted)}
+.tag{display:none;font-size:.78rem;font-weight:700;color:#fff;background:var(--red);padding:1px 8px;border-radius:999px}
+.stop.hot .tag{display:inline-block}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px}
+.out{font-family:var(--mono);font-size:.88rem;margin-top:6px}
+.ainote{font-size:.88rem;border-top:1px dashed var(--line-soft);padding-top:6px;margin-top:8px}
+.lv{display:none;font-size:.88rem;background:#e9eef5;border-radius:6px;padding:6px 8px;margin-top:6px}
+body.lview .lv{display:block}
+.end{border:2px solid var(--line)}
+button{font:inherit;border:2px solid var(--line);background:#fff;color:var(--line);padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button.primary{background:var(--line);color:#fff}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+textarea{width:100%;min-height:200px;font-family:var(--mono);font-size:.82rem;border:1px solid #b9c2cf;border-radius:6px;padding:8px;background:#fff}
+.credits{font-size:.82rem;color:var(--muted);margin-top:28px;border-top:1px solid var(--line-soft);padding-top:10px}
+footer{font-size:.82rem;color:var(--muted);margin-top:8px}
+.stop .card,.kpi{transition:box-shadow .25s,border-color .25s}
+@media (max-width:560px){
+  header h1{font-size:1.7rem}
+  .headline .big{font-size:1.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .noprint,.btns,textarea{display:none!important}
+  .headline{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .headline .formula{color:var(--muted)}
+  .card,.stop{break-inside:avoid}
+  .in{border:0}
+  .in em{background:none}
+  table{min-width:0}
+  .tbl{overflow:visible}
+  body.lview .lv,.lv{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>The Capital Route</h1>
+  <p class="sub">A raise is a route with stops. Each stop costs hours at an hourly rate. This page adds them up, finds the costliest stop, and puts a weekly price on the clock.</p>
+  <p class="muted">Worked example: a 48-unit mid-rise with a capital stack of <span id="hdrStack">$14,200,000</span> and an equity gap of <span id="hdrGap">$8,000,000</span>. Change any field. Results update as you type. Nothing leaves this page.</p>
+  <span class="case">One case = one raise attempt</span>
+</header>
+
+<section aria-labelledby="res">
+  <h2 id="res">Result</h2>
+  <div class="headline">
+    <p class="k">Carry until the rate lock runs out</p>
+    <p class="big" id="hCarry">$0</p>
+    <p class="formula" id="hCarryF"></p>
+    <p id="hSlip" style="margin-top:6px"></p>
+  </div>
+  <div class="kpis">
+    <div class="card kpi"><p class="muted">Cost per raise attempt</p><p class="v" id="kPer"></p><p class="formula" id="kPerF"></p></div>
+    <div class="card kpi hot"><p class="muted">Costliest step</p><p class="v" id="kHot"></p><p class="formula" id="kHotF"></p></div>
+    <div class="card kpi dev"><p class="muted">Developer's own hours, all stops</p><p class="v" id="kDev"></p><p class="formula" id="kDevF"></p><p class="muted" id="kDevNote"></p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:10px">
+    <div class="card">
+      <h3>The clock</h3>
+      <label class="f"><span>Carry on the land loan</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="carry"><em>$/week</em></span></label>
+      <label class="f"><span>Time left on the rate lock</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="lock"><em>weeks</em></span></label>
+      <label class="f"><span>Cash set aside for raise costs and slip carry</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="reserve"><em>$</em></span></label>
+    </div>
+    <div class="card">
+      <h3>Carry check</h3>
+      <label class="f"><span>Land loan</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="loan"><em>$</em></span></label>
+      <label class="f"><span>Interest rate</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="rate"><em>% per year</em></span></label>
+      <p class="formula" id="carryCalc"></p>
+      <button type="button" class="noprint" id="useCarry">Use this carry</button>
+      <p class="muted">Interest terms come from your loan documents and local rules. Enter your own.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:10px">
+    <h3>Capital stack</h3>
+    <div class="stack" id="stackBar" aria-hidden="true"></div>
+    <div class="legend" id="stackLegend"></div>
+    <label class="f"><span>Equity already committed</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="committed"><em>$</em></span></label>
+  </div>
+</section>
+
+<section aria-labelledby="paths">
+  <h2 id="paths">Two paths, three cases</h2>
+  <p>Same steps and the same clock on both paths. Path A is the usual advisor setup with a retainer. Path B uses AI on three steps and pays only at close.</p>
+  <div class="card verdict" id="verdict"></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th style="width:24%">Line</th><th>Good case</th><th>Base case</th><th>Bad case</th></tr></thead>
+      <tbody id="caseBody"></tbody>
+    </table>
+  </div>
+  <p class="muted">Cash before close = retainer + attempts × cost per attempt + slip weeks × carry per week. The success fee is paid at close from proceeds, so it is not counted against the reserve. Fee terms vary by market and local rules. Enter your own below.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Path A: usual advisor</h3>
+      <label class="f"><span>Retainer, paid up front</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="aRet"><em>$</em></span></label>
+      <label class="f"><span>Success fee at close</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="aFee"><em>% of gap</em></span></label>
+      <p class="muted">Workflow runs without AI.</p>
+    </div>
+    <div class="card">
+      <h3>Path B: AI-assisted, success fee</h3>
+      <label class="f"><span>Retainer, paid up front</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="bRet"><em>$</em></span></label>
+      <label class="f"><span>Success fee at close</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="bFee"><em>% of gap</em></span></label>
+      <p class="muted">Workflow uses the AI hours on each stop.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="route">
+  <h2 id="route">The route</h2>
+  <p>Five stops per attempt. Enter hours and hourly rates. Tick the stops where the hours are your own.</p>
+  <label class="chk noprint"><input type="checkbox" data-k="lview"> Lender's view: what credit committee reads at each stop</label>
+  <ol class="route" id="routeList"></ol>
+</section>
+
+<section aria-labelledby="ai">
+  <h2 id="ai">With and without AI</h2>
+  <p>AI cuts hours on three stops. A person still reviews each one. The other two stops stay as they are.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Stop</th><th>Without AI</th><th>With AI</th><th>Who still reviews</th></tr></thead>
+      <tbody id="aiBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="ask">
+  <h2 id="ask">Two questions</h2>
+  <div class="card end">
+    <label class="f"><span>How large is the equity gap?</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="gap"><em>$</em></span></label>
+    <label class="f"><span>How long have you been raising?</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="raising"><em>weeks</em></span></label>
+    <div id="askOut"></div>
+    <div class="btns">
+      <button type="button" class="primary" id="mkNotes">Request a call: prepare notes</button>
+      <button type="button" id="cpNotes">Copy notes</button>
+      <button type="button" id="prt">Print this page</button>
+    </div>
+    <p class="muted">The notes are built on this page. Nothing is sent.</p>
+    <textarea id="notes" aria-label="Notes for a call" readonly></textarea>
+  </div>
+  <div class="btns noprint">
+    <button type="button" id="reset">Reset to worked example</button>
+    <button type="button" id="clear">Clear all fields</button>
+  </div>
+</section>
+
+<p class="credits">Urban planner: the route of stops, the two questions, and the two paths side by side. Clockmaker: the worked example with real hours and rates, the developer's own hours as their own line, and the AI hour cuts. Real estate developer: carry per week against weeks left on the lock as the headline. Katsushika Hokusai: one case means one raise attempt, and the lender's view.</p>
+<footer>
+  <p>Published by OuterHaven Advisory.</p>
+  <p>This is a cost calculator. It is not legal, tax, or investment advice. Rates, fees, interest, and carry depend on your documents and local rules.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var STEPS=[
+ {n:"Pro forma rebuild",who:"Analyst",ai:"AI rebuilds the model from the GC budget.",rev:"The developer's CFO",lv:"Credit committee ties each line to the GC budget and checks rents and costs against the appraisal. Six rebuilds with no version log read as unstable."},
+ {n:"Appraisal and reports",who:"Appraiser and consultants",ai:"No AI cut. Site visits and licensed opinions stay with people.",rev:"The licensed appraiser",lv:"Appraised value sets loan-to-value. A low value shrinks the senior loan and widens the equity gap."},
+ {n:"Lender Q&A",who:"Developer",ai:"A data room answers repeat questions from the document set.",rev:"The developer, for each reply the data room cannot give",lv:"Slow or partial answers read as missing data."},
+ {n:"Term sheet review",who:"Outside counsel",ai:"AI does the first pass and flags terms against your checklist.",rev:"Outside counsel, who signs",lv:"Committee compares recourse, covenants, and reserves with its own policy."},
+ {n:"Investor calls",who:"Developer",ai:"No AI cut. Equity partners want the developer on the call.",rev:"The developer",lv:"Committee wants equity committed in writing before it approves."}
+];
+var DEF={s0h:22,s0r:85,s0a:3,s0d:false,s1h:40,s1r:175,s1a:40,s1d:false,s2h:30,s2r:250,s2a:12,s2d:true,s3h:18,s3r:650,s3a:6,s3d:false,s4h:25,s4r:250,s4a:25,s4d:true,
+ carry:11000,lock:18,reserve:400000,loan:6000000,rate:9.5,committed:200000,aRet:25000,aFee:1,bRet:0,bFee:1.5,
+ gN:1,gS:0,mN:2,mS:6,xN:3,xS:26,gap:8000000,raising:10,lview:false};
+var KEY="capitalRoute.v1";
+function $(id){return document.getElementById(id)}
+function fld(label,k,unit){return '<label class="f"><span>'+label+'</span><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="'+k+'"><em>'+unit+'</em></span></label>'}
+
+var rl=$("routeList"),h="";
+STEPS.forEach(function(s,i){
+ h+='<li class="stop" id="st'+i+'"><div class="card"><div class="stop-h"><h3>'+s.n+'</h3><span class="who">'+s.who+'</span><span class="tag">Costliest step</span></div>'+
+ '<div class="fields">'+fld("Hours","s"+i+"h","h")+fld("Rate","s"+i+"r","$/h")+fld("Hours with AI","s"+i+"a","h")+'</div>'+
+ '<label class="chk"><input type="checkbox" data-k="s'+i+'d"> Developer\'s own time</label>'+
+ '<p class="out" id="so'+i+'"></p>'+
+ '<p class="ainote">'+s.ai+' Reviewed by: '+s.rev+'.</p>'+
+ '<p class="lv"><strong>Lender\'s view.</strong> '+s.lv+'</p></div></li>';
+});
+rl.innerHTML=h;
+
+var inputs=[].slice.call(document.querySelectorAll("[data-k]"));
+var vals={};
+
+function load(){
+ var saved=null;
+ try{var raw=localStorage.getItem(KEY); if(raw)saved=JSON.parse(raw);}catch(e){saved=null}
+ vals=Object.assign({},DEF,saved||{});
+ apply();
+}
+function apply(){
+ inputs.forEach(function(el){
+  var k=el.getAttribute("data-k"),v=vals[k];
+  if(el.type==="checkbox")el.checked=!!v; else el.value=(v===null||v===undefined||v==="")?"":v;
+ });
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(vals))}catch(e){}}
+function read(){
+ inputs.forEach(function(el){
+  var k=el.getAttribute("data-k");
+  if(el.type==="checkbox")vals[k]=el.checked;
+  else vals[k]=el.value===""?"":parseFloat(el.value);
+ });
+}
+function n(k){var v=parseFloat(vals[k]);return isFinite(v)&&v>0?v:0}
+function M(x){var s=Math.round(Math.abs(x)).toLocaleString("en-US");return (x<0?"-$":"$")+s}
+function H(x){return (Math.round(x*10)/10).toLocaleString("en-US")+" h"}
+function W(x){return (Math.round(x*10)/10).toLocaleString("en-US")+(x===1?" week":" weeks")}
+function A(x){return (Math.round(x*10)/10).toLocaleString("en-US")+(x===1?" attempt":" attempts")}
+function P(x){return (Math.round(x*100)/100).toLocaleString("en-US",{minimumFractionDigits:1})+"%"}
+function Mo(w){return (Math.round(w*12/52*10)/10).toLocaleString("en-US")+" months"}
+
+function calc(){
+ var st=STEPS.map(function(s,i){
+  var hh=n("s"+i+"h"),r=n("s"+i+"r"),a=n("s"+i+"a");
+  return {n:s.n,who:s.who,rev:s.rev,h:hh,r:r,a:a,c:hh*r,ca:a*r,dev:!!vals["s"+i+"d"]};
+ });
+ var perA=0,perB=0,devH=0,devC=0,devHa=0,devCa=0,hot=-1,hotC=-1;
+ st.forEach(function(s,i){perA+=s.c;perB+=s.ca;if(s.dev){devH+=s.h;devC+=s.c;devHa+=s.a;devCa+=s.ca}if(s.c>hotC){hotC=s.c;hot=i}});
+ var maxNonDev=0,maxNonDevName="";
+ st.forEach(function(s){if(!s.dev&&s.c>maxNonDev){maxNonDev=s.c;maxNonDevName=s.n}});
+ return {st:st,perA:perA,perB:perB,devH:devH,devC:devC,devHa:devHa,devCa:devCa,hot:hot,hotC:hotC,maxNonDev:maxNonDev,maxNonDevName:maxNonDevName};
+}
+
+function runCase(path,cN,cS,c){
+ var carry=n("carry"),reserve=n("reserve"),gap=n("gap");
+ var per=path==="A"?c.perA:c.perB,ret=path==="A"?n("aRet"):n("bRet"),pct=path==="A"?n("aFee"):n("bFee");
+ var work=cN*per,slip=cS*carry,before=ret+work+slip,fee=pct/100*gap;
+ var maxS=carry>0?Math.floor((reserve-ret-work)/carry):Infinity;
+ var maxN=per>0?Math.floor((reserve-ret-slip)/per):Infinity;
+ return {per:per,ret:ret,pct:pct,work:work,slip:slip,before:before,fee:fee,total:before+fee,holds:before<=reserve,maxS:maxS,maxN:maxN,n:cN,s:cS,reserve:reserve,carry:carry};
+}
+
+function render(){
+ var c=calc(),carry=n("carry"),lock=n("lock"),gap=n("gap"),loan=n("loan"),rate=n("rate"),com=n("committed"),raising=n("raising");
+ var cases=[["Good","gN","gS"],["Base","mN","mS"],["Bad","xN","xS"]].map(function(k){return {label:k[0],kn:k[1],ks:k[2],N:n(k[1]),S:n(k[2])}});
+ var bad=cases[2],base=cases[1];
+
+ $("hCarry").textContent=M(carry*lock);
+ $("hCarryF").textContent=M(carry)+" per week × "+W(lock)+" left on the lock = "+M(carry*lock);
+ $("hSlip").textContent="Each week past the lock adds "+M(carry)+". In the bad case the slip is "+W(bad.S)+": "+M(bad.S*carry)+". Neither path shortens the clock.";
+
+ $("kPer").textContent=M(c.perA);
+ $("kPerF").textContent="Sum of hours × rate over five stops. With AI: "+M(c.perB)+".";
+ var hs=c.st[c.hot]||{n:"None",h:0,r:0,c:0};
+ $("kHot").textContent=c.hotC>0?hs.n+": "+M(hs.c):"$0";
+ $("kHotF").textContent=c.hotC>0?H(hs.h)+" × "+M(hs.r)+"/h = "+M(hs.c):"Enter hours and rates.";
+ $("kDev").textContent=H(c.devH)+" · "+M(c.devC);
+ $("kDevF").textContent="Sum of ticked stops. With AI: "+H(c.devHa)+" · "+M(c.devCa)+".";
+ $("kDevNote").textContent=(c.devC>c.maxNonDev&&c.maxNonDev>0)?"Your own time costs more than "+c.maxNonDevName.toLowerCase()+" at "+M(c.maxNonDev)+". It stays on the page.":"";
+
+ var est=loan*rate/100/52;
+ $("carryCalc").textContent=M(loan)+" × "+P(rate)+" per year ÷ 52 weeks per year = "+M(est)+" per week";
+ $("useCarry").textContent="Use "+M(est)+" per week";
+
+ var tot=loan+com+gap;
+ $("hdrStack").textContent=M(tot);$("hdrGap").textContent=M(gap);
+ var seg=[["Land loan",loan,"#1f3a5f"],["Equity committed",com,"#9a7428"],["Equity gap",gap,"#b8402a"]];
+ $("stackBar").innerHTML=seg.map(function(s){return '<div style="width:'+(tot>0?s[1]/tot*100:0)+'%;background:'+s[2]+'"></div>'}).join("");
+ $("stackLegend").innerHTML=seg.map(function(s){return '<span><i style="background:'+s[2]+'"></i>'+s[0]+': '+M(s[1])+'</span>'}).join("")+'<span><strong>Total: '+M(tot)+'</strong></span>';
+
+ c.st.forEach(function(s,i){
+  $("so"+i).textContent=H(s.h)+" × "+M(s.r)+"/h = "+M(s.c)+"  ·  with AI "+H(s.a)+" × "+M(s.r)+"/h = "+M(s.ca);
+  $("st"+i).classList.toggle("hot",i===c.hot&&c.hotC>0);
+ });
+
+ var R=cases.map(function(cs){return {A:runCase("A",cs.N,cs.S,c),B:runCase("B",cs.N,cs.S,c)}});
+ var rows='<tr class="grp"><th colspan="4">Inputs that drive each case</th></tr>';
+ rows+='<tr><td>Raise attempts</td>'+cases.map(function(cs){return '<td><span class="in"><input type="number" inputmode="decimal" min="0" step="1" data-k="'+cs.kn+'" data-case="1"><em>attempts</em></span></td>'}).join("")+'</tr>';
+ rows+='<tr><td>Slip past the lock</td>'+cases.map(function(cs){return '<td><span class="in"><input type="number" inputmode="decimal" min="0" step="any" data-k="'+cs.ks+'" data-case="1"><em>weeks</em></span></td>'}).join("")+'</tr>';
+ rows+='<tr><td>Raise length, start to close</td>'+cases.map(function(cs){var w=raising+lock+cs.S;return '<td class="v">'+W(w)+'<span class="formula">'+W(raising)+' + '+W(lock)+' + '+W(cs.S)+' ≈ '+Mo(w)+'</span></td>'}).join("")+'</tr>';
+ function block(p,cls,title){
+  var out='<tr class="grp '+cls+'"><th colspan="4">'+title+'</th></tr>';
+  out+='<tr><td>Workflow</td>'+R.map(function(r){var x=r[p];return '<td class="v">'+M(x.work)+'<span class="formula">'+A(x.n)+' × '+M(x.per)+'</span></td>'}).join("")+'</tr>';
+  out+='<tr><td>Retainer</td>'+R.map(function(r){return '<td class="v">'+M(r[p].ret)+'</td>'}).join("")+'</tr>';
+  out+='<tr><td>Carry from slip</td>'+R.map(function(r){var x=r[p];return '<td class="v">'+M(x.slip)+'<span class="formula">'+W(x.s)+' × '+M(x.carry)+'/week</span></td>'}).join("")+'</tr>';
+  out+='<tr class="tot"><td>Cash before close</td>'+R.map(function(r){return '<td class="v">'+M(r[p].before)+'</td>'}).join("")+'</tr>';
+  out+='<tr><td>Success fee at close</td>'+R.map(function(r){var x=r[p];return '<td class="v">'+M(x.fee)+'<span class="formula">'+P(x.pct)+' × '+M(gap)+'</span></td>'}).join("")+'</tr>';
+  out+='<tr><td>All-in cost of the raise</td>'+R.map(function(r){return '<td class="v">'+M(r[p].total)+'</td>'}).join("")+'</tr>';
+  out+='<tr><td>Against the reserve</td>'+R.map(function(r){var x=r[p];return '<td>'+(x.holds?'<span class="holds">Holds</span> '+M(x.reserve-x.before)+' spare':'<span class="breaks">Breaks</span> '+M(x.before-x.reserve)+' short')+'</td>'}).join("")+'</tr>';
+  return out;
+ }
+ rows+=block("A","a","Path A: usual advisor, no AI");
+ rows+=block("B","b","Path B: AI-assisted, success fee only");
+ var cb=$("caseBody"),focused=document.activeElement,fk=focused&&focused.getAttribute&&focused.getAttribute("data-case")?focused.getAttribute("data-k"):null,pos=null;
+ try{pos=fk?focused.selectionStart:null}catch(e){}
+ cb.innerHTML=rows;
+ [].slice.call(cb.querySelectorAll("[data-k]")).forEach(function(el){
+  var k=el.getAttribute("data-k");el.value=vals[k]===""?"":vals[k];
+  el.addEventListener("input",function(){vals[k]=el.value===""?"":parseFloat(el.value);save();render()});
+  if(k===fk){el.focus();try{if(pos!==null)el.setSelectionRange(pos,pos)}catch(e){}}
+ });
+
+ var bA=R[2].A,bB=R[2].B;
+ function lim(x){var o=[];if(isFinite(x.maxS))o.push("up to "+W(Math.max(x.maxS,0))+" of slip at "+A(x.n));if(isFinite(x.maxN))o.push("up to "+A(Math.max(x.maxN,0))+" at "+W(x.s)+" of slip");return o.join(", or ")}
+ function line(name,x,other,otherName){
+  if(x.holds)return '<p><span class="holds">'+name+' survives the bad case.</span> '+M(x.before)+' before close against a '+M(x.reserve)+' reserve, '+M(x.reserve-x.before)+' to spare. It holds '+lim(x)+'.</p>';
+  var s=[];if(other.holds)s.push("switch to "+otherName);
+  if(isFinite(x.maxS)&&x.maxS>=0)s.push("plan for no more than "+W(x.maxS)+" of slip");
+  if(isFinite(x.maxN)&&x.maxN>=1&&x.maxN<x.n)s.push("cap the raise at "+A(x.maxN));
+  s.push("raise the reserve to "+M(x.before));
+  return '<p class="safer"><strong>Safer setting for '+name+':</strong> '+s.join("; or ")+'.</p><p><span class="breaks">'+name+' does not survive the bad case.</span> '+M(x.before)+' before close against a '+M(x.reserve)+' reserve, '+M(x.before-x.reserve)+' short.</p>';
+ }
+ var first=bA.holds&&!bB.holds?[line("Path A",bA,bB,"Path B"),line("Path B",bB,bA,"Path A")]:[line("Path B",bB,bA,"Path A"),line("Path A",bA,bB,"Path B")];
+ $("verdict").innerHTML='<h3>Bad case: '+A(bad.N)+', '+W(bad.S)+' of slip past the lock</h3>'+first.join("")+
+  '<p class="muted">Both paths carry '+M(bad.S*carry)+' of slip in the bad case. Fees differ by '+M(Math.abs(bA.before-bB.before))+' before close.</p>';
+
+ var ai="";
+ c.st.forEach(function(s){ai+='<tr><td>'+s.n+'</td><td class="v">'+H(s.h)+' · '+M(s.c)+'</td><td class="v">'+H(s.a)+' · '+M(s.ca)+(s.a<s.h?'<span class="formula">'+H(s.h-s.a)+' saved</span>':'')+'</td><td>'+s.rev+'</td></tr>'});
+ ai+='<tr class="tot"><td>Per attempt</td><td class="v">'+M(c.perA)+'</td><td class="v">'+M(c.perB)+'</td><td></td></tr>';
+ ai+='<tr class="tot"><td>Base case, '+A(base.N)+'</td><td class="v">'+M(base.N*c.perA)+'</td><td class="v">'+M(base.N*c.perB)+'</td><td></td></tr>';
+ ai+='<tr class="tot"><td>Bad case, '+A(bad.N)+'</td><td class="v">'+M(bad.N*c.perA)+'</td><td class="v">'+M(bad.N*c.perB)+'</td><td></td></tr>';
+ $("aiBody").innerHTML=ai;
+
+ var badW=raising+lock+bad.S;
+ $("askOut").innerHTML='<p class="formula">Carry spent so far: '+W(raising)+' × '+M(carry)+'/week = '+M(raising*carry)+'</p>'+
+  '<p>You have been raising for '+Mo(raising)+'. In the bad case the raise runs '+W(badW)+', about '+Mo(badW)+', and carry alone reaches '+M(badW*carry)+'.</p>';
+
+ document.body.classList.toggle("lview",!!vals.lview);
+ window.__c={c:c,R:R,cases:cases};
+}
+
+function notes(){
+ var d=window.__c,c=d.c,bad=d.cases[2],R=d.R[2],hs=c.st[c.hot]||{n:"None",c:0};
+ var t=["The Capital Route: notes for a call","Case: one raise attempt.",
+  "Equity gap: "+M(n("gap")),"Raising so far: "+W(n("raising")),
+  "Carry: "+M(n("carry"))+" per week × "+W(n("lock"))+" left on the lock = "+M(n("carry")*n("lock")),
+  "Cost per attempt: "+M(c.perA)+" without AI, "+M(c.perB)+" with AI",
+  "Costliest step: "+hs.n+", "+M(hs.c),
+  "Developer's own hours: "+H(c.devH)+", "+M(c.devC),
+  "Bad case: "+A(bad.N)+", "+W(bad.S)+" of slip",
+  "  Path A cash before close: "+M(R.A.before)+(R.A.holds?" (holds)":" (breaks)"),
+  "  Path B cash before close: "+M(R.B.before)+(R.B.holds?" (holds)":" (breaks)"),
+  "Reserve: "+M(n("reserve"))];
+ c.st.forEach(function(s){t.push("  "+s.n+": "+H(s.h)+" × "+M(s.r)+"/h = "+M(s.c)+"; with AI "+H(s.a))});
+ $("notes").value=t.join("\n");
+}
+
+inputs.forEach(function(el){el.addEventListener("input",function(){read();save();render()});el.addEventListener("change",function(){read();save();render()})});
+$("useCarry").addEventListener("click",function(){vals.carry=Math.round(n("loan")*n("rate")/100/52);apply();save();render()});
+$("reset").addEventListener("click",function(){vals=Object.assign({},DEF);apply();save();render();notes()});
+$("clear").addEventListener("click",function(){Object.keys(vals).forEach(function(k){vals[k]=typeof DEF[k]==="boolean"?false:""});apply();save();render()});
+$("mkNotes").addEventListener("click",notes);
+$("cpNotes").addEventListener("click",function(){notes();var ta=$("notes");try{navigator.clipboard.writeText(ta.value).catch(function(){ta.select()})}catch(e){ta.select();try{document.execCommand("copy")}catch(e2){}}});
+$("prt").addEventListener("click",function(){window.print()});
+
+load();render();notes();
+})();
+</script>
+</body>
+</html>
