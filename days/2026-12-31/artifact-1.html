@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stay-or-Go Sheet: eight questions on one target owner</title>
+<style>
+:root{
+  --paper:#f5f2ea;--card:#fffdf8;--ink:#1d1f1c;--soft:#5b5d57;--line:#cfc8b8;
+  --stay:#2f6b4f;--leave:#a3442e;--resist:#b07a1c;--gate:#9a958a;--mark:#1d1f1c;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:36px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.num,td.n,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+header{padding:var(--s5) var(--s4) var(--s3);border-bottom:2px solid var(--ink);max-width:1200px;margin:0 auto}
+h1{font-size:28px;line-height:1.15;margin:0 0 var(--s2);letter-spacing:-.01em}
+h2{font-size:20px;margin:var(--s5) 0 var(--s3);border-bottom:1px solid var(--line);padding-bottom:var(--s1)}
+h3{font-size:16px;margin:var(--s4) 0 var(--s2)}
+p{margin:0 0 var(--s3)}
+.lede{color:var(--soft);margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s4) var(--s6);display:grid;gap:var(--s5)}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.mistake{border-left:4px solid var(--leave);background:var(--card);padding:var(--s3) var(--s4);margin:var(--s4) 0}
+.mistake b{color:var(--leave)}
+.codebox{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);padding:var(--s3)}
+.codebox label{font-weight:600;width:100%;font-size:14px}
+.codebox input{font:20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;width:11ch;padding:6px 8px;border:1px solid var(--ink);background:#fff}
+.help{font-size:14px;color:var(--soft)}
+button,.btn{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);padding:var(--s3);margin:0 0 var(--s3)}
+.q legend{font-weight:600;padding:0;font-size:16px}
+.q .n{display:inline-block;width:1.6em;color:var(--soft)}
+.purpose{font-size:13px;color:var(--soft);margin:2px 0 var(--s2);text-transform:uppercase;letter-spacing:.04em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:1px solid var(--line);padding:8px 8px 8px 30px;min-height:44px;font-size:14px;cursor:pointer;background:#fff}
+.opt span::before{content:attr(data-l);position:absolute;left:8px;top:8px;font:600 13px ui-monospace,Menlo,monospace;color:var(--soft)}
+.opt input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.opt input:checked+span::before{color:var(--paper)}
+.opt input:focus-visible+span{outline:2px solid var(--resist);outline-offset:1px}
+fieldset{border:0;margin:0;padding:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s3)}
+.fields label{font-size:13px;color:var(--soft);display:block}
+.fields input{width:100%;font:15px ui-monospace,Menlo,Consolas,monospace;padding:6px;border:1px solid var(--line);background:#fff}
+details{background:var(--card);border:1px solid var(--line);padding:var(--s3);margin-top:var(--s3)}
+summary{cursor:pointer;font-weight:600}
+.card{background:var(--card);border:2px solid var(--ink);padding:var(--s4)}
+.structure{font-size:28px;font-weight:700;line-height:1.1;margin:0}
+.pos{margin:var(--s1) 0 var(--s3);font-weight:600}
+.door{margin:var(--s3) 0}
+.track{position:relative;height:18px;border:1px solid var(--ink);background:linear-gradient(90deg,var(--stay) 0 40%,#d8d2c4 40% 55%,var(--leave) 55% 100%)}
+.mark{position:absolute;top:-7px;width:4px;height:30px;background:var(--mark);margin-left:-2px}
+.mark::after{content:"";position:absolute;left:-5px;top:-6px;border:7px solid transparent;border-top-color:var(--mark)}
+.ends{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:var(--soft)}
+.rows{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;border-top:1px solid var(--line);margin-top:var(--s3)}
+.rows div{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows div:nth-child(odd){color:var(--soft);font-size:13px;padding-right:var(--s2)}
+.line{border-left:4px solid var(--ink);padding:var(--s2) var(--s3);background:#efeadf;margin-top:var(--s3)}
+.verdict{padding:var(--s3) var(--s4);margin:var(--s4) 0;border:2px solid}
+.verdict.ok{border-color:var(--stay)}
+.verdict.bad{border-color:var(--leave)}
+.verdict h3{margin:0 0 var(--s2)}
+.safer{font-weight:700;color:var(--leave)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ebe6da;font-size:13px}
+td.n{text-align:right;white-space:nowrap}
+.gated{color:var(--gate);background:repeating-linear-gradient(135deg,#f3f0e8 0 6px,#ebe7dc 6px 12px)}
+.pick{outline:2px solid var(--ink);outline-offset:-2px}
+.pass{color:var(--stay);font-weight:700}
+.fail{color:var(--leave);font-weight:700}
+.formula{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);padding:var(--s3);white-space:pre-wrap;overflow-x:auto}
+ul{padding-left:1.2em;margin:0 0 var(--s3)}
+li{margin-bottom:4px}
+.tools{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s3) 0}
+footer{max-width:1200px;margin:0 auto;padding:var(--s4);border-top:2px solid var(--ink);font-size:13px;color:var(--soft)}
+footer p{margin:0 0 var(--s2)}
+.skip{font-size:14px;color:var(--ink)}
+@media(min-width:1000px){.skip{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .noprint,.skip{display:none!important}
+  .wrap{display:block}
+  .card,.q,details,table{break-inside:avoid}
+  .opt span{border-color:#999}
+  .opt input:not(:checked)+span{display:none}
+  .opt input:checked+span{background:#fff;color:#000;border:1px solid #000}
+  .opts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Stay-or-Go Sheet</h1>
+  <p class="lede">Eight taps on one target owner. Out comes a deal structure, the integration cost in dollars, where the owner sits between Stays and Leaves, and what happens if they walk at month six.</p>
+  <a class="skip" href="#result">Jump to the result</a>
+</header>
+
+<main class="wrap">
+<section aria-label="Inputs">
+  <div class="mistake">
+    <b>The costly mistake:</b> paying full price for a business whose customers follow the owner out the door. Clean Exit only appears when question 3 says the customers do not sit with the owner.
+  </div>
+
+  <div class="codebox noprint">
+    <label for="code">Call code from your AI summary (eight letters, A to D)</label>
+    <input id="code" maxlength="8" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="codehelp">
+    <button id="readCode" type="button">Read code</button>
+    <span id="codemsg" class="help" role="status"></span>
+    <p id="codehelp" class="help" style="width:100%;margin:0">Letter 1 answers question 1, and so on. The page reads it offline. Tapping answers below updates the code.</p>
+  </div>
+
+  <h2>Eight questions about the owner</h2>
+  <div id="quiz"></div>
+
+  <h2>Deal figures</h2>
+  <div class="fields">
+    <div><label for="rev">Revenue ($)</label><input id="rev" type="number" min="0" step="10000"></div>
+    <div><label for="ebitda">EBITDA ($)</label><input id="ebitda" type="number" min="0" step="10000"></div>
+    <div><label for="mult">Price multiple (x EBITDA)</label><input id="mult" type="number" min="0" step="0.1"></div>
+    <div><label for="integ">Integration cost before adjustments ($)</label><input id="integ" type="number" min="0" step="5000"></div>
+    <div><label for="tol">Overpay you can absorb on one add-on ($)</label><input id="tol" type="number" min="0" step="10000"></div>
+    <div><label for="lossBad">Customer loss if owner leaves (%)</label><input id="lossBad" type="number" min="0" max="100" step="1"></div>
+  </div>
+
+  <details id="assume">
+    <summary>Case inputs, structure terms, AI assumptions</summary>
+    <h3>Cases</h3>
+    <div class="fields">
+      <div><label for="lossBase">Base case customer loss (%)</label><input id="lossBase" type="number" min="0" max="100" step="1"></div>
+      <div><label for="growGood">Good case EBITDA growth (%)</label><input id="growGood" type="number" min="-50" max="100" step="1"></div>
+    </div>
+    <h3>Structure terms</h3>
+    <p class="help">Earn-out, rollover, and put-call terms depend on local law and tax rules. Enter the terms your counsel would use.</p>
+    <div class="fields">
+      <div><label for="eo">Earn-out share of price (%)</label><input id="eo" type="number" min="0" max="100" step="1"></div>
+      <div><label for="roll">Owner rollover share (%)</label><input id="roll" type="number" min="0" max="100" step="1"></div>
+      <div><label for="pc">Put-call multiple (x trailing EBITDA)</label><input id="pc" type="number" min="0" step="0.1"></div>
+      <div><label for="slipMo">Integration slip if earn-out owner quits (months)</label><input id="slipMo" type="number" min="0" step="1"></div>
+      <div><label for="slipCost">Cost per month of slip ($)</label><input id="slipCost" type="number" min="0" step="1000"></div>
+    </div>
+    <h3>Sourcing and AI</h3>
+    <div class="fields">
+      <div><label for="calls">Broker calls per close</label><input id="calls" type="number" min="1" step="1"></div>
+      <div><label for="callsWk">Broker calls per week</label><input id="callsWk" type="number" min="1" step="1"></div>
+      <div><label for="minNo">Note minutes per call, by hand</label><input id="minNo" type="number" min="0" step="1"></div>
+      <div><label for="minAi">Review minutes per call, AI summary</label><input id="minAi" type="number" min="0" step="1"></div>
+      <div><label for="hourVal">Value of your hour ($)</label><input id="hourVal" type="number" min="0" step="10"></div>
+      <div><label for="legalNo">Legal bill on a dead deal, no AI ($)</label><input id="legalNo" type="number" min="0" step="1000"></div>
+      <div><label for="legalAi">Legal bill on a dead deal, AI first pass ($)</label><input id="legalAi" type="number" min="0" step="1000"></div>
+    </div>
+  </details>
+
+  <div class="tools noprint">
+    <button type="button" class="ghost" id="example">Load worked example</button>
+    <button type="button" class="ghost" id="clear">Clear answers</button>
+    <button type="button" class="ghost" id="print">Print</button>
+  </div>
+  <p class="help" id="storemsg"></p>
+</section>
+
+<section id="result" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Not legal, tax, or investment advice. Figures are estimates from the inputs above. Deal counsel reviews and signs every structure before it goes to an owner.</p>
+  <p>Credits. Chef: the three results, the stay-and-resist path, and the rule that gates Clean Exit on question 3. Sculptor: the purpose label under every question and the door chart on the result. Roll-up operator: eight taps on a phone, integration cost in dollars, the $4M worked example, and the two qualifying questions. Daedalus: an exit term on every result, the 4x put-call on Rollover, and the offline code fed by the call summary.</p>
+  <p>Published by OuterHaven Advisory.</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var Q=[
+ {t:"What does the owner say they want after close?",p:"Reveals stated intent to stay or go.",o:["Keep running it","Stay a year, then step back","Leave within six months","Leave at close"]},
+ {t:"Who else from the family or founding team is on payroll?",p:"Reveals departures the owner does not mention.",o:["No one","One person, plans to stay","One or more, plans unclear","One or more, plans to leave"]},
+ {t:"Who holds the main customer relationships?",p:"Decides whether Clean Exit is offered.",o:["Staff and written contracts","Split between owner and staff","Owner holds the top accounts","Owner holds nearly all accounts"]},
+ {t:"How does the owner react to moving billing, scheduling, or payroll onto your systems?",p:"Reveals stay-and-resist, the costlier path.",o:["Asked for it","Fine with training","Wants to keep their own","Refuses"]},
+ {t:"How much of the owner's net worth sits in this business?",p:"Reveals willingness to roll equity.",o:["Under 25%","25 to 50%","50 to 80%","Over 80%"]},
+ {t:"How does the owner talk about your team?",p:"Reveals fit as a partner after close.",o:["Asks to meet them","Neutral","Guarded","Dismissive"]},
+ {t:"What happens when the owner takes two weeks off?",p:"Reveals key-person load. Sets the integration cost.",o:["Runs as normal","Small dips","Calls go to their cell","They never take two weeks off"]},
+ {t:"Why is the owner selling now?",p:"Reveals the owner's clock.",o:["Needs capital to grow","Partner or estate planning","Burnout","Health or family deadline"]}
+];
+var L="ABCD";
+var K3=[0.4,0.7,1.0,1.3], K7=[0.8,0.9,1.0,1.2], K4=[0.95,1.0,1.1,1.25];
+var EX={code:"BCCBBACB",f:{rev:4000000,ebitda:800000,mult:5,integ:350000,tol:750000,lossBad:25,lossBase:5,growGood:10,eo:25,roll:20,pc:4,slipMo:6,slipCost:30000,calls:40,callsWk:10,minNo:35,minAi:10,hourVal:250,legalNo:60000,legalAi:15000,addons:4,deal:4000000}};
+var FIELDS=["rev","ebitda","mult","integ","tol","lossBad","lossBase","growGood","eo","roll","pc","slipMo","slipCost","calls","callsWk","minNo","minAi","hourVal","legalNo","legalAi"];
+var NAMES={clean:"Clean Exit",earn:"Earn-out Stay",roll:"Rollover Partner"};
+var ans=[null,null,null,null,null,null,null,null];
+var qual={addons:EX.f.addons,deal:EX.f.deal};
+var KEY="stay-or-go-v1";
+var el=function(id){return document.getElementById(id)};
+
+function store(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){el("storemsg").textContent="Storage is blocked. The page still works; answers will not be kept after you close it."}}
+function loadStore(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){el("storemsg").textContent="Storage is blocked. The page still works; answers will not be kept after you close it.";return null}}
+function collect(){var f={};FIELDS.forEach(function(k){f[k]=el(k).value});f.addons=qual.addons;f.deal=qual.deal;return{code:codeStr(),f:f}}
+
+function buildQuiz(){
+  var h="";
+  Q.forEach(function(q,i){
+    h+='<fieldset class="q"><legend><span class="n">'+(i+1)+'.</span>'+q.t+'</legend><p class="purpose">'+q.p+'</p><div class="opts">';
+    q.o.forEach(function(o,j){h+='<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span data-l="'+L[j]+'">'+o+'</span></label>'});
+    h+='</div></fieldset>';
+  });
+  el("quiz").innerHTML=h;
+  el("quiz").addEventListener("change",function(e){var m=/^q(\d)$/.exec(e.target.name);if(m){ans[+m[1]]=+e.target.value;el("code").value=codeStr();run()}});
+}
+function setAnswers(){for(var i=0;i<8;i++){var rs=document.getElementsByName("q"+i);for(var j=0;j<rs.length;j++)rs[j].checked=(ans[i]===j)}el("code").value=codeStr()}
+function codeStr(){return ans.map(function(a){return a===null?"-":L[a]}).join("")}
+function applyCode(c){c=(c||"").toUpperCase().replace(/\s/g,"");if(!/^[A-D]{8}$/.test(c))return false;for(var i=0;i<8;i++)ans[i]=L.indexOf(c[i]);setAnswers();return true}
+function applyState(s){FIELDS.forEach(function(k){if(s.f&&s.f[k]!==undefined)el(k).value=s.f[k]});if(s.f){if(s.f.addons!==undefined)qual.addons=+s.f.addons;if(s.f.deal!==undefined)qual.deal=+s.f.deal}if(!applyCode(s.code)){ans=[null,null,null,null,null,null,null,null];setAnswers()}}
+function v(id){var x=parseFloat(el(id).value);return isFinite(x)?x:0}
+
+function money(n){var s=n<0?"\u2212":"";n=Math.abs(n);if(n>=1e6){var t=(n/1e6).toFixed(2);if(t.slice(-1)==="0")t=t.slice(0,-1);return s+"$"+t+"M"}if(n>=1e3)return s+"$"+Math.round(n/1e3)+"k";return s+"$"+Math.round(n)}
+function pct(x,d){return (x*100).toFixed(d===undefined?0:d)+"%"}
+function ovText(o){if(Math.abs(o)<500)return"At value";return o>0?"Over value "+money(o):"Under value "+money(-o)}
+
+function T(over){over=over||{};return{E:v("ebitda"),m:over.m!==undefined?over.m:v("mult"),r:v("roll")/100,pc:v("pc"),eo:v("eo")/100,slip:v("slipMo")*v("slipCost")}}
+function out(s,c,t){
+  var P=t.E*t.m, Ep=t.E*(1-c.L)*(1+c.g), cash, later=0, unpl=0, paid, value;
+  if(s==="clean"){cash=P;paid=P;value=t.m*Ep}
+  else if(s==="earn"){cash=P*(1-t.eo);later=c.leaves?0:P*t.eo;unpl=c.leaves?t.slip:0;paid=cash+later;value=t.m*Ep}
+  else{cash=P*(1-t.r);if(c.leaves){later=t.r*t.pc*Ep;paid=cash+later;value=t.m*Ep}else{paid=cash;value=(1-t.r)*t.m*Ep}}
+  return{P:P,Ep:Ep,cash:cash,later:later,unpl:unpl,paid:paid,value:value,ov:paid+unpl-value};
+}
+
+function score(){
+  var a=ans;
+  var leave=(a[0]*3+a[1]*1.5+a[7]*1.5)/18*100;
+  var resist=a[3]*2+a[5];
+  var rollS=(3-a[4])+(a[5]<=1?1:0);
+  var gated=a[2]>=2, keyHeavy=a[6]>=2;
+  var pos=leave>=55?"leaves":(resist>=5?"resists":"stays");
+  var s,earnType="";
+  if(pos==="leaves"){if(!gated&&!keyHeavy)s="clean";else{s="earn";earnType="retention"}}
+  else if(pos==="resists"){s="earn";earnType="milestone"}
+  else if(rollS>=2)s="roll";else{s="earn";earnType="retention"}
+  return{leave:leave,resist:resist,rollS:rollS,gated:gated,keyHeavy:keyHeavy,pos:pos,s:s,earnType:earnType};
+}
+function reasons(sc){
+  var r=[],a=ans;
+  r.push("Question 1: owner says \u201c"+Q[0].o[a[0]].toLowerCase()+"\u201d.");
+  if(a[1]>=2)r.push("Question 2: family or founders on payroll with "+(a[1]===3?"plans to leave":"unclear plans")+". This pushes the marker toward Leaves.");
+  r.push(sc.gated?"Question 3: the owner holds the customers, so Clean Exit is greyed out.":"Question 3: customers sit with staff or contracts, so Clean Exit stays available.");
+  if(sc.pos==="resists")r.push("Questions 4 and 6: the owner resists your systems or team. Staying and resisting costs more than leaving clean.");
+  if(sc.s==="roll")r.push("Question 5: under half of the owner's net worth is in the business, so rolling 20% is a realistic ask.");
+  if(sc.s==="earn"&&sc.pos==="stays")r.push("Question 5: most of the owner's net worth is in the business. They will want cash, so rollover is a hard ask.");
+  if(sc.keyHeavy)r.push("Question 7: calls go to the owner when they are away. Integration cost goes up and a cash-at-close exit is unsafe.");
+  return r;
+}
+
+function maxLoss(s,c0,t,tol){
+  if(out(s,c0,t).ov>tol)return null;
+  var last=c0.L;
+  for(var x=c0.L;x<=1.00001;x+=0.001){var o=out(s,{L:x,g:0,leaves:true},t);if(o.ov<=tol)last=x;else return last}
+  return 1;
+}
+function maxMult(s,c,tol){
+  var m=v("mult"),best=null;
+  for(var x=Math.max(m,0);x<=40;x+=0.01){if(out(s,c,T({m:x})).ov<=tol)best=x;else break}
+  return best;
+}
+function saferMult(s,c,tol){
+  for(var x=v("mult");x>=0;x-=0.01){if(out(s,c,T({m:x})).ov<=tol)return Math.max(0,x)}
+  return null;
+}
+
+function run(){
+  store();
+  var R=el("result");
+  if(ans.indexOf(null)>=0){R.innerHTML='<h2>Result</h2><div class="card"><p class="structure">Answer all eight</p><p>'+ans.filter(function(a){return a!==null}).length+' of 8 answered. Each question can change the result, so the page waits for all eight.</p></div>';return}
+  if(v("ebitda")<=0||v("mult")<=0){R.innerHTML='<h2>Result</h2><div class="card"><p class="structure">Enter EBITDA and multiple</p><p>The structures are priced from these two figures.</p></div>';return}
+
+  var sc=score(), t=T(), tol=v("tol"), s=sc.s, nm=NAMES[s];
+  var k3=K3[ans[2]], k4=K4[ans[3]], k7=K7[ans[6]];
+  var integ=v("integ")*k7*k4;
+  var Lbad=Math.min(1,v("lossBad")/100*k3);
+  var cases={
+    bad:{L:Lbad,g:0,leaves:true},
+    base:{L:v("lossBase")/100,g:0,leaves:false},
+    good:{L:0,g:v("growGood")/100,leaves:false}
+  };
+  var S=["clean","earn","roll"], O={};
+  S.forEach(function(k){O[k]={bad:out(k,cases.bad,t),base:out(k,cases.base,t),good:out(k,cases.good,t)}});
+  var P=O.clean.base.P;
+  var holds=function(k){return O[k].bad.ov<=tol};
+  var posText={stays:"Owner likely stays and works with you.",resists:"Owner likely stays but resists your systems. This path costs more than a clean departure.",leaves:"Owner likely leaves within a year."}[sc.pos];
+  var posName={stays:"Stays",resists:"Stays, resists",leaves:"Leaves"}[sc.pos];
+  var markColor={stays:"var(--stay)",resists:"var(--resist)",leaves:"var(--leave)"}[sc.pos];
+
+  var r=t.r, eo=t.eo;
+  var exitTerm={
+    clean:"Owner leaves after a 90-day paid handover. No term protects you after close, which is why question 3 gates this structure.",
+    earn:"Owner can leave at any time. On departure the unpaid earn-out ("+money(P*eo)+") lapses."+(sc.earnType==="milestone"?" Earn-out is tied to the systems move.":" Earn-out is tied to customer retention."),
+    roll:"Put-call on the owner's "+pct(r)+" at "+t.pc+"x trailing EBITDA, live after 36 months or on departure."
+  };
+  var brokerLine={
+    clean:"If the customers stay with the staff, we can pay cash at close and let the owner go after a 90-day handover.",
+    earn:sc.earnType==="milestone"?"Part of the price is paid over three years, tied to the systems move, so staying and integrating pay the same.":"Part of the price is paid over three years, tied to customers staying, so the owner is paid for the handover.",
+    roll:"We buy "+pct(1-r)+", the owner keeps "+pct(r)+", and either side can exit at "+t.pc+"x trailing EBITDA after three years."
+  };
+  var cashRow={
+    clean:money(P)+" cash at close. Integration "+money(integ)+".",
+    earn:money(P*(1-eo))+" at close, "+money(P*eo)+" earn-out over three years. Integration "+money(integ)+".",
+    roll:money(P*(1-r))+" cash for "+pct(1-r)+". Owner keeps "+pct(r)+". Integration "+money(integ)+"."
+  };
+  function badText(k){
+    var o=O[k].bad;
+    if(k==="clean")return "Customer loss "+pct(Lbad,1)+". EBITDA falls to "+money(o.Ep)+". "+ovText(o.ov)+", plus "+money(integ)+" of integration spent on a smaller base.";
+    if(k==="earn")return "Owner quits at month six. "+money(P*eo)+" earn-out unpaid. Integration slips "+v("slipMo")+" months: "+money(t.slip)+". EBITDA "+money(o.Ep)+". "+ovText(o.ov)+".";
+    return "Owner leaves. EBITDA falls to "+money(o.Ep)+". Buy back "+pct(r)+" at "+t.pc+"x: "+money(o.later)+". "+ovText(o.ov)+".";
+  }
+
+  var h='<h2>Result</h2><div class="card">';
+  h+='<p class="help" style="margin:0">Code <span class="mono">'+codeStr()+'</span></p>';
+  h+='<p class="structure">'+nm+'</p><p class="pos" style="color:'+markColor+'">'+posName+'. '+posText+'</p>';
+  h+='<div class="door" role="img" aria-label="Door chart. Marker at '+Math.round(sc.leave)+' of 100, between Stays and Leaves."><div class="track"><span class="mark" style="left:'+Math.max(1,Math.min(99,sc.leave)).toFixed(1)+'%"></span></div><div class="ends"><span>Stays</span><span>'+Math.round(sc.leave)+' / 100</span><span>Leaves</span></div></div>';
+  h+='<div class="rows"><div>Structure</div><div><b>'+nm+'</b>'+(s==="earn"?(sc.earnType==="milestone"?" (milestone earn-out)":" (retention earn-out)"):"")+'</div>';
+  h+='<div>Cash out and integration</div><div class="num">'+cashRow[s]+'</div>';
+  h+='<div>Month-six bad case</div><div class="num">'+badText(s)+'</div>';
+  h+='<div>Exit term</div><div>'+exitTerm[s]+'</div></div>';
+  h+='<h3>Why</h3><ul>'+reasons(sc).map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul>';
+  h+='<div class="line"><b>Line for the next broker call:</b> '+brokerLine[s]+'</div></div>';
+
+  // verdict
+  var ob=O[s].bad;
+  if(holds(s)){
+    var ml=maxLoss(s,cases.bad,t,tol), mm=maxMult(s,cases.bad,tol);
+    h+='<div class="verdict ok"><h3 class="pass">Holds the bad case.</h3><p class="num">Month-six overpay '+money(Math.max(0,ob.ov))+' against your limit of '+money(tol)+'. Headroom '+money(tol-ob.ov)+'.</p>';
+    h+='<p class="num">Room before it breaks: customer loss up to '+(ml>=1?"100%":pct(ml,1))+' (bad case uses '+pct(Lbad,1)+'), or a price up to '+(mm===null?"n/a":mm.toFixed(2)+"x, "+money(mm*t.E))+' (you entered '+t.m.toFixed(2)+'x).</p></div>';
+  }else{
+    var sm=saferMult(s,cases.bad,tol);
+    var alt=S.filter(function(k){return k!==s&&holds(k)&&!(k==="clean"&&sc.gated)}).sort(function(a,b){return O[a].bad.ov-O[b].bad.ov})[0];
+    h+='<div class="verdict bad"><p class="safer">Safer setting: '+(sm===null?"no price above zero holds at this loss":"price at "+sm.toFixed(2)+"x or below ("+money(sm*t.E)+")")+(alt?", or use "+NAMES[alt]+", which holds at "+money(Math.max(0,O[alt].bad.ov))+".":".")+'</p>';
+    h+='<h3 class="fail">Does not hold the bad case.</h3><p class="num">Month-six overpay '+money(ob.ov)+' against your limit of '+money(tol)+'. Over the limit by '+money(ob.ov-tol)+'.</p></div>';
+  }
+
+  // cases
+  function caseCol(k,c){var o=O[s][k];return'<td class="n">'+(c.leaves?"Leaves":"Stays")+'<br>loss '+pct(c.L,1)+'<br>growth '+pct(c.g)+'</td>'}
+  h+='<h3>'+nm+': bad, base, good</h3><div class="tw"><table><thead><tr><th></th><th>Bad</th><th>Base</th><th>Good</th></tr></thead><tbody>';
+  h+='<tr><th>Inputs (owner, customer loss, EBITDA growth)</th>'+caseCol("bad",cases.bad)+caseCol("base",cases.base)+caseCol("good",cases.good)+'</tr>';
+  [["EBITDA after","Ep"],["Paid in total","paid"],["Unplanned cost","unpl"],["Value of what you own","value"]].forEach(function(row){
+    h+='<tr><th>'+row[0]+'</th>'+["bad","base","good"].map(function(k){return'<td class="n">'+money(O[s][k][row[1]])+'</td>'}).join("")+'</tr>'});
+  h+='<tr><th>Result</th>'+["bad","base","good"].map(function(k){return'<td class="n">'+ovText(O[s][k].ov)+'</td>'}).join("")+'</tr>';
+  h+='<tr><th>Within your '+money(tol)+' limit</th>'+["bad","base","good"].map(function(k){var ok=O[s][k].ov<=tol;return'<td class="'+(ok?"pass":"fail")+'">'+(ok?"Yes":"No")+'</td>'}).join("")+'</tr>';
+  h+='</tbody></table></div>';
+
+  // all three
+  h+='<h3>All three structures, same inputs</h3><div class="tw"><table><thead><tr><th></th>';
+  S.forEach(function(k){h+='<th class="'+(k==="clean"&&sc.gated?"gated":"")+(k===s?" pick":"")+'">'+NAMES[k]+(k===s?" (result)":"")+(k==="clean"&&sc.gated?"<br>Gated: owner holds the customers (Q3)":"")+'</th>'});
+  h+='</tr></thead><tbody>';
+  var rowsAll=[
+    ["Cash at close",function(k){return money(O[k].base.cash)}],
+    ["Deferred or buyback",function(k){return k==="clean"?"None":k==="earn"?money(P*eo)+" earn-out":money(O[k].bad.later)+" buyback if owner leaves"}],
+    ["Integration",function(){return money(integ)}],
+    ["Base case",function(k){return ovText(O[k].base.ov)}],
+    ["Month-six bad case",function(k){return ovText(O[k].bad.ov)+(k==="earn"?" incl. "+money(t.slip)+" slip":"")}],
+    ["Exit term",function(k){return exitTerm[k]}],
+    ["Holds the bad case",function(k){return holds(k)?'<span class="pass">Yes</span>':'<span class="fail">No</span>'}]
+  ];
+  rowsAll.forEach(function(row){h+='<tr><th>'+row[0]+'</th>'+S.map(function(k){return'<td class="'+(row[0]==="Exit term"?"":"n ")+(k==="clean"&&sc.gated?"gated":"")+(k===s?" pick":"")+'">'+row[1](k)+'</td>'}).join("")+'</tr>'});
+  h+='</tbody></table></div>';
+
+  // shortcut
+  var c=O.clean, ro=O.roll;
+  h+='<h3>Shortcut next to the usual path</h3><p>The usual path is Clean Exit. The shortcut is Rollover Partner: the same integration work, '+money(c.base.cash-ro.base.cash)+' less cash out, and a loss capped by the put-call.</p>';
+  h+='<div class="tw"><table><thead><tr><th></th><th class="'+(sc.gated?"gated":"")+'">Usual: Clean Exit</th><th>Shortcut: Rollover Partner</th></tr></thead><tbody>';
+  h+='<tr><th>Inputs</th><td colspan="2">EBITDA '+money(t.E)+' at '+t.m+'x. Rollover '+pct(r)+', put-call '+t.pc+'x. Bad-case loss '+pct(Lbad,1)+'.</td></tr>';
+  h+='<tr><th>Cash out</th><td class="n">'+money(c.base.cash)+'</td><td class="n">'+money(ro.base.cash)+'</td></tr>';
+  h+='<tr><th>Integration work</th><td class="n">'+money(integ)+'</td><td class="n">'+money(integ)+'</td></tr>';
+  h+='<tr><th>Base case</th><td class="n">'+ovText(c.base.ov)+'</td><td class="n">'+ovText(ro.base.ov)+'</td></tr>';
+  h+='<tr><th>Bad case</th><td class="n">'+ovText(c.bad.ov)+'</td><td class="n">'+ovText(ro.bad.ov)+'</td></tr>';
+  h+='<tr><th>Holds</th><td class="'+(holds("clean")?"pass":"fail")+'">'+(holds("clean")?"Yes":"No")+'</td><td class="'+(holds("roll")?"pass":"fail")+'">'+(holds("roll")?"Yes":"No")+'</td></tr>';
+  h+='</tbody></table></div>';
+
+  // AI
+  var calls=v("calls"), hNo=calls*v("minNo")/60, hAi=calls*v("minAi")/60, hv=v("hourVal");
+  var baseNo=hNo*hv, baseAi=hAi*hv, badNo=baseNo+v("legalNo"), badAi=baseAi+v("legalAi");
+  h+='<h3>With and without AI, per close</h3><p>The page makes no network calls. The AI step runs before it: record the broker call, have a model turn the transcript into the eight-letter code, paste the code above.</p>';
+  h+='<div class="tw"><table><thead><tr><th></th><th>Without AI</th><th>With AI</th><th>Saved</th></tr></thead><tbody>';
+  h+='<tr><th>Base: deal closes<br><span class="help">'+calls+' calls of notes</span></th><td class="n">'+hNo.toFixed(1)+' h<br>'+money(baseNo)+'</td><td class="n">'+hAi.toFixed(1)+' h<br>'+money(baseAi)+'</td><td class="n">'+(hNo-hAi).toFixed(1)+' h<br>'+money(baseNo-baseAi)+'</td></tr>';
+  h+='<tr><th>Bad: deal dies in diligence<br><span class="help">notes plus legal on lease and customer list</span></th><td class="n">'+money(badNo)+'</td><td class="n">'+money(badAi)+'</td><td class="n">'+money(badNo-badAi)+'</td></tr>';
+  h+='</tbody></table></div>';
+  h+='<p><b>A person still reviews:</b></p><ul><li>You check the eight-letter code against the call before using it. A wrong letter on question 3 changes the structure.</li><li>Deal counsel reviews the AI first pass on the lease and customer list.</li><li>Deal counsel drafts and signs every structure, earn-out, and put-call term. The model sets no price.</li></ul>';
+
+  // qualifying
+  var ad=qual.addons, ds=qual.deal, totalCalls=ad*calls, wk=totalCalls/Math.max(1,v("callsWk")), mo=wk/4.33;
+  var scale=P>0?ds/P:0;
+  h+='<h3>Two questions about your program</h3><div class="fields noprint">';
+  h+='<div><label for="addons">Add-ons you close per year</label><input id="addons" type="number" min="0" step="1" value="'+ad+'"></div>';
+  h+='<div><label for="deal">Typical deal size ($)</label><input id="deal" type="number" min="0" step="100000" value="'+ds+'"></div></div>';
+  h+='<p class="num" style="margin-top:12px">At '+ad+' add-ons a year and '+calls+' calls each, sourcing runs '+totalCalls+' calls: '+wk.toFixed(1)+' weeks at '+v("callsWk")+' calls a week, about '+mo.toFixed(1)+' months of every year.</p>';
+  h+='<p class="num">If one deal a year at '+money(ds)+' hits the bad case: Clean Exit costs '+money(Math.max(0,c.bad.ov*scale))+'; '+nm+' costs '+money(Math.max(0,O[s].bad.ov*scale))+'. AI call summaries save '+(ad*(hNo-hAi)).toFixed(0)+' hours a year.</p>';
+
+  // formulas
+  h+='<h3>Formulas</h3><div class="formula">';
+  h+='Price = EBITDA \u00d7 multiple = '+money(t.E)+' \u00d7 '+t.m+' = '+money(P)+'\n';
+  h+='EBITDA after = EBITDA \u00d7 (1 \u2212 customer loss) \u00d7 (1 + growth)\n';
+  h+='Bad-case customer loss = '+v("lossBad")+'% \u00d7 Q3 factor '+k3+' = '+pct(Lbad,1)+'\n';
+  h+='Integration = '+money(v("integ"))+' \u00d7 Q7 factor '+k7+' \u00d7 Q4 factor '+k4+' = '+money(integ)+'\n';
+  h+='Clean Exit overpay = price \u2212 multiple \u00d7 EBITDA after\n';
+  h+='Earn-out overpay = upfront + earn-out paid + slip \u2212 multiple \u00d7 EBITDA after\n   slip = '+v("slipMo")+' months \u00d7 '+money(v("slipCost"))+' = '+money(t.slip)+' (owner leaves only)\n';
+  h+='Rollover overpay, owner leaves = cash + share \u00d7 put-call \u00d7 EBITDA after \u2212 multiple \u00d7 EBITDA after\n';
+  h+='Rollover overpay, owner stays = cash \u2212 (1 \u2212 share) \u00d7 multiple \u00d7 EBITDA after\n';
+  h+='Holds when bad-case overpay \u2264 your limit ('+money(tol)+')\n';
+  h+='Door marker = (Q1 \u00d7 3 + Q2 \u00d7 1.5 + Q8 \u00d7 1.5) \u00f7 18 \u00d7 100, answers scored A=0 to D=3\n';
+  h+='Leaves at 55 or more. Resists when Q4 \u00d7 2 + Q6 \u2265 5.\n';
+  h+='Sourcing weeks = add-ons \u00d7 calls per close \u00f7 calls per week; months = weeks \u00f7 4.33\n';
+  h+='Hours saved per close = calls \u00d7 (minutes by hand \u2212 minutes with AI) \u00f7 60';
+  h+='</div>';
+
+  // mailto
+  var body=["Stay-or-Go code: "+codeStr(),"Result: "+nm+" ("+posName+")","Price: "+money(P)+" ("+t.m+"x on "+money(t.E)+" EBITDA)","Cash out and integration: "+cashRow[s],"Month-six bad case: "+badText(s),"Exit term: "+exitTerm[s],"Holds bad case at "+money(tol)+" limit: "+(holds(s)?"yes":"no"),"","Please review the structure and terms. Earn-out, rollover, and put-call terms depend on local rules."].join("\n");
+  h+='<p class="tools noprint"><a class="btn" href="mailto:?subject='+encodeURIComponent("Stay-or-Go: "+nm+" ("+codeStr()+")")+'&body='+encodeURIComponent(body)+'">Send to deal counsel</a></p>';
+
+  R.innerHTML=h;
+  el("addons").addEventListener("change",function(e){qual.addons=Math.max(0,+e.target.value||0);run()});
+  el("deal").addEventListener("change",function(e){qual.deal=Math.max(0,+e.target.value||0);run()});
+}
+
+buildQuiz();
+var saved=loadStore();
+applyState(saved&&saved.f?saved:EX);
+FIELDS.forEach(function(k){el(k).addEventListener("input",run)});
+el("readCode").addEventListener("click",function(){var ok=applyCode(el("code").value);el("codemsg").textContent=ok?"Code read.":"Use eight letters, each A, B, C, or D.";if(ok)run()});
+el("code").addEventListener("keydown",function(e){if(e.key==="Enter")el("readCode").click()});
+el("example").addEventListener("click",function(){qual.addons=EX.f.addons;qual.deal=EX.f.deal;applyState(EX);el("codemsg").textContent="";run()});
+el("clear").addEventListener("click",function(){ans=[null,null,null,null,null,null,null,null];setAnswers();el("codemsg").textContent="";run()});
+el("print").addEventListener("click",function(){window.print()});
+window.addEventListener("beforeprint",function(){el("assume").open=true});
+run();
+})();
+</script>
+</body>
+</html>

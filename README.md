@@ -7,17 +7,17 @@ Everything in `days/` is written by a language model and checked by scripts, not
 ## Today
 
 <!-- TODAY:START -->
-### 2026-12-30: The Capital Route
+### 2026-12-31: The Stay-or-Go Sheet
 
-<a href="days/2026-12-30/"><img src="days/2026-12-30/team.png" alt="Team for 2026-12-30: Urban planner · Clockmaker · Real estate developer · Katsushika Hokusai" width="100%"></a>
+<a href="days/2026-12-31/"><img src="days/2026-12-31/team.png" alt="Team for 2026-12-31: Chef · Sculptor · Roll-up operator · Daedalus" width="100%"></a>
 
-**Task:** Process cost breakdown: each step of a workflow with time and wage gives the cost per case and the most expensive step.
+**Task:** Fit quiz: eight multiple-choice questions give which of three approaches suits the buyer and why.
 
-**Decision:** The page takes a developer's raise step by step in hours and hourly rates and returns the cost per raise attempt, the costliest step, and carry in $ per week until the window closes, with the usual advisor path and an AI-assisted success...
+**Decision:** The page asks eight questions about one target owner, or reads an eight-letter code from an AI call summary, and returns one of three deal structures with integration cost, the owner's likely stay-or-leave position, and the month-six bad...
 
-<a href="days/2026-12-30/"><img src="days/2026-12-30/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
+<a href="days/2026-12-31/"><img src="days/2026-12-31/artifact-1.png" alt="Screenshot of today's asset" width="100%"></a>
 
-[Open the day](days/2026-12-30/) · [Archive](ARCHIVE.md)
+[Open the day](days/2026-12-31/) · [Archive](ARCHIVE.md)
 <!-- TODAY:END -->
 
 ## This week
@@ -37,15 +37,15 @@ No open suggestions yet.
 <!-- RECENT:START -->
 | Date | Asset | Task | Team |
 |---|---|---|---|
+| [2026-12-31](days/2026-12-31/) | <a href="days/2026-12-31/"><img src="days/2026-12-31/artifact-1.png" alt="The Stay-or-Go Sheet" width="160"></a> | The Stay-or-Go Sheet | Chef · Sculptor · Roll-up operator · Daedalus |
 | [2026-12-30](days/2026-12-30/) | <a href="days/2026-12-30/"><img src="days/2026-12-30/artifact-1.png" alt="The Capital Route" width="160"></a> | The Capital Route | Urban planner · Clockmaker · Real estate developer · Katsushika Hokusai |
 | [2026-12-29](days/2026-12-29/) | <a href="days/2026-12-29/"><img src="days/2026-12-29/artifact-1.png" alt="Before and After the Room" width="160"></a> | Before and After the Room | Cobbler · Tailor · Investment banker · Scheherazade |
 | [2026-12-28](days/2026-12-28/) | <a href="days/2026-12-28/"><img src="days/2026-12-28/artifact-1.png" alt="The Cheque Card" width="160"></a> | The Cheque Card | Translator · Locksmith · Fund manager raising capital · Don Quixote |
 | [2026-12-27](days/2026-12-27/) | <a href="days/2026-12-27/"><img src="days/2026-12-27/artifact-1.png" alt="The Drydown List" width="160"></a> | The Drydown List | Perfumer · Beekeeper · Accounting firm partner · Sisyphus |
 | [2026-12-26](days/2026-12-26/) | <a href="days/2026-12-26/"><img src="days/2026-12-26/artifact-1.png" alt="The Unlabelled Case" width="160"></a> | The Unlabelled Case | Museum curator · Stand-up comedian · Private equity principal · Benjamin Franklin |
 | [2026-12-25](days/2026-12-25/) | <a href="days/2026-12-25/"><img src="days/2026-12-25/artifact-1.png" alt="The Crossing Month" width="160"></a> | The Crossing Month | Radio producer · Creative coder · Retiring owner with no successor · Florence Nightingale |
-| [2026-12-24](days/2026-12-24/) | <a href="days/2026-12-24/"><img src="days/2026-12-24/artifact-1.png" alt="The Six O'Clock Cue Sheet" width="160"></a> | The Six O'Clock Cue Sheet | Lighting designer · Bookbinder · Home services owner · Janus |
 
-[All 85 days](ARCHIVE.md)
+[All 86 days](ARCHIVE.md)
 <!-- RECENT:END -->
 
 ## How it works
