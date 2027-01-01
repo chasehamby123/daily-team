@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat Stack: hire or automate, read at 6, 12 and 24 months</title>
+<style>
+:root{--paper:#f5f0e6;--card:#fbf8f1;--ink:#1d1b17;--wash:#6f6a60;--rule:#cfc6b4;--seal:#b0392b;--kraft:#a8895a;--tool:#3f5a78;--shared:#8a5a2b;--var:#a59d8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 40px}
+header{display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+.seal{flex:0 0 auto;width:54px;height:54px;border:3px solid var(--seal);color:var(--seal);display:flex;align-items:center;justify-content:center;font:700 11px/1.1 Georgia,serif;text-align:center;letter-spacing:.06em;margin-top:6px}
+h1{font-size:2.6rem;line-height:1.05;margin:0 0 6px;letter-spacing:.01em}
+.lede{margin:0;color:var(--wash);max-width:46em}
+h2{font-size:1.35rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
+@media(max-width:880px){.top{grid-template-columns:1fr}h1{font-size:2.1rem}}
+section{margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--rule);padding:14px 16px}
+svg{width:100%;height:auto;display:block}
+.toggle{display:flex;gap:8px;align-items:center;font-weight:600;margin:0 0 8px}
+.toggle input{width:20px;height:20px;accent-color:var(--seal)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--wash);margin:6px 0}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:5px}
+.cross{margin:6px 0 0;padding-left:18px}
+.cross li{margin:2px 0}
+.label{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--kraft);padding:16px 18px}
+.vk{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--wash)}
+.verdict{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.75rem;font-weight:600;line-height:1.15;margin:2px 0 12px}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 0;margin-bottom:12px}
+.marks div{text-align:left}
+.marks .m{font-size:.8rem;color:var(--wash)}
+.marks .n{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.marks .s{font-size:.82rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--wash);font-weight:600}
+td b{display:block}
+td small{display:block;color:var(--wash);font-size:.78rem}
+.bar{display:flex;height:7px;margin:3px 0;background:transparent;min-width:2px}
+.bar i{display:block;height:100%}
+.f{background:var(--ink)}.v{background:var(--var)}.r{background:var(--seal)}
+.key{font-size:.8rem;color:var(--wash);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:-1px}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
+fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 14px;padding:8px 0 0}
+legend{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;font-size:1.02rem;padding:0 6px 0 0}
+.row{display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:center;margin:7px 0}
+.row label{font-size:.92rem;line-height:1.25}
+.row label small{display:block;color:var(--wash);font-size:.76rem}
+.row input{width:100%;font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:6px 8px;border:1px solid var(--wash);background:#fff;color:var(--ink);border-radius:0}
+.row input:focus{outline:2px solid var(--seal);outline-offset:1px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.9rem;padding:7px 12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;border-radius:0}
+button:hover{background:#efe8da}
+.qq{border-left:4px solid var(--seal);padding:10px 14px;background:var(--card)}
+.qq .row{grid-template-columns:1fr 110px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:880px){.cases{grid-template-columns:1fr}}
+.case h3{display:flex;justify-content:space-between}
+.case .in{font-size:.82rem;color:var(--wash);margin:0 0 6px}
+.case.bad{border-top:4px solid var(--seal)}
+.case.base{border-top:4px solid var(--ink)}
+.case.good{border-top:4px solid var(--tool)}
+.verdictline{margin:8px 0 0;font-size:.9rem}
+.survive{border:2px solid var(--ink);padding:12px 16px;background:var(--card)}
+.survive.no{border-color:var(--seal)}
+.survive ul{margin:6px 0 0;padding-left:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.fixed{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.1rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;margin:10px 0}
+.scroll{overflow-x:auto}
+dl.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin:0}
+dl.defs div{border-top:1px solid var(--rule);padding-top:6px}
+dt{font-weight:700}dd{margin:0;font-size:.92rem}
+pre{white-space:pre-wrap;font:.88rem/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--rule);padding:12px 14px;margin:0}
+.back ul{margin:0;padding-left:20px;font-size:.92rem}
+footer{border-top:1px solid var(--rule);padding-top:12px;font-size:.84rem;color:var(--wash)}
+footer p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media print{
+ body{background:#fff;font-size:11pt}
+ .btns,.toggle{display:none}
+ .label{box-shadow:none}
+ .top{grid-template-columns:1fr}
+ section,.card,.label{break-inside:avoid}
+ .row input{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="seal" aria-hidden="true">SEAT<br>STACK</div>
+ <div>
+  <h1>Seat Stack</h1>
+  <p class="lede">Hire a person, or give the seat to a tool. One line for time, three marks at 6, 12 and 24 months. Where the paths cross is the answer. The worked example is a deal analyst seat that screens information memoranda for a placement desk.</p>
+ </div>
+</header>
+
+<div class="top">
+ <div>
+  <section aria-labelledby="h-draw">
+   <h2 id="h-draw">The line</h2>
+   <label class="toggle"><input type="checkbox" id="badToggle"> Bad case: deals halved, tool fee doubled, ramp six months longer</label>
+   <div class="card" style="padding:8px">
+    <svg id="chart" viewBox="0 0 600 372" role="img" aria-label="Cash out by month for three paths"></svg>
+   </div>
+   <div class="legend">
+    <span><i style="background:var(--ink)"></i>Hire</span>
+    <span><i style="background:var(--tool)"></i>Tool + paid review</span>
+    <span><i style="background:var(--shared)"></i>Tool + shared reviewer</span>
+    <span><i style="background:var(--seal);width:10px;height:10px"></i>Crossing</span>
+   </div>
+   <p class="legend" style="margin-top:0">Down the page is cash out so far. A thicker stroke means more money went out that month.</p>
+   <ul class="cross" id="crossText"></ul>
+  </section>
+
+  <section aria-labelledby="h-front">
+   <div class="label">
+    <div class="vk" id="frontKey">Front panel, base case</div>
+    <div class="verdict" id="verdict"></div>
+    <div class="marks" id="marks"></div>
+    <div class="scroll"><table id="stack"></table></div>
+    <div class="key">Stack:<i class="f"></i>Fixed<i class="v"></i>Variable<i class="r"></i>At-risk</div>
+   </div>
+  </section>
+
+  <section class="qq" aria-labelledby="h-qq">
+   <h2 id="h-qq">Two questions</h2>
+   <div id="qqInputs"></div>
+   <p id="emptyText" style="margin:8px 0 0"></p>
+  </section>
+ </div>
+
+ <aside aria-labelledby="h-in">
+  <h2 id="h-in">Back panel: what goes in</h2>
+  <p class="legend" style="margin:0 0 10px">Amounts in your own currency. Change any figure. The page redraws as you type.</p>
+  <div id="inputs"></div>
+  <div class="btns">
+   <button type="button" id="restore">Restore worked example</button>
+   <button type="button" id="clear">Clear all</button>
+   <button type="button" id="print">Print</button>
+  </div>
+ </aside>
+</div>
+
+<section aria-labelledby="h-cases">
+ <h2 id="h-cases">Three cases, side by side</h2>
+ <div class="cases" id="cases"></div>
+</section>
+
+<section aria-labelledby="h-surv">
+ <h2 id="h-surv">Does the plan survive the bad case</h2>
+ <div class="survive" id="survive"></div>
+</section>
+
+<section aria-labelledby="h-ai">
+ <h2 id="h-ai">With the tool and without it</h2>
+ <div class="two">
+  <div class="card">
+   <div class="scroll"><table id="aiTable"></table></div>
+  </div>
+  <div class="card">
+   <div class="fixed">First read by the tool. Sign-off by a named reviewer.</div>
+   <h3>The tool does</h3>
+   <ul style="margin:0 0 8px;padding-left:20px;font-size:.92rem">
+    <li>The first read of each memorandum.</li>
+    <li>Pulls terms, figures and the capital stack into one sheet.</li>
+    <li>Sorts each deal against your criteria.</li>
+   </ul>
+   <h3>A person still does</h3>
+   <ul style="margin:0;padding-left:20px;font-size:.92rem">
+    <li>Checks every figure the tool pulled against the source.</li>
+    <li>Checks whether the sponsor has money of their own in the deal.</li>
+    <li>Signs off each deal before it goes to an investor.</li>
+    <li>Speaks to the sponsor.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section aria-labelledby="h-short">
+ <h2 id="h-short">The shortcut next to the usual path</h2>
+ <div class="card">
+  <p style="margin:0 0 8px;font-size:.92rem">Usual path: the tool plus a reviewer paid by the hour. Shortcut: the tool plus a named reviewer on a lower monthly draw and a share of your fee on each placed deal. Same inputs for both.</p>
+  <div class="scroll"><table id="shortTable"></table></div>
+  <p id="shortText" style="margin:10px 0 0"></p>
+ </div>
+</section>
+
+<section aria-labelledby="h-defs">
+ <h2 id="h-defs">Words, defined first</h2>
+ <dl class="defs">
+  <div><dt>Cheaper</dt><dd>Less cash out the door by that mark. Cost per placed deal is printed under each figure.</dd></div>
+  <div><dt>Share</dt><dd>A share of your fee on a placed deal. It is a share of the fee, not of deal size. Nothing is paid on deals that do not place.</dd></div>
+  <div><dt>Loaded cost</dt><dd>Salary plus load: taxes, benefits, pension. The load depends on local rules.</dd></div>
+  <div><dt>Ramp</dt><dd>Months before a new hire carries a full desk.</dd></div>
+  <div><dt>Fixed</dt><dd>Paid every month, whatever happens.</dd></div>
+  <div><dt>Variable</dt><dd>Rises and falls with hours or deals.</dd></div>
+  <div><dt>At-risk</dt><dd>Paid before the path delivers. Lost if you stop early: tool setup, and the part of a hire's pay that buys no output during ramp.</dd></div>
+ </dl>
+</section>
+
+<section aria-labelledby="h-form">
+ <h2 id="h-form">Formula</h2>
+<pre>Seats            = round up (workload hours / hours one person covers)
+Hire a month     = seats x salary x (1 + load) / 12
+Hire at-risk     = hire a month x (1 - output during ramp), in each ramp month
+Tool path by T   = setup + T x (tool fee + review hours x review rate)
+Shared by T      = setup + T x (tool fee + reviewer draw)
+                   + share x fee per deal x deals a year x T / 12
+Deals carried    = deals a year / 12 x T for both tool paths
+                   hire: deals a year / 12 x (T - ramp months x (1 - output during ramp))
+Cost per deal    = cash out by T / deals carried by T
+Crossing         = month where two cash lines meet, read between whole months
+Empty seat       = months empty x hire a month
+Bad case         = deals x 0.5, tool fee x 2, ramp + 6 months
+Good case        = deals x 1.25, review hours x 0.75, ramp - 1 month</pre>
+</section>
+
+<section class="back" aria-labelledby="h-back">
+ <h2 id="h-back">Assumptions, printed on the back</h2>
+ <div class="card">
+ <ul>
+  <li>A new hire covers the "output during ramp" share of the work until ramp ends, then all of it.</li>
+  <li>Both tool paths carry every deal from month 1. Setup is paid at month 0.</li>
+  <li>Review hours stay flat. They do not grow with deal volume.</li>
+  <li>Load on salary depends on local tax and employment rules. Enter your own figure.</li>
+  <li>No hiring fee, notice period or exit cost is included. Add them to setup or salary if they apply.</li>
+  <li>The reviewer share terms depend on your contracts and local rules. Enter your own.</li>
+  <li>Not on the line: the tool's second job, such as sorting the wider pipeline. It stays off until you can enter a measured figure for it. Leaving it off makes the tool paths look more expensive, not less.</li>
+  <li>Nothing is discounted. Figures are cash, not accounting cost.</li>
+  <li>This page compares costs. It is not financial, legal, tax or investment advice.</li>
+ </ul>
+ </div>
+</section>
+
+<footer>
+ <p>Credits. Calligrapher: the single time line, the three marks and the crossing. Packaging designer: loaded cost, review hours, the front panel and the back panel. Merchant banker: the fixed, variable and at-risk stack, cost per placed deal, and the definitions. Ada Lovelace: the third path, with a named reviewer paid partly from placed deals.</p>
+ <p>Published by OuterHaven Advisory.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var KEY='seatstack.v1';
+var DEF={salary:120000,load:30,ramp:4,rampOut:50,workload:140,seatHours:150,setup:15000,toolFee:2000,rh:20,rate:150,draw:1000,dealFee:120000,share:1,deals:24,empty:3};
+var SPEC=[
+ ['The role, if you hire',[
+  ['salary','Salary a year','Base pay for one person.'],
+  ['load','Load on salary, %','Taxes, benefits, pension. Set by local rules.'],
+  ['ramp','Ramp, months','Before a full desk is carried.'],
+  ['rampOut','Output during ramp, %','Share of a full desk while ramping.'],
+  ['workload','Workload, hours a month','Hours the seat\'s work takes.'],
+  ['seatHours','Hours one person covers a month','']
+ ]],
+ ['The tool',[
+  ['setup','Setup, one-off','Paid at month 0.'],
+  ['toolFee','Tool fee a month',''],
+  ['rh','Review hours a month','Hours a person spends checking the output.'],
+  ['rate','Review rate an hour','']
+ ]],
+ ['The named reviewer (shortcut)',[
+  ['draw','Reviewer draw a month','Fixed pay, set lower than hourly review.'],
+  ['dealFee','Your fee per placed deal',''],
+  ['share','Reviewer share of fee, %','Of your fee. Paid only when a deal places.']
+ ]]
+];
+var QQ=[['deals','How many deals do you place a year?','Sets cost per deal and the reviewer share.'],['empty','How long has the seat been empty, in months?','']];
+var NAMES={hire:'Hire',tool:'Tool + paid review',shared:'Tool + shared reviewer'};
+var SHORT={hire:'Hire',tool:'Tool + review',shared:'Tool + share'};
+var COL={hire:'#1d1b17',tool:'#3f5a78',shared:'#8a5a2b'};
+var KEYS=['hire','tool','shared'];
+var MARKS=[6,12,24];
+
+function $(id){return document.getElementById(id)}
+function rowHTML(k,l,h){return '<div class="row"><label for="in-'+k+'">'+l+(h?'<small>'+h+'</small>':'')+'</label><input id="in-'+k+'" data-k="'+k+'" type="number" inputmode="decimal" min="0" step="any"></div>'}
+var html='';
+SPEC.forEach(function(g){html+='<fieldset><legend>'+g[0]+'</legend>';g[1].forEach(function(r){html+=rowHTML(r[0],r[1],r[2])});html+='</fieldset>'});
+$('inputs').innerHTML=html;
+$('qqInputs').innerHTML=QQ.map(function(r){return rowHTML(r[0],r[1],r[2])}).join('');
+var inputs=[].slice.call(document.querySelectorAll('input[data-k]'));
+
+function setVals(o){inputs.forEach(function(el){var k=el.dataset.k;el.value=(o&&o[k]!==undefined&&o[k]!==null)?o[k]:''})}
+function load(){var o=null;try{var s=localStorage.getItem(KEY);if(s)o=JSON.parse(s)}catch(e){o=null}setVals(o||DEF)}
+function save(){var o={};inputs.forEach(function(el){o[el.dataset.k]=el.value});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function readP(){var p={};inputs.forEach(function(el){var v=parseFloat(el.value);p[el.dataset.k]=isFinite(v)&&v>0?v:0});return p}
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function model(p){
+ var seats=p.seatHours>0?Math.max(1,Math.ceil(p.workload/p.seatHours)):1;
+ var hm=seats*p.salary*(1+p.load/100)/12;
+ var dpm=p.deals/12, out=clamp(p.rampOut/100,0,1);
+ function mk(s){return {f:[0],v:[0],r:[s],c:[s],d:[0],m:[s]}}
+ var H=mk(0),T=mk(p.setup),S=mk(p.setup);
+ var tv=p.rh*p.rate, sv=p.share/100*p.dealFee*dpm;
+ for(var m=1;m<=24;m++){
+  var fr=clamp(p.ramp-(m-1),0,1), risk=hm*(1-out)*fr;
+  H.f.push(H.f[m-1]+hm-risk);H.v.push(0);H.r.push(H.r[m-1]+risk);H.c.push(H.c[m-1]+hm);H.d.push(H.d[m-1]+dpm*(1-(1-out)*fr));H.m.push(hm);
+  T.f.push(T.f[m-1]+p.toolFee);T.v.push(T.v[m-1]+tv);T.r.push(T.r[m-1]);T.c.push(T.c[m-1]+p.toolFee+tv);T.d.push(T.d[m-1]+dpm);T.m.push(p.toolFee+tv);
+  S.f.push(S.f[m-1]+p.toolFee+p.draw);S.v.push(S.v[m-1]+sv);S.r.push(S.r[m-1]);S.c.push(S.c[m-1]+p.toolFee+p.draw+sv);S.d.push(S.d[m-1]+dpm);S.m.push(p.toolFee+p.draw+sv);
+ }
+ return {p:p,seats:seats,hm:hm,hire:H,tool:T,shared:S,reviewPay:{tool:tv,shared:p.draw+sv}};
+}
+function badP(p){var q=Object.assign({},p);q.deals=p.deals*0.5;q.toolFee=p.toolFee*2;q.ramp=p.ramp+6;return q}
+function goodP(p){var q=Object.assign({},p);q.deals=p.deals*1.25;q.rh=p.rh*0.75;q.ramp=Math.max(0,p.ramp-1);return q}
+
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function fmtK(n){if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2)+'m';if(Math.abs(n)>=1000)return Math.round(n/1000)+'k';return String(Math.round(n))}
+function cheapest(M,T,ks){ks=ks||KEYS;var b=ks[0];ks.forEach(function(k){if(M[k].c[T]<M[b].c[T])b=k});return b}
+function rival(M,P){return P==='hire'?cheapest(M,24,['tool','shared']):'hire'}
+function perDeal(M,k,T){var d=M[k].d[T];return d>0.0001?fmt(M[k].c[T]/d):'no deals'}
+function cross(a,b){
+ for(var i=0;i<24;i++){var d0=a.c[i]-b.c[i],d1=a.c[i+1]-b.c[i+1];
+  if((d0<0&&d1>=0)||(d0>0&&d1<=0))return i+d0/(d0-d1);}
+ return null;
+}
+function valAt(arr,x){var i=Math.floor(x),f=x-i;if(i>=24)return arr[24];return arr[i]+(arr[i+1]-arr[i])*f}
+
+function draw(M,G){
+ var x0=40,x1=462,yS=44,yA=78,yB=352;
+ var maxC=1;[M,G].forEach(function(m){if(m)KEYS.forEach(function(k){maxC=Math.max(maxC,m[k].c[24])})});
+ var maxM=1;KEYS.forEach(function(k){M[k].m.forEach(function(v){maxM=Math.max(maxM,v)})});
+ function X(t){return x0+t/24*(x1-x0)}function Y(c){return yA+c/maxC*(yB-yA)}
+ function W(v){return 1.6+8*Math.min(1,v/maxM)}
+ var s='';
+ [0.25,0.5,0.75,1].forEach(function(q){var y=Y(maxC*q);s+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#e2d9c7" stroke-width="1"/><text x="'+(x0-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#6f6a60">'+fmtK(maxC*q)+'</text>'});
+ for(var t=0;t<=24;t++)s+='<line x1="'+X(t)+'" y1="'+yS+'" x2="'+X(t)+'" y2="'+(yS+5)+'" stroke="#6f6a60" stroke-width="1"/>';
+ MARKS.forEach(function(m){s+='<line x1="'+X(m)+'" y1="'+yS+'" x2="'+X(m)+'" y2="'+yB+'" stroke="#b9ae98" stroke-width="1" stroke-dasharray="4 4"/><line x1="'+X(m)+'" y1="'+(yS-9)+'" x2="'+X(m)+'" y2="'+(yS+9)+'" stroke="#1d1b17" stroke-width="3" stroke-linecap="round"/><text x="'+X(m)+'" y="'+(yS-15)+'" text-anchor="middle" font-size="18" font-family="Georgia,serif" font-weight="700" fill="#1d1b17">'+m+(m===24?' mo':'')+'</text>'});
+ s+='<text x="'+x0+'" y="'+(yS-15)+'" text-anchor="middle" font-size="13" fill="#6f6a60">0</text>';
+ s+='<polygon points="'+x0+','+(yS-1.5)+' '+(x0+24)+','+(yS-3.6)+' '+(x1-12)+','+(yS-2.6)+' '+(x1+6)+','+yS+' '+(x1-12)+','+(yS+2.2)+' '+(x0+24)+','+(yS+3.2)+' '+x0+','+(yS+1.5)+'" fill="#1d1b17"/>';
+ if(G)KEYS.forEach(function(k){var pts=G[k].c.map(function(c,i){return X(i)+','+Y(c)}).join(' ');s+='<polyline points="'+X(0)+','+Y(0)+' '+pts+'" fill="none" stroke="'+COL[k]+'" stroke-width="1.5" stroke-dasharray="3 3" opacity=".45"/>'});
+ KEYS.forEach(function(k){var P=M[k];
+  if(P.c[0]>0)s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+Y(P.c[0])+'" stroke="'+COL[k]+'" stroke-width="'+W(P.c[0])+'" stroke-linecap="round"/>';
+  for(var i=1;i<=24;i++)s+='<line x1="'+X(i-1)+'" y1="'+Y(P.c[i-1])+'" x2="'+X(i)+'" y2="'+Y(P.c[i])+'" stroke="'+COL[k]+'" stroke-width="'+W(P.m[i])+'" stroke-linecap="round"/>';
+ });
+ function marker(m,k,hollow,lab,dy){var x=cross(m.hire,m[k]);if(x===null)return;var cx=X(x),cy=Y(valAt(m.hire.c,x));
+  s+='<rect x="'+(cx-6)+'" y="'+(cy-6)+'" width="12" height="12" fill="'+(hollow?'#fbf8f1':'#b0392b')+'" stroke="#b0392b" stroke-width="2"/><text x="'+(cx+10)+'" y="'+(cy+dy)+'" font-size="12" fill="#b0392b">'+lab+x.toFixed(1)+' mo</text>'}
+ marker(M,'tool',false,'',-8);marker(M,'shared',false,'',14);
+ if(G){marker(G,'tool',true,'base ',-22);marker(G,'shared',true,'base ',28)}
+ var lab=KEYS.map(function(k){return {k:k,y:Y(M[k].c[24])}}).sort(function(a,b){return a.y-b.y});
+ for(var j=1;j<lab.length;j++)if(lab[j].y-lab[j-1].y<30)lab[j].y=lab[j-1].y+30;
+ lab.forEach(function(o){s+='<text x="'+(x1+12)+'" y="'+(o.y)+'" font-size="13" fill="'+COL[o.k]+'" font-weight="700">'+SHORT[o.k]+'</text><text x="'+(x1+12)+'" y="'+(o.y+14)+'" font-size="12" fill="'+COL[o.k]+'">'+fmt(M[o.k].c[24])+'</text>'});
+ $('chart').innerHTML=s;
+}
+
+function crossLines(M,G){
+ var out=[];
+ ['tool','shared'].forEach(function(k){
+  var x=cross(M.hire,M[k]),w=cheapest(M,24,['hire',k]);
+  var t=x!==null?'Hire and '+NAMES[k].toLowerCase()+' cross at month '+x.toFixed(1)+'. After it, '+NAMES[w].toLowerCase()+' costs less.':'Hire and '+NAMES[k].toLowerCase()+' do not cross within 24 months. '+NAMES[w]+' stays cheaper.';
+  if(G){var g=cross(G.hire,G[k]);t+=' Base case: '+(g!==null?'month '+g.toFixed(1)+'.':'no crossing.')}
+  out.push('<li>'+t+'</li>');
+ });
+ $('crossText').innerHTML=out.join('');
+}
+
+function front(M,isBad){
+ $('frontKey').textContent='Front panel, '+(isBad?'bad case':'base case');
+ var P=cheapest(M,24),R=rival(M,P);
+ $('verdict').textContent=(P==='hire'?'Hire':'Automate: '+NAMES[P].toLowerCase());
+ $('marks').innerHTML=MARKS.map(function(T){
+  var n=M[R].c[T]-M[P].c[T],c=cheapest(M,T);
+  var vs=P==='hire'?'the best tool path':'the hire';
+  return '<div><div class="m">Month '+T+'</div><div class="n">'+fmt(Math.abs(n))+'</div><div class="s">'+(n>=0?'under ':'over ')+vs+'</div><div class="s" style="color:#6f6a60">Cheaper here: '+NAMES[c]+'</div></div>';
+ }).join('');
+ var maxC=1;KEYS.forEach(function(k){maxC=Math.max(maxC,M[k].c[24])});
+ var h='<tr><th>Path</th>'+MARKS.map(function(T){return '<th>By '+T+' mo</th>'}).join('')+'</tr>';
+ KEYS.forEach(function(k){var P=M[k];
+  h+='<tr><td><span class="sw" style="background:'+COL[k]+'"></span>'+NAMES[k]+'</td>'+MARKS.map(function(T){
+   var c=P.c[T]||0,w=c/maxC*100;
+   return '<td><b>'+fmt(c)+'</b><span class="bar" style="width:'+w.toFixed(1)+'%"><i class="f" style="flex:'+P.f[T]+'"></i><i class="v" style="flex:'+P.v[T]+'"></i><i class="r" style="flex:'+P.r[T]+'"></i></span><small>'+perDeal(M,k,T)+(perDeal(M,k,T)==='no deals'?'':' a placed deal')+'</small></td>';
+  }).join('')+'</tr>';
+ });
+ $('stack').innerHTML=h;
+}
+
+function emptySeat(B){
+ var p=B.p,cost=p.empty*B.hm;
+ $('emptyText').innerHTML='The seat has been empty for '+fmt(p.empty)+' month'+(p.empty===1?'':'s')+'. At loaded cost that is <b>'+fmt(cost)+'</b> of work not done. Each further month of search adds '+fmt(B.hm)+'. A hire still needs '+fmt(p.ramp)+' month'+(p.ramp===1?'':'s')+' of ramp after the start date. The tool paths start once setup is paid.';
+}
+
+function caseCard(M,cls,title,inText){
+ var P=cheapest(M,24),x=cross(M.hire,M[P==='hire'?'tool':P]);
+ var h='<div class="card case '+cls+'"><h3><span>'+title+'</span></h3><p class="in">'+inText+'</p><table><tr><th>Path</th>'+MARKS.map(function(T){return '<th>'+T+' mo</th>'}).join('')+'</tr>';
+ KEYS.forEach(function(k){h+='<tr><td>'+SHORT[k]+'</td>'+MARKS.map(function(T){return '<td>'+fmtK(M[k].c[T])+'<small>'+(perDeal(M,k,T)==='no deals'?'no deals':fmtK(M[k].c[T]/M[k].d[T])+'/deal')+'</small></td>'}).join('')+'</tr>'});
+ h+='</table><p class="verdictline">Cheaper at 24 months: <b>'+NAMES[P]+'</b>.'+(P!=='hire'?(x!==null?' Crosses the hire at month '+x.toFixed(1)+'.':' Below the hire from month 0.'):'')+'</p></div>';
+ return h;
+}
+
+function limits(p,P,R){
+ var rel={hire:['salary','load'],tool:['setup','toolFee','rh','rate'],shared:['setup','toolFee','draw','share','dealFee','deals']};
+ var L={salary:'Salary a year',load:'Load on salary, %',setup:'Setup',toolFee:'Tool fee a month',rh:'Review hours a month',rate:'Review rate an hour',draw:'Reviewer draw a month',share:'Reviewer share, %',dealFee:'Fee per placed deal',deals:'Deals a year'};
+ var ks=[];rel[P].concat(rel[R]).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)});
+ function diff(q){var m=model(q);return m[P].c[24]-m[R].c[24]}
+ var d0=diff(p),out=[];if(!(d0<0))return out;
+ ks.forEach(function(k){var v0=p[k];if(!(v0>0))return;
+  var q=Object.assign({},p),lo,hi,dir;
+  q[k]=v0*20;var dU=diff(q);q[k]=0;var dD=diff(q);
+  if(dU>=0){lo=v0;hi=v0*20;dir='up to'}else if(dD>=0){lo=0;hi=v0;dir='down to'}else return;
+  for(var i=0;i<50;i++){var mid=(lo+hi)/2;q[k]=mid;var d=diff(q);
+   if(dir==='up to'){if(d<0)lo=mid;else hi=mid}else{if(d<0)hi=mid;else lo=mid}}
+  var v=(lo+hi)/2,show=(k==='share'||k==='load')?v.toFixed(2):fmt(v);
+  out.push('<li>'+L[k]+': '+dir+' '+show+' (now '+((k==='share'||k==='load')?v0:fmt(v0))+').</li>');
+ });
+ return out;
+}
+
+function survive(B,Bad){
+ var P=cheapest(B,24),R=rival(B,P),R2=rival(Bad,P==='hire'?'hire':P);
+ var Rb=P==='hire'?cheapest(Bad,24,['tool','shared']):'hire';
+ var ok=Bad[P].c[24]<=Bad[Rb].c[24];
+ var el=$('survive');el.className='survive'+(ok?'':' no');
+ var h='';
+ if(ok){
+  h+='<p style="margin:0"><b>The plan survives the bad case.</b> '+NAMES[P]+' costs '+fmt(Bad[P].c[24])+' by month 24 in the bad case, against '+fmt(Bad[Rb].c[24])+' for '+NAMES[Rb].toLowerCase()+'.';
+  var under=MARKS.filter(function(T){return Bad[P].c[T]<=Bad[Rb].c[T]});
+  h+=' It is under at month '+(under.length?under.join(', '):'24 only')+'.</p>';
+  var L=limits(B.p,P,R);
+  if(L.length)h+='<p style="margin:8px 0 0">From the base case, each figure alone could move this far before '+NAMES[R].toLowerCase()+' is cheaper at 24 months:</p><ul>'+L.join('')+'</ul>';
+  else h+='<p style="margin:8px 0 0">No single input breaks the result within a twentyfold change.</p>';
+ }else{
+  var Q=cheapest(Bad,24);
+  h+='<p style="margin:0"><b>Safer setting first: '+NAMES[Q]+'.</b> In the bad case it costs '+fmt(Bad[Q].c[24])+' by month 24.</p>';
+  h+='<p style="margin:8px 0 0">The plan does not survive the bad case. '+NAMES[P]+' is cheaper in the base case, but with deals halved, the tool fee doubled and ramp six months longer it costs '+fmt(Bad[P].c[24])+', against '+fmt(Bad[Rb].c[24])+' for '+NAMES[Rb].toLowerCase()+'.</p>';
+ }
+ el.innerHTML=h;
+}
+
+function aiTable(B,Bad){
+ var h='<tr><th>Case</th><th>Without the tool: hire</th><th>With: tool + paid review</th><th>With: tool + shared reviewer</th></tr>';
+ [['Base',B],['Bad',Bad]].forEach(function(r){var M=r[1];
+  h+='<tr><td>'+r[0]+', by 24 mo</td><td>'+fmt(M.hire.c[24])+'</td><td>'+fmt(M.tool.c[24])+'</td><td>'+fmt(M.shared.c[24])+'</td></tr>';
+ });
+ h+='<tr><td>Person hours a month</td><td>'+fmt(B.p.workload)+'</td><td>'+fmt(B.p.rh)+'</td><td>'+fmt(B.p.rh)+'</td></tr>';
+ $('aiTable').innerHTML=h;
+}
+
+function shortcut(B,Bad){
+ var h='<tr><th>Path</th><th>Base 12 mo</th><th>Base 24 mo</th><th>Bad 12 mo</th><th>Bad 24 mo</th><th>Reviewer pay a month, base / bad</th></tr>';
+ [['Usual: tool + paid review','tool'],['Shortcut: tool + shared reviewer','shared']].forEach(function(r){var k=r[1];
+  h+='<tr><td>'+r[0]+'</td><td>'+fmt(B[k].c[12])+'<small>'+perDeal(B,k,12)+' a deal</small></td><td>'+fmt(B[k].c[24])+'<small>'+perDeal(B,k,24)+' a deal</small></td><td>'+fmt(Bad[k].c[12])+'<small>'+perDeal(Bad,k,12)+' a deal</small></td><td>'+fmt(Bad[k].c[24])+'<small>'+perDeal(Bad,k,24)+' a deal</small></td><td>'+fmt(B.reviewPay[k])+' / '+fmt(Bad.reviewPay[k])+'</td></tr>';
+ });
+ $('shortTable').innerHTML=h;
+ function say(M,lab){var d=M.shared.c[24]-M.tool.c[24];
+  if(Math.abs(d)<1)return lab+' the two paths cost the same by month 24.';
+  return lab+' the shortcut costs '+fmt(Math.abs(d))+(d<0?' less':' more')+' by month 24.'}
+ $('shortText').textContent=say(B,'In the base case')+' '+say(Bad,'In the bad case')+' The reviewer share is paid only on placed deals, so the shortcut pays less when deals slip and more when they run ahead. The reviewer takes a lower draw in exchange. That is their stake in the result.';
+}
+
+function render(){
+ var p=readP(),B=model(p),Bad=model(badP(p)),Good=model(goodP(p));
+ var isBad=$('badToggle').checked,M=isBad?Bad:B;
+ draw(M,isBad?B:null);crossLines(M,isBad?B:null);front(M,isBad);emptySeat(B);
+ var bp=badP(p),gp=goodP(p);
+ function inTxt(q){return 'Deals '+fmt(q.deals)+' a year, tool fee '+fmt(q.toolFee)+', review '+fmt(q.rh)+' h, ramp '+(Math.round(q.ramp*10)/10)+' mo'}
+ $('cases').innerHTML=caseCard(Bad,'bad','Bad case',inTxt(bp))+caseCard(B,'base','Base case',inTxt(p))+caseCard(Good,'good','Good case',inTxt(gp));
+ survive(B,Bad);aiTable(B,Bad);shortcut(B,Bad);
+}
+
+load();
+inputs.forEach(function(el){el.addEventListener('input',function(){save();render()})});
+$('badToggle').addEventListener('change',render);
+$('restore').addEventListener('click',function(){setVals(DEF);save();render()});
+$('clear').addEventListener('click',function(){setVals(null);save();render()});
+$('print').addEventListener('click',function(){window.print()});
+render();
+})();
+</script>
+</body>
+</html>
