@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rework Ledger: three denial plans from your own log</title>
+<style>
+:root{--a:#0F6B5C;--k:#111;--g1:#333;--g2:#555;--g3:#888;--g4:#cfcfcf;--g5:#ececec;--g6:#f6f6f6;--w:#fff}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--w);color:var(--k);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;padding-bottom:4rem}
+main{max-width:1120px;margin:0 auto;padding:1.25rem 1rem 2rem}
+h1{font-size:2rem;line-height:1.1;margin:.2rem 0 .4rem;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:0 0 .6rem}
+h3{font-size:1rem;margin:1rem 0 .4rem}
+p{margin:.35rem 0}
+.sub{color:var(--g2);max-width:46rem;margin-bottom:1rem}
+.lab{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.frame{border:1px solid var(--g4);border-top:3px solid var(--k);padding:1rem;margin:0 0 1.25rem;background:var(--w)}
+.frame>.lab{display:block;margin-bottom:.25rem}
+.note{color:var(--g2);font-size:.86rem}
+.q{display:flex;flex-wrap:wrap;gap:1rem;margin:.5rem 0 .75rem}
+.q label,.terms label{display:flex;flex-direction:column;font-size:.85rem;color:var(--g1);gap:.2rem}
+input{font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--g3);border-radius:2px;padding:.3rem .4rem;background:var(--w);color:var(--k);min-width:0}
+input[type=number]{width:6.2rem}
+input:focus,button:focus{outline:2px solid var(--k);outline-offset:1px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.4rem 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+th,td{border:1px solid var(--g4);padding:.35rem .45rem;text-align:right;white-space:nowrap}
+th{background:var(--g6);font-weight:600;font-size:.85rem}
+th.l,td.l{text-align:left}
+.log input{width:5rem}
+.log input.t{width:6.5rem}
+.log input.d{width:10rem}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem 1rem;margin:.5rem 0}
+.terms input{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+button{font:inherit;font-size:.88rem;border:1px solid var(--k);background:var(--w);color:var(--k);padding:.35rem .7rem;border-radius:2px;cursor:pointer}
+.out th.p3{background:var(--a);color:var(--w)}
+.out th.grp{font-size:.9rem;text-align:center}
+.out th.cs{text-align:center;font-size:.8rem}
+.out td.dr{font-size:.74rem;color:var(--g2);text-align:center;background:var(--g6)}
+.out td.base{font-weight:600}
+.out td.gap,.out th.gap{border-left:2px solid var(--k)}
+td.mv{outline:2px solid var(--k);outline-offset:-2px;background:var(--g5);transition:background .8s}
+.verd{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.6rem;margin:.75rem 0}
+.verd div{border:1px solid var(--g4);padding:.6rem;font-size:.88rem}
+.verd b{display:block;margin-bottom:.2rem}
+.toggle{display:inline-flex;border:1px solid var(--a);border-radius:2px;margin:.4rem 0}
+.toggle button{border:0;border-radius:0;color:var(--a);background:var(--w)}
+.toggle button[aria-pressed=true]{background:var(--a);color:var(--w)}
+.result{border-left:5px solid var(--a);padding:.6rem .8rem;margin:.6rem 0;background:var(--g6);font-size:.98rem}
+.result .lab{color:var(--a);display:block;margin-bottom:.2rem}
+.cases{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;font-size:.85rem;margin:.3rem 0 .5rem}
+.cases label{display:flex;flex-direction:column;gap:.2rem}
+.cases input{width:5.2rem}
+#moved ul{margin:.4rem 0;padding-left:1.1rem;font-size:.88rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem}
+.steps{margin:.3rem 0;padding-left:1.1rem;font-size:.9rem}
+.fx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;background:var(--g6);border:1px solid var(--g4);padding:.7rem;overflow-x:auto;white-space:pre-wrap;margin:.4rem 0}
+.credits{font-size:.8rem;color:var(--g2);border-top:1px solid var(--g4);padding-top:.7rem;margin-top:1.5rem}
+.signer{position:fixed;left:0;right:0;bottom:0;background:var(--k);color:var(--w);font-size:.85rem;padding:.55rem 1rem;text-align:center;z-index:5}
+@media (max-width:600px){html{font-size:14px}h1{font-size:1.6rem}.frame{padding:.75rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media print{
+ body{padding-bottom:0;font-size:11px}
+ .btns,.toggle{display:none}
+ .signer{position:static;background:none;color:var(--k);border:1px solid var(--k);margin-top:1rem}
+ .frame{break-inside:avoid;border-top-width:2px}
+ .scroll{overflow:visible}
+ th,td{padding:.15rem .25rem;font-size:9px}
+ input{border:0;padding:0}
+ td.mv{background:none;outline:none}
+}
+</style>
+</head>
+<body>
+<main>
+<span class="lab">Free worksheet for revenue cycle teams</span>
+<h1>The Rework Ledger</h1>
+<p class="sub">Three plans for your denial queue, side by side, from one month of your own log. The worked example is already filled in. Change any number and watch which cells move.</p>
+
+<section class="frame" aria-labelledby="f1">
+<span class="lab">Frame 1 of 3</span>
+<h2 id="f1">Your log, one month</h2>
+<div class="q">
+ <label>1. Total denials last month, all reasons
+  <input type="number" min="0" step="1" data-k="total" aria-label="Total denials last month, all reasons"></label>
+ <label>2. Months at this denial level (1 to 12)
+  <input type="number" min="1" max="12" step="1" data-k="months" aria-label="Months at this denial level"></label>
+</div>
+<p class="note" id="cover"></p>
+<div class="scroll">
+<table class="log">
+<thead><tr><th class="l">Reason code</th><th class="l">What it means</th><th>Count / month</th><th>Rework min each</th><th>Payer overturn %</th><th>Repeat %</th><th>Payer days to decide</th></tr></thead>
+<tbody id="logrows"></tbody>
+</table>
+</div>
+<p class="note">Three reasons only. Repeat % is the share of this month's denials that also came back last month. Overturn % and payer days come from your own payer results. Appeal windows and rules vary by payer and state.</p>
+
+<h3>Plan terms</h3>
+<div class="terms">
+ <label>Average claim value, $<input type="number" min="0" step="1" data-k="V"></label>
+ <label>Loaded staff cost per hour, $<input type="number" min="0" step="0.5" data-k="rate"></label>
+ <label>Hours in a staff month<input type="number" min="1" step="1" data-k="staffMonth"></label>
+ <label>Plan 2 fee per claim worked, $<input type="number" min="0" step="0.5" data-k="fee"></label>
+ <label>Plan 2 handoff min per claim<input type="number" min="0" step="0.5" data-k="vendorMin"></label>
+ <label>Plan 3 share of overturned cash, %<input type="number" min="0" max="100" step="0.5" data-k="share"></label>
+ <label>Plan 3 biller review min per draft<input type="number" min="0" step="0.5" data-k="aiMin"></label>
+ <label>Prep days: plan 1<input type="number" min="0" step="1" data-k="prep1"></label>
+ <label>Prep days: plan 2<input type="number" min="0" step="1" data-k="prep2"></label>
+ <label>Prep days: plan 3<input type="number" min="0" step="1" data-k="prep3"></label>
+ <label>Lead biller who signs plan 3 appeals<input type="text" data-t="signer" aria-label="Lead biller name"></label>
+</div>
+<p class="note">Wage rates and vendor terms vary by region and contract. Enter your own.</p>
+<div class="btns">
+ <button type="button" id="ex">Load the worked example</button>
+ <button type="button" id="clr">Clear all</button>
+</div>
+</section>
+
+<section class="frame" aria-labelledby="f2">
+<span class="lab">Frame 2 of 3</span>
+<h2 id="f2">Three plans, three cases each</h2>
+<div class="cases">
+ <label>Bad case: overturn × %<input type="number" min="0" step="5" data-k="badMult"></label>
+ <label>Bad case: payer hold, days<input type="number" min="0" step="1" data-k="badHold"></label>
+ <label>Good case: overturn × %<input type="number" min="0" step="5" data-k="goodMult"></label>
+ <label>Good case: payer hold, days<input type="number" min="0" step="1" data-k="goodHold"></label>
+</div>
+<p class="note">Base case uses your overturn rates as entered. Case overturn rates are capped at 95%. Each case column shows the blended overturn rate and hold that drive it.</p>
+<div class="scroll"><table class="out" id="out"></table></div>
+<div class="verd" id="verd"></div>
+<div class="toggle" role="group" aria-label="Case shown in the result line">
+ <button type="button" data-view="base" aria-pressed="true">Base case</button>
+ <button type="button" data-view="bad" aria-pressed="false">Bad case</button>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="frame" aria-labelledby="f3">
+<span class="lab">Frame 3 of 3</span>
+<h2 id="f3">Change one number</h2>
+<div id="moved" aria-live="polite"><p>Change any number in Frame 1 or the case settings. The cells that move get a dark outline in Frame 2 and are listed here.</p></div>
+</section>
+
+<section class="frame" aria-labelledby="f4">
+<span class="lab">Working notes</span>
+<h2 id="f4">What the AI does, and what the other paths cost</h2>
+<div class="two">
+ <div>
+  <h3>With and without AI drafts, per month</h3>
+  <div class="scroll"><table id="ai"></table></div>
+  <p class="note" id="aisum"></p>
+  <h3>Who does which step in plan 3</h3>
+  <ul class="steps">
+   <li>AI: reads the remit codes and the payer letter, then drafts the appeal and fills the fields the denial names.</li>
+   <li id="signstep">Lead biller: checks each draft against the chart and the payer policy, signs it, and submits it.</li>
+   <li>Staff: CO-50 clinical fights, peer-to-peer calls, and timely-filing dates stay with people.</li>
+  </ul>
+ </div>
+ <div>
+  <h3>Shortcut: pay on results vs pay per claim</h3>
+  <p class="note">Same inputs. Plan 3 pays a share of overturned cash. Plan 2 pays a flat fee on every claim worked.</p>
+  <div class="scroll"><table id="sc"></table></div>
+  <p class="note" id="scsum"></p>
+ </div>
+</div>
+<h3>Formulas</h3>
+<div class="fx" id="fx"></div>
+</section>
+
+<p class="credits">Playwright: three frames, one state each, three reasons and three plans. Documentary director: one month of your log as the only input, every output traced to an input cell, cash delay in days. Revenue cycle manager: the CO-197, CO-16 and CO-50 rows, the hours-to-staff row, payer rates per reason, and the 8% share plan. Cassandra: the repeat rate from month two and the still-denied row in every column.<br>Published by VoxxyAI.</p>
+</main>
+<div class="signer" id="signer"></div>
+
+<script>
+(function(){
+var KEY='rework-ledger-v1';
+var EX={total:1180,months:12,V:420,rate:32,staffMonth:160,fee:9,vendorMin:3,share:8,aiMin:4,prep1:14,prep2:10,prep3:3,
+badMult:50,badHold:45,goodMult:120,goodHold:0,signer:'Dana Ruiz',view:'base',
+rows:[{code:'CO-197',desc:'No prior auth',n:410,m:35,o:50,rep:73,d:30},
+{code:'CO-16',desc:'Missing info',n:380,m:35,o:55,rep:40,d:21},
+{code:'CO-50',desc:'Medical necessity',n:240,m:35,o:20,rep:10,d:45}]};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(EX);
+try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.rows&&o.rows.length===3){S=Object.assign(clone(EX),o);}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+function num(x){x=parseFloat(x);return isFinite(x)?x:0}
+function cl(x,a,b){return Math.min(b,Math.max(a,x))}
+function fm(x){var r=Math.round(x);return (r<0?'\u2212$':'$')+Math.abs(r).toLocaleString('en-US')}
+function fn(x,d){d=d||0;return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pc(x){return fn(x*100,1)+'%'}
+function $(id){return document.getElementById(id)}
+
+var FLD=[['code','Reason code','t'],['desc','What it means','d'],['n','count'],['m','rework minutes'],['o','overturn %'],['rep','repeat %'],['d','payer days']];
+var tb=$('logrows'),h='';
+for(var i=0;i<3;i++){h+='<tr>';FLD.forEach(function(f){
+ var cls=f[2]?' class="'+f[2]+'"':'';
+ var type=f[2]?'text':'number';
+ h+='<td class="'+(f[2]?'l':'')+'"><input'+cls+' type="'+type+'" '+(type==='number'?'min="0" step="1" ':'')+'data-r="'+i+'" data-f="'+f[0]+'" aria-label="Row '+(i+1)+' '+f[1]+'"></td>';});h+='</tr>';}
+tb.innerHTML=h;
+
+function fill(){
+ document.querySelectorAll('[data-k]').forEach(function(el){el.value=S[el.dataset.k]===''?'':S[el.dataset.k];});
+ document.querySelectorAll('[data-t]').forEach(function(el){el.value=S[el.dataset.t]||'';});
+ document.querySelectorAll('[data-r]').forEach(function(el){var v=S.rows[+el.dataset.r][el.dataset.f];el.value=(v===undefined?'':v);});
+ setView(S.view||'base',true);
+}
+
+var PN=['Plan 1: appeal by hand','Plan 2: outsource, fee per claim','Plan 3: AI drafts, biller signs, share'];
+var CS=['bad','base','good'];
+var RW=[['hours','Rework hours / month'],['staff','Staff equivalent'],['cash','Cash recovered / month'],['cost','Plan cost / month'],['lost','Hours lost on failed appeals'],['days','Days to cash'],['still','Still denied / month']];
+
+function calc(){
+ var R=S.rows.map(function(r){return{code:r.code||'(blank)',n:Math.max(0,num(r.n)),m:Math.max(0,num(r.m)),o:cl(num(r.o)/100,0,1),rep:cl(num(r.rep)/100,0,1),d:Math.max(0,num(r.d))};});
+ var N=0,ND=0,still=0;R.forEach(function(r){N+=r.n;ND+=r.n*r.d;still+=r.n*r.rep;});
+ var V=Math.max(0,num(S.V)),rate=Math.max(0,num(S.rate)),sm=num(S.staffMonth)>0?num(S.staffMonth):160;
+ var fee=Math.max(0,num(S.fee)),sh=cl(num(S.share)/100,0,1);
+ var prep=[num(S.prep1),num(S.prep2),num(S.prep3)];
+ var cases={bad:{mult:Math.max(0,num(S.badMult))/100,hold:Math.max(0,num(S.badHold))},base:{mult:1,hold:0},good:{mult:Math.max(0,num(S.goodMult))/100,hold:Math.max(0,num(S.goodHold))}};
+ var minF=[function(r){return r.m},function(){return Math.max(0,num(S.vendorMin))},function(){return Math.max(0,num(S.aiMin))}];
+ var pdays=N?ND/N:0;
+ var out=[];
+ for(var p=0;p<3;p++){out[p]={};CS.forEach(function(c){
+  var k=cases[c],ov=0,hrs=0,lostH=0;
+  R.forEach(function(r){var oc=Math.min(r.o*k.mult,r.o>0?0.95:0);if(r.o*k.mult>0.95)oc=0.95;var mm=minF[p](r);
+   ov+=r.n*oc;hrs+=r.n*mm/60;lostH+=r.n*(1-oc)*mm/60;});
+  var cash=ov*V,cost;
+  if(p===0)cost=hrs*rate;else if(p===1)cost=N*fee+hrs*rate;else cost=sh*cash+hrs*rate;
+  out[p][c]={hours:hrs,staff:hrs/sm,cash:cash,cost:cost,lost:lostH,days:N?pdays+prep[p]+k.hold:0,still:still,net:cash-cost,ob:N?ov/N:0,hold:k.hold,fee:p===1?N*fee:(p===2?sh*cash:0),staffCost:hrs*rate};
+ });}
+ var months=cl(Math.round(num(S.months)),0,12);
+ return{R:R,N:N,V:V,rate:rate,sm:sm,fee:fee,sh:sh,out:out,cases:cases,minF:minF,months:months,still:still,pdays:pdays,prep:prep};
+}
+
+function cellText(key,v){
+ if(key==='hours'||key==='lost')return fn(v)+' h';
+ if(key==='staff')return fn(v,1);
+ if(key==='cash'||key==='cost')return fm(v);
+ if(key==='days')return fn(v)+' d';
+ if(key==='still')return fn(v);
+ return fn(v);
+}
+
+var prev={},changed=null,first=true;
+function render(){
+ var C=calc(),o=C.out;
+ var tot=num(S.total);
+ $('cover').textContent=C.N===0?'Enter counts for the three reasons.':
+  (tot>=C.N&&tot>0?'These three reasons cover '+fn(C.N)+' of '+fn(tot)+' denials ('+fn(C.N/tot*100)+'%). The other '+fn(tot-C.N)+' are outside this page.':
+  'The three rows add up to '+fn(C.N)+', which is more than the total of '+fn(tot)+'. Check the counts.');
+ // output table
+ var h='<thead><tr><th class="l" rowspan="2">Per month</th>';
+ for(var p=0;p<3;p++)h+='<th colspan="3" class="grp gap'+(p===2?' p3':'')+'" scope="colgroup">'+PN[p]+'</th>';
+ h+='</tr><tr>';
+ for(p=0;p<3;p++)CS.forEach(function(c,j){h+='<th class="cs'+(j===0?' gap':'')+'" scope="col">'+c.charAt(0).toUpperCase()+c.slice(1)+'</th>';});
+ h+='</tr></thead><tbody><tr><td class="l dr">Drives it</td>';
+ for(p=0;p<3;p++)CS.forEach(function(c,j){h+='<td class="dr'+(j===0?' gap':'')+'">'+pc(o[p][c].ob)+' ovt<br>+'+fn(o[p][c].hold)+' d hold</td>';});
+ h+='</tr>';
+ RW.forEach(function(rw){
+  h+='<tr><th class="l" scope="row">'+rw[1]+(rw[0]==='staff'?' ('+fn(C.sm)+' h)':'')+'</th>';
+  for(var p=0;p<3;p++)CS.forEach(function(c,j){var id='c'+p+c+rw[0];
+   h+='<td id="'+id+'" class="'+c+(j===0?' gap':'')+'" data-label="Plan '+(p+1)+', '+c+', '+rw[1].toLowerCase()+'">'+cellText(rw[0],o[p][c][rw[0]])+'</td>';});
+  h+='</tr>';
+ });
+ h+='</tbody>';
+ $('out').innerHTML=h;
+
+ // verdicts
+ var vh='';
+ for(p=0;p<3;p++){
+  var b=o[p].bad,s=p===2?C.sh:0;
+  var cpc=C.N?(b.staffCost+(p===1?C.N*C.fee:0))/C.N:0;
+  var oBreak=C.V*(1-s)>0?cpc/(C.V*(1-s)):Infinity;
+  var vBreak=b.ob*(1-s)>0?cpc/(b.ob*(1-s)):Infinity;
+  vh+='<div><b>'+PN[p]+'</b>';
+  if(C.N===0){vh+='No counts entered.';}
+  else if(b.net>0){
+   vh+='Survives the bad case. It nets '+fm(b.net)+' a month at '+pc(b.ob)+' blended overturn. It breaks below '+pc(oBreak)+' overturn, or below a '+fm(vBreak)+' average claim at the bad-case rate.';
+  }else{
+   var keep=[],drop=[];
+   C.R.forEach(function(r){if(!r.n)return;var oc=Math.min(r.o*C.cases.bad.mult,0.95);
+    var per=oc*C.V*(1-s)-(p===1?C.fee:0)-C.minF[p](r)/60*C.rate;(per>0?keep:drop).push(r.code+' ('+fm(per)+' per claim)');});
+   vh+='Does not survive the bad case. It loses '+fm(-b.net)+' a month. ';
+   if(keep.length)vh+='Safer setting first: under this plan, appeal only '+keep.join(', ')+'. Drop '+drop.join(', ')+'.';
+   else vh+='Safer setting first: do not run this plan at these numbers. It needs overturns above '+(isFinite(oBreak)?pc(oBreak):'the current rate')+' or an average claim above '+(isFinite(vBreak)?fm(vBreak):'the current value')+'.';
+  }
+  vh+='</div>';
+ }
+ $('verd').innerHTML=vh;
+
+ // result line
+ var v=S.view==='bad'?'bad':'base',M=C.months;
+ var rl='<span class="lab">'+(M||0)+'-month result, '+v+' case</span>';
+ if(!M||!C.N)rl+='Enter the counts and the number of months to see the totals.';
+ else{
+  var nm=['By hand','Outsourced','AI drafts'];
+  rl+='Over '+M+' month'+(M>1?'s':'')+': ';
+  rl+=[0,1,2].map(function(p){var x=o[p][v];return nm[p]+' nets '+fm(x.net*M)+' and uses '+fn(x.hours*M)+' staff hours ('+fn(x.staff,1)+' staff)';}).join('. ')+'. ';
+  rl+='Still denied in months 2 to '+M+': '+fn(C.still*Math.max(0,M-1))+' repeat denials, in every column. None of these plans stops them at the front desk.';
+ }
+ $('result').innerHTML=rl;
+
+ // AI panel
+ var a1=o[0],a3=o[2];
+ var ah='<thead><tr><th class="l">Per month</th><th>Without AI, base</th><th>Without AI, bad</th><th>With AI, base</th><th>With AI, bad</th></tr></thead><tbody>';
+ [['Staff hours','hours',function(x){return fn(x)+' h'}],['Staff cost','staffCost',fm],['Share paid','fee',fm],['Total cost','cost',fm],['Hours lost on failed appeals','lost',function(x){return fn(x)+' h'}]].forEach(function(r){
+  ah+='<tr><th class="l" scope="row">'+r[0]+'</th><td>'+r[2](a1.base[r[1]])+'</td><td>'+r[2](a1.bad[r[1]])+'</td><td>'+r[2](a3.base[r[1]])+'</td><td>'+r[2](a3.bad[r[1]])+'</td></tr>';});
+ $('ai').innerHTML=ah+'</tbody>';
+ $('aisum').textContent='Without AI is plan 1. With AI is plan 3. In the bad case, hours lost on appeals that fail go from '+fn(a1.bad.lost)+' to '+fn(a3.bad.lost)+'. Review time is '+fn(num(S.aiMin),1)+' minutes per draft, an estimate you set above.';
+ var sg=(S.signer||'').trim();
+ $('signstep').textContent='Lead biller'+(sg?' ('+sg+')':'')+': checks each draft against the chart and the payer policy, signs it, and submits it.';
+ $('signer').textContent=sg?'Plan 3 rule: every AI-drafted appeal is signed by '+sg+', lead biller.':'Plan 3 rule: every AI-drafted appeal needs a named signer. Enter the lead biller in Frame 1.';
+
+ // shortcut panel
+ var p2=o[1],p3=o[2];
+ var sh='<thead><tr><th class="l">Per month</th><th>Flat fee, base</th><th>Flat fee, bad</th><th>Share, base</th><th>Share, bad</th></tr></thead><tbody>';
+ [['Vendor fee','fee'],['Cash recovered','cash'],['Net after all costs','net']].forEach(function(r){
+  sh+='<tr><th class="l" scope="row">'+r[0]+'</th><td>'+fm(p2.base[r[1]])+'</td><td>'+fm(p2.bad[r[1]])+'</td><td>'+fm(p3.base[r[1]])+'</td><td>'+fm(p3.bad[r[1]])+'</td></tr>';});
+ $('sc').innerHTML=sh+'</tbody>';
+ $('scsum').textContent='In the bad case the share costs '+fm(p3.bad.fee)+' and the flat fee costs '+fm(p2.bad.fee)+'. The flat fee does not change when overturns drop. The share moves with the cash.';
+
+ // formulas
+ $('fx').textContent=
+'Case overturn      = your overturn % x case multiplier, max 95%\n'+
+'Rework hours       = sum(count x minutes) / 60\n'+
+'                     plan 1 uses rework min, plan 2 handoff min, plan 3 review min\n'+
+'Staff equivalent   = rework hours / hours in a staff month ('+fn(C.sm)+')\n'+
+'Cash recovered     = sum(count x case overturn) x claim value\n'+
+'Plan cost          = plan 1: hours x staff rate\n'+
+'                     plan 2: claims x fee + hours x staff rate\n'+
+'                     plan 3: share x cash recovered + hours x staff rate\n'+
+'Hours lost         = sum(count x (1 - case overturn) x plan minutes) / 60\n'+
+'Days to cash       = count-weighted payer days ('+fn(C.pdays,1)+') + plan prep days + case hold\n'+
+'Still denied/month = sum(count x repeat %)   over N months: per month x (N - 1)\n'+
+'Net over N months  = (cash recovered - plan cost) x N\n'+
+'Break-even overturn = cost per claim worked / (claim value x (1 - share))\n\n'+
+'Worked example, plan 1 base: '+fn(C.N)+' claims, '+fn(o[0].base.hours,1)+' h x '+fm(C.rate)+' = '+fm(o[0].base.cost)+' cost; '+pc(o[0].base.ob)+' x '+fn(C.N)+' x '+fm(C.V)+' = '+fm(o[0].base.cash)+' recovered.';
+
+ // movement
+ var moved=[];
+ document.querySelectorAll('#out td[id]').forEach(function(td){
+  var pv=prev[td.id];
+  if(!first&&changed&&pv!==undefined&&pv!==td.textContent){td.classList.add('mv');moved.push(td.dataset.label+': '+pv+' to '+td.textContent);}
+  prev[td.id]=td.textContent;
+ });
+ if(!first&&changed){
+  var mh='<p>You changed '+changed.label+' from '+(changed.from===''?'blank':changed.from)+' to '+(changed.to===''?'blank':changed.to)+'. '+moved.length+' cell'+(moved.length===1?'':'s')+' moved.</p>';
+  if(moved.length){mh+='<ul>'+moved.slice(0,8).map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul>';if(moved.length>8)mh+='<p class="note">'+(moved.length-8)+' more are outlined in Frame 2.</p>';}
+  $('moved').innerHTML=mh;
+ }
+ first=false;changed=null;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+document.addEventListener('input',function(e){
+ var el=e.target,lab=el.getAttribute('aria-label')||(el.parentNode&&el.parentNode.firstChild&&el.parentNode.firstChild.textContent)||'a value';
+ lab=String(lab).trim().replace(/,\s*\$$/,'');
+ var from;
+ if(el.dataset.k){from=S[el.dataset.k];S[el.dataset.k]=el.value;}
+ else if(el.dataset.t){from=S[el.dataset.t];S[el.dataset.t]=el.value;}
+ else if(el.dataset.r){var r=S.rows[+el.dataset.r];from=r[el.dataset.f];r[el.dataset.f]=el.value;
+  lab=(r.code||'row '+(+el.dataset.r+1))+' '+(FLD.filter(function(f){return f[0]===el.dataset.f})[0]||['',''])[1];}
+ else return;
+ changed={label:lab.toLowerCase().replace(/^co-/,'CO-'),from:from===undefined?'':String(from),to:el.value};
+ save();render();
+});
+
+function setView(v,quiet){S.view=v;document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v?'true':'false');});if(!quiet){save();render();}}
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view);});});
+
+$('ex').addEventListener('click',function(){S=clone(EX);save();fill();first=true;prev={};render();
+ $('moved').innerHTML='<p>Worked example loaded. Change any number to see which cells move.</p>';});
+$('clr').addEventListener('click',function(){
+ Object.keys(S).forEach(function(k){if(k!=='rows'&&k!=='view'&&k!=='signer')S[k]='';});
+ S.rows.forEach(function(r){['n','m','o','rep','d'].forEach(function(f){r[f]='';});});
+ save();fill();first=true;prev={};render();
+ $('moved').innerHTML='<p>All numbers cleared. Enter your own log in Frame 1.</p>';});
+
+fill();render();
+})();
+</script>
+</body>
+</html>

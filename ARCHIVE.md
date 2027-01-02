@@ -1,11 +1,12 @@
 # Archive
 
-Every daily team and the asset it made, newest first. 87 days recorded.
+Every daily team and the asset it made, newest first. 88 days recorded.
 
 [Today](README.md)
 
 | Date | Task | Team | Constraint | Asset |
 |---|---|---|---|---|
+| [2027-01-02](days/2027-01-02/) | The Rework Ledger | Playwright · Documentary director · Revenue cycle manager · Cassandra | Uses a single accent color. | [asset](days/2027-01-02/artifact-1.html) |
 | [2027-01-01](days/2027-01-01/) | Seat Stack | Calligrapher · Packaging designer · Merchant banker · Ada Lovelace | Still makes sense in 10 years: no trends. | [asset](days/2027-01-01/artifact-1.html) |
 | [2026-12-31](days/2026-12-31/) | The Stay-or-Go Sheet | Chef · Sculptor · Roll-up operator · Daedalus | Works fully offline after the first load. | [asset](days/2026-12-31/artifact-1.html) |
 | [2026-12-30](days/2026-12-30/) | The Capital Route | Urban planner · Clockmaker · Real estate developer · Katsushika Hokusai | Every number shows its unit. | [asset](days/2026-12-30/artifact-1.html) |
